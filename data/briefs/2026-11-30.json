@@ -1,0 +1,233 @@
+{
+ "date": "2026-11-30",
+ "issued": "2026-11-30T18:28:45.401671+00:00",
+ "total": 1269,
+ "sections": [
+  {
+   "key": "cs.CL",
+   "title": "cs.CL · Computation and Language",
+   "name": "Computation and Language",
+   "focus": "conversational AI, dialogue systems, LLM agents and retrieval-augmented generation",
+   "lede": "Recent research in conversational artificial intelligence addresses the optimization of dialogue management strategies, agent skills, memory policies, input interventions, and professional support referrals. These studies collectively investigate how large language models handle complex interactions across diverse real-world application domains.",
+   "papers": [
+    {
+     "id": "2611.37484",
+     "title": "Comparing Dialogue Management Strategies with a Modular Platform for Conversational Agent Voting Advice Applications",
+     "abstract": "Voting Advice Applications (VAAs) rely on questionnaires to recommend parties or candidates to voters. However, voters perceive some of the VAA statements as too complex to answer meaningfully. In this paper, we present a platform that integrates a conversational agent into a VAA to support users in asking questions, reflecting on their preferences, and giving better-informed responses. The LLM-based chatbot contains specialized modules for guardrails, query routing, factual retrieval, and per-turn stance classification. It supports two dialogue management strategies: a reactive assistant and a proactive interviewer. We evaluate the modules on dedicated datasets and compare the two strategies in a user study with 75 participants. Users of the assistant mainly ask factual questions, whereas users of the interviewer mainly answer the chatbot's yes/no questions and state their own opinion more often. At the same time, participants tend to rate the interviewer as revealing a political stance of its own and as steering them toward an answer more than the assistant, with no conclusive differences in usability ratings, political interest, or vote certainty. The open-source platform is intended to support the community in investigating how different dialogue management strategies in conversational VAAs affect users' political knowledge and engagement. \\keywords{Voting Advice Applications \\and Conversational Agents \\and Stance Classification \\and Dialogue Management \\and Retrieval-Augmented Generation}",
+     "authors": [
+      "Selene B\\'aez Santamar\\'ia",
+      "Patric Salvisberg",
+      "Fynn Bachmann"
+     ],
+     "categories": [
+      "cs.HC",
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2611.37484",
+     "pdf_url": "https://arxiv.org/pdf/2611.37484",
+     "published": "2026-11-30",
+     "summary": "The authors present an open-source platform integrating a large language model chatbot into a voting advice application, finding in a user study that a proactive interviewer strategy leads users to state their opinions more often than a reactive assistant.",
+     "announce_type": "cross"
+    },
+    {
+     "id": "2611.35621",
+     "title": "EvoMoSkill: Evolving a Mixture-of-Skills for LLM Agents",
+     "abstract": "Enabling agent skills to autonomously refine reusable knowledge is a central challenge in adapting large language model (LLM) agents to real-world applications. Recent work treats skills as trainable external parameters, following the iterative optimization paradigm of deep learning. However, these methods typically optimize a single skill across tasks, so revisions that benefit one task group can disrupt others. A skill library can limit this interference, but raises questions across skill creation, task routing, failure attribution, and evaluation. We introduce EvoMoSkill, a mixture-of-skills framework that jointly optimizes a share skill, expert skills, and a router. Each optimization step applies Credit-Assigned Gradient Descent (CreAGD) in five stages: (1) Forward execution and credit assignment attributes execution failures to skill text or router scope; (2) Textual and routing gradient descent edits skills, creates experts, and revises routing; (3) Scope-conditioned paired evaluation compares candidates with the original system on tasks they would serve; (4) History-calibrated step acceptance checks gains against past outcomes and accepts revisions after validation-set checks; and (5) Optimizer memory accumulation uses rejected drafts and feedback to improve later updates. Experiments with five LLMs on five benchmarks demonstrate state-of-the-art performance, substantially outperforming human-authored skills, LLM-generated skills, and baselines that optimize only a single skill. These results show that evolving mixture-of-skills yields more adaptable agents. Code is available at https://github.com/Irving-Feng/EvoMoSkill .",
+     "authors": [
+      "Kehua Feng",
+      "Yuqi Tang",
+      "Qiang Zhang",
+      "Keyan Ding",
+      "Huajun Chen"
+     ],
+     "categories": [
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2611.35621",
+     "pdf_url": "https://arxiv.org/pdf/2611.35621",
+     "published": "2026-11-30",
+     "summary": "The authors introduce EvoMoSkill, a mixture-of-skills framework that jointly optimizes a shared skill, expert skills, and a router using a five-stage gradient descent process, achieving state-of-the-art performance across five benchmarks.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2611.36706",
+     "title": "MemRSI: Learning Self-Improving Memory Agents via Recursive Policy-Harness Evolution",
+     "abstract": "Effective memory management enables personalized agents to use historical interactions and adapt to evolving user needs, and recent advances in reinforcement learning (RL) have opened new opportunities for learning memory management policies. However, memory policy learning typically relies on a harness designed in advance. As the policy improves, its remaining failure modes and learning needs change, while a fixed harness continues to organize interaction, feedback, and optimization according to its original design, which can limit further improvement. To address this challenge, this paper introduces MemRSI, a framework for learning self-improving personal memory agents through recursive policy-harness evolution. MemRSI builds a multimodal Memory Environment with a structured Memory Bank, validated operations, source evidence, and outcome feedback; initializes the manager through Memory Policy Learning with SFT and State-Conditioned GRPO (SC-GRPO); and applies Recursive Policy-Harness Evolution, in which the manager diagnoses its own failures, revises the harness, and keeps a revision only when further learning improves memory utility. On three main multimodal long-term conversational memory benchmarks, MemRSI raises the average judge score by 8.6 points over the strongest controlled baseline. A policy trained only on Mem-Gallery also improves over its untrained manager in all seven unseen evaluation settings without adaptation, by up to 11.3 points. The benefits hold across 4B, 9B, and 27B memory managers and extend to diverse answer models, including proprietary LLMs such as GPT and Claude.",
+     "authors": [
+      "Litong Liu",
+      "Tianxin Wei",
+      "Yuanchen Bei",
+      "Sikai Cheng",
+      "Xuying Ning",
+      "Zihao Li",
+      "Zhining Liu",
+      "Jiaru Zou",
+      "Haonan Wang",
+      "Zhenrui Yue",
+      "Dongqi Fu",
+      "Jianhui Sun",
+      "Haixu Ma",
+      "Yao Zhang",
+      "Qifei Wang",
+      "Ruiyi Li",
+      "Serena Li",
+      "Xiangjun Fan",
+      "Bo Peng",
+      "Weiwei Li",
+      "Lizhu Zhang"
+     ],
+     "categories": [
+      "cs.CL",
+      "cs.AI",
+      "cs.LG"
+     ],
+     "abs_url": "https://arxiv.org/abs/2611.36706",
+     "pdf_url": "https://arxiv.org/pdf/2611.36706",
+     "published": "2026-11-30",
+     "summary": "The authors introduce MemRSI, a framework for learning self-improving personal memory agents through recursive policy-harness evolution, raising the average judge score by 8.6 points over the strongest controlled baseline on multimodal long-term conversational memory benchmarks.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2611.37373",
+     "title": "To Optimize or Not to Optimize: When Input Optimization Helps and Hurts LLM Agents",
+     "abstract": "LLM agents consume heterogeneous requests, retrieved evidence, and interaction histories whose usefulness depends on how they are prepared for the task. Comparing alternative input interventions therefore requires accounting for both the task state and the execution setting. We introduce \\textsc{AgentInputLab}, an open and extensible toolkit that turns input optimization from a collection of isolated techniques into a controlled decision problem: \\emph{which eligible intervention, if any, should be applied to the current agent state?} Within this toolkit, we organize 23 representative algorithms into a five-family taxonomy. Our empirical study evaluates these operations across three interactive arenas on multiple local and hosted LLM backbones. We evaluate each intervention against a standard unoptimized baseline for its arena and backbone, as well as conducting state-matched comparisons for representative interventions. The central finding is that input optimization is conditional rather than uniformly beneficial: leading choices shift across arenas and execution stacks, gains vary with the observed input state, and stronger intervention intensity can reverse local gains. These setting-dependent patterns hold consistently across both Official and Valid scoring. Seven selectors built on our decision framework show how observable input signals and selective non-intervention shape routing performance relative to matched random and fixed-policy baselines. By coupling shared state and intervention interfaces with common-support paired comparisons, {\\textsc{AgentInputLab}} provides reusable infrastructure for task-aware input preparation and evidence for selecting operations by their downstream utility.",
+     "authors": [
+      "Chuang Zhao",
+      "Xiaomeng Li"
+     ],
+     "categories": [
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2611.37373",
+     "pdf_url": "https://arxiv.org/pdf/2611.37373",
+     "published": "2026-11-30",
+     "summary": "The authors introduce AgentInputLab to frame input optimization for large language model agents as a controlled decision problem, finding that optimization utility is conditional on arenas, execution stacks, and input states.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2611.35227",
+     "title": "\"Please Reach Out\": Evaluating LLM Referrals to Professional Support After Mental Health Disclosures",
+     "abstract": "Large language models (LLMs) encounter disclosures of mental health distress from users. Drawing on guidelines for mental health first aid, a peer mental health support framework that does not presume clinical expertise, we examine how mental health disclosure severity level, symptom type, and conversational context shape LLM referrals to professional help. We introduce MH-Disclosure, a manually written dataset of 840 prompts covering 42 depression and anxiety symptoms and 4 severity levels. Across 8 LLMs, we measure referrals to three destinations: mental health professionals, general healthcare professionals, and support helplines. We find that LLMs sharply increase referrals between inputs disclosing no symptoms versus mild symptoms, while responses to further changes in symptom severity vary greatly across models. We also find that symptom type affects referral destination for all LLMs. To simulate circumstances associated with model failures, we experiment with adding conversational context before disclosures, and show that instructing LLMs to adopt a fictional persona substantially reduces referral rates. These findings characterize when models recommend human support to users in distress. We discuss how mental health first aid can inform evaluations of general-purpose LLMs and identify decisions that require more explicit standards concerning referral destination, urgency, and sensitivity to conversational context. Content Warning: This paper contains examples of suicidal ideation.",
+     "authors": [
+      "Micah Benson",
+      "Samishti Bhatia",
+      "Zhengyang Shan",
+      "Afitab Iyigun",
+      "Taijah Chavis",
+      "Anthony J. Rosellini",
+      "Aaron Mueller"
+     ],
+     "categories": [
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2611.35227",
+     "pdf_url": "https://arxiv.org/pdf/2611.35227",
+     "published": "2026-11-30",
+     "summary": "The authors introduce the MH-Disclosure dataset to evaluate how eight large language models handle mental health disclosures, finding that models sharply increase referrals between inputs with no symptoms versus mild symptoms, while fictional personas substantially reduce referral rates.",
+     "announce_type": "new"
+    }
+   ]
+  },
+  {
+   "key": "cs.LG",
+   "title": "cs.LG · Machine Learning",
+   "name": "Machine Learning",
+   "focus": "energy-efficient and sustainable machine learning: lower compute, carbon and cost",
+   "lede": "Recent research addresses energy and resource efficiency in machine learning by proposing a bilevel optimization framework for cooperative vehicle perception, a single-adapter approach for class-incremental learning, and a hybrid inference scheme for diffusion models in edge networks. These studies collectively demonstrate significant reductions in computational overhead, energy consumption, and inference latency.",
+   "papers": [
+    {
+     "id": "2611.37501",
+     "title": "CoptV2X: Coupling-Aware Bilevel Optimization for V2X Perception Model Compression and Backend Scheduling",
+     "abstract": "Cooperative vehicle-to-everything (V2X) perception extends sensing coverage, but deploying its computationally demanding models on resource-constrained edge devices requires balancing accuracy, latency, and energy consumption. Model compression and backend scheduling are often optimized separately, even though pruning and quantization reshape operators and execution paths, while backend capabilities determine whether those changes yield deployment gains. We present CoptV2X, a coupling-aware bilevel optimization framework that coordinates hardware-aware compression search with candidate-specific execution-schedule optimization. Computation-graph dependencies and hardware capabilities jointly define a compact feasible search space. Within this space, an outer loop explores pruning and quantization configurations, an inner loop tunes backend execution, and multi-metric cost models prioritize promising candidates under a limited hardware-measurement budget. Measured results feed back into subsequent search rounds. We evaluate three representative cooperative-perception models on DAIR-V2X and OPV2V, using 1,789 and 2,170 evaluation samples, respectively, across NVIDIA H800 and Jetson AGX Orin platforms. Under an accuracy-loss budget of $\\Delta\\mathrm{AP}_{70}\\leq0.10$, CoptV2X reduces latency and energy consumption by 28.03\\% and 32.94\\% on average, respectively, over the strongest feasible decoupled baseline across the two H800 backend profiles, while achieving an average inference speedup of $12.94\\times$ over the original deployments on Jetson AGX Orin. These results demonstrate the value of jointly optimizing model compression and backend execution for efficient V2X perception deployment.",
+     "authors": [
+      "Chengzhi Ji",
+      "Yuming Ge",
+      "ChengZhong Xu",
+      "Ziyuan Pu"
+     ],
+     "categories": [
+      "cs.AI"
+     ],
+     "abs_url": "https://arxiv.org/abs/2611.37501",
+     "pdf_url": "https://arxiv.org/pdf/2611.37501",
+     "published": "2026-11-30",
+     "summary": "The authors present CoptV2X, a coupling-aware bilevel optimization framework that coordinates model compression and backend scheduling, finding that it reduces average latency and energy consumption by 28.03 percent and 32.94 percent, respectively, over a strong decoupled baseline.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2611.36251",
+     "title": "One Adapter, One Pass: Are Modular Adapters Necessary for Class-Incremental Learning?",
+     "abstract": "Pre-trained models ease class-incremental learning, in which new classes must be learned over time without forgetting previous ones, since a frozen backbone can be complemented with a lightweight adapter and an analytic classifier. However, if the adapter keeps learning, the statistics stored by the classifier become obsolete, and a growing trend instead isolates knowledge in additional adapters. In this work, we question whether multiple adapters are necessary. We show that a substantial part of the forgetting of a single adapter that keeps learning stems from classifier obsolescence rather than from a loss of representation quality. Once this obsolescence is corrected through closed-form drift compensation and feature distillation, a single adapter outperforms multi-adapter methods on all three benchmarks, with one forward pass instead of one per task and about 11x less energy consumption. Finally, a controlled study shows that isolating knowledge in separate adapters only helps when tasks are clearly distinct; otherwise, even ideal isolation suffers from classifier obsolescence, whereas a single adapter remains stable.",
+     "authors": [
+      "Alejandro Dopico-Castro",
+      "Oscar Fontenla-Romero",
+      "Bertha Guijarro-Berdi\\~nas",
+      "Amparo Alonso-Betanzos"
+     ],
+     "categories": [
+      "cs.LG",
+      "cs.CV"
+     ],
+     "abs_url": "https://arxiv.org/abs/2611.36251",
+     "pdf_url": "https://arxiv.org/pdf/2611.36251",
+     "published": "2026-11-30",
+     "summary": "The authors examine whether modular adapters are necessary for class-incremental learning and find that correcting classifier obsolescence through drift compensation and feature distillation enables a single adapter to outperform multi-adapter methods while consuming approximately 11 times less energy.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2611.35010",
+     "title": "A Novel Hybrid Inference Scheme for Diffusion-Based AIGC Services in MEC Networks",
+     "abstract": "AI-Generated Content (AIGC) powered by Generative Diffusion Models (GDMs) is transforming content creation and driving significant advancements across various fields. With the advancement of Mobile Edge Computing (MEC) and model compression techniques, GDMs are increasingly being deployed on Edge Servers (ESs) and User Equipment (UEs), offering more adaptive and flexible AIGC services. In the MEC scenario, however, designing an efficient inference scheme remains a significant challenge, due to the diverse intentions of users, as well as the resource limitations of ESs and UEs. In this work, we propose a novel Hybrid Inference Scheme (HIS) for MEC-enabled AIGC services, consisting of two phases: (i) a common inference phase that generates shared intermediate results for users with similar intentions using public prompts derived from their provided personal prompts, and (ii) a personalized inference phase that generates final results (contents) for each individual user based on their personal prompts. To quantitatively measure the service quality of the HIS, we derive a novel Hybrid Inference Quality Metric (HIQM) through real-world data, which measures the semantic alignment of generated content across varying semantic similarities and common inference steps. Building upon this metric, we formulate a joint optimization problem that integrates user clustering, model inferencing, and resource allocation, aiming to optimize service quality, delay, and energy consumption jointly. We further propose a semantic-based user clustering approach, and an integrated deep reinforcement learning and optimization approach for model inferencing and resource allocation. Simulation results demonstrate that our approach significantly outperforms existing benchmarks, achieving performance improvements ranging from 36.8% to 94.3%.",
+     "authors": [
+      "Xinyi Zhuang",
+      "Jiaqi Wu",
+      "Yuan Luo",
+      "Ming Tang",
+      "Huaizhe Liu",
+      "Hongjia Wu",
+      "Lin Gao",
+      "Qinyu Zhang"
+     ],
+     "categories": [
+      "cs.LG"
+     ],
+     "abs_url": "https://arxiv.org/abs/2611.35010",
+     "pdf_url": "https://arxiv.org/pdf/2611.35010",
+     "published": "2026-11-30",
+     "summary": "The authors propose a novel hybrid inference scheme for diffusion-based AI-generated content services in mobile edge computing networks, utilizing common and personalized inference phases to jointly optimize service quality, delay, and energy consumption.",
+     "announce_type": "new"
+    }
+   ]
+  },
+  {
+   "key": "eess.SY",
+   "title": "eess.SY · Systems and Control",
+   "name": "Systems and Control",
+   "focus": "battery management systems: state-of-charge and state-of-health estimation, degradation modelling and remaining useful life prediction",
+   "lede": "Recent research introduces an evolutionary design approach for lithium-ion pouch cell cold plates. This work integrates numerical modeling with experimental validation to optimize thermal performance and minimize pumping power.",
+   "papers": [
+    {
+     "id": "2611.36821",
+     "title": "Hotspot-Aware Evolutionary Cold Plate for Pouch-Cell Thermal Management: Design and Experimental Validation",
+     "abstract": "A cold plate for a lithium-ion pouch cell must distribute cooling across a nonuniform heat source without imposing excessive hydraulic losses. This work combines an evolutionary constructal design procedure with a pseudo-three-dimensional model that couples spatially resolved battery heat generation to cold-plate flow and heat transfer. An organic network selected from the simulated design set was machined in aluminium and assembled with a commercial pouch cell. A separate numerical benchmark compares that network with its straight-channel reconstruction and two parametric plates under matched thermal and flow conditions. At the selected simulated condition, the organic network requires approximately half the simulated pumping power of the fine parametric plate while reducing the battery-surface temperature-nonuniformity objective. The reconstruction retains 60\\% of the thermal-hydraulic benefit, while reducing manufacturing time by an order of magnitude. Experiments on the machined organic plate measure cell temperatures, coolant temperatures, and pumping power across four coolant-flow settings and three nominal inlet-temperature conditions. The resulting operating-condition map distinguishes reductions in mean and maximum cell-temperature rise from the power required to circulate coolant and identifies condition-dependent trade-offs. Together, the numerical benchmark and experimental map establish a design-to-hardware workflow and characterize the thermal--power choices available for pouch cells. The results of this workflow are readily extensible for any form factors.",
+     "authors": [
+      "Matei Ignuta-Ciuncanu",
+      "Chris Noon",
+      "Ricardo Martinez-Botas",
+      "Monica Marinescu"
+     ],
+     "categories": [
+      "cs.CE",
+      "physics.app-ph"
+     ],
+     "abs_url": "https://arxiv.org/abs/2611.36821",
+     "pdf_url": "https://arxiv.org/pdf/2611.36821",
+     "published": "2026-11-30",
+     "summary": "Researchers developed a hotspot-aware evolutionary cold plate for lithium-ion pouch cells using a coupled pseudo-three-dimensional model and constructal design, finding that the organic network reduced simulated pumping power by half compared to a fine parametric plate while improving temperature uniformity.",
+     "announce_type": "cross"
+    }
+   ]
+  }
+ ],
+ "sent": true
+}
