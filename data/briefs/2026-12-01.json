@@ -1,0 +1,260 @@
+{
+ "date": "2026-12-01",
+ "issued": "2026-12-02T01:20:50.947539+00:00",
+ "total": 1642,
+ "sections": [
+  {
+   "key": "cs.CL",
+   "title": "cs.CL · Computation and Language",
+   "name": "Computation and Language",
+   "focus": "conversational AI, dialogue systems, LLM agents and retrieval-augmented generation",
+   "lede": "Recent research examines the orchestration reliability, user-experience evaluation, conversational memory selection, request framing safety, and self-simulation mechanisms of large language model agents. These studies investigate how agents handle dynamic environments, tool use, long-term context, and diverse phrasing across various domains.",
+   "papers": [
+    {
+     "id": "2611.38541",
+     "title": "Self-Simulation as Knowledge Restatement in LLM Agents",
+     "abstract": "Large language model (LLM) agents increasingly imagine the outcome of an action before acting. Top-leading solutions let the LLM simulate the next observation of each candidate action and choose among the imagined futures, crediting the gains to its knowledge of the environment. However, we find that self-simulation mostly tells an agent what it already knows, and that its value lies in restating the agent's own beliefs about each candidate at the point of choice. In ALFWorld, with planner-optimal actions as ground truth, true next observations raise the decision accuracy of three open LLMs by 8 to 11 points, whereas self-simulations change it by at most 1.2, since executability, the outcome that decides a choice, is simulated wrongly or already known. More importantly, even though two thirds of the targets it imagines are not there, self-simulation raises the episode success of Qwen-27B from 81.3% to 90.3%, as much as true observations (88.8%), and a note that only recalls earlier observations recovers two thirds of this gain. We study one-step lookahead in a text household environment. Specifically, we build a placebo-controlled protocol that keeps the planner fixed, replaces only the note on each candidate, and scores every simulation against the environment.",
+     "authors": [
+      "Mu Chen",
+      "Zhimei Chen"
+     ],
+     "categories": [
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2611.38541",
+     "pdf_url": "https://arxiv.org/pdf/2611.38541",
+     "published": "2026-12-01",
+     "summary": "Researchers find that self-simulation in large language model agents primarily restates the agent's existing beliefs rather than providing new environmental knowledge, yet it still significantly increases episode success in a text household environment.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2611.40954",
+     "title": "Compare Before You Pack: Single-Pass Joint Evidence Selection for Long-Term Conversational Memory",
+     "abstract": "Long-term conversational agents answer queries over hundreds of sessions where few turns support the answer. Verbatim retrieval scores turns individually for topical relevance, missing state updates, multi-turn links, and cross-query calibration, forcing systems to feed noisy, outdated turns inside a fixed top-$k$ window. Most memory systems therefore rely on offline LLM memory construction to resolve conflicts, link sessions, and compact context, burning tens of millions of tokens and irreversibly losing dates or phrasing. To recover these benefits directly over lossless verbatim retrieval, we propose Vernier, a single-pass evidence selector trained over frozen retrieval. Given a query and retrieved candidates, Vernier compares all turns bidirectionally in one forward pass, retains compact evidence sets, and prunes redundant or outdated turns within a budget under one fixed threshold. Evaluated zero-shot across five readers and four benchmarks up to 1.5M tokens, Vernier beats offline builders by $\\geq$+7.7 pp on LongMemEval-S with zero LLM builds. It also outperforms full-budget reranking by +2.5-2.8 pp on LongMemEval-S/M using 50%-57% fewer tokens, matching end-to-end latency on LongMemEval-S.",
+     "authors": [
+      "Beichen Huang",
+      "Zongxi Li",
+      "Haoran Xie"
+     ],
+     "categories": [
+      "cs.CL",
+      "cs.AI",
+      "cs.IR"
+     ],
+     "abs_url": "https://arxiv.org/abs/2611.40954",
+     "pdf_url": "https://arxiv.org/pdf/2611.40954",
+     "published": "2026-12-01",
+     "summary": "The authors propose Vernier, a single-pass evidence selector trained over frozen retrieval that outperforms offline memory builders and full-budget reranking on long-term conversational memory tasks while consuming fewer tokens.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2611.39889",
+     "title": "DynaDrive-Bench: Evaluating LLM Driving Agents on User Experience in a Dynamic City",
+     "abstract": "LLM driving agents manage a user's driving day: when to leave, how to route, where to park or charge, and how to adapt. Existing benchmarks judge them like navigators, checking static plans or trip-by-trip completion. Yet users care how the whole day goes as the city changes. We introduce DynaDrive-Bench on LivingCity, a data-calibrated, minute-level simulator over real urban road networks. Traffic, crashes, parking and charger queues, energy, and user requests evolve independently and respond to the agent under driver-level partial observability. Each stressed bilingual day is scored directly from execution, with no LLM judge. Completion is only the floor; the score prices time, lateness, and money against a same-day full-information reference. Evaluating eight LLM agents shows that static plans break down in execution, while high completion masks poor user experience. Agents finish errands but waste user time, reroute unproductively, and most often fail on tomorrow's energy. Guided by these findings, we propose SimAct, a simulate-before-acting baseline that consistently improves performance. Together, LivingCity, DynaDrive-Bench, and SimAct offer a reproducible testbed and direction for user-centered driving agents in changing cities.",
+     "authors": [
+      "Jingjie Hu",
+      "Lei Li",
+      "Jiayi Su",
+      "Runmin Cong",
+      "Cong Zhang",
+      "Wencheng Han"
+     ],
+     "categories": [
+      "cs.CL",
+      "cs.AI"
+     ],
+     "abs_url": "https://arxiv.org/abs/2611.39889",
+     "pdf_url": "https://arxiv.org/pdf/2611.39889",
+     "published": "2026-12-01",
+     "summary": "The introduction of DynaDrive-Bench evaluates large language model driving agents on user experience within a minute-level urban simulator, revealing that static plans frequently fail during execution and prompt the development of a simulate-before-acting baseline called SimAct.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2611.41691",
+     "title": "Orchestration reliability and failure modes of tool-using LLM agents for manufacturing decision support",
+     "abstract": "Large language model (LLM) agents that call external tools are increasingly proposed for manufacturing decision support, yet little is known about how reliably they orchestrate an existing monitoring pipeline, how they fail, and what they cost. We present a process-agnostic evaluation harness that wraps a fixed monitoring model in a tool interface and grades answers by exact match against a reference computed from that model, so that failures are attributed to the agent's orchestration rather than to its tools, without a human or model judge. We demonstrate the harness on an ultrasonic metal welding pipeline that classifies tool condition (a maintenance decision) and surface condition (a factor in quality control) from multi-sensor signals, benchmarking six API-hosted LLM agents from two vendors in July 2026 on batch-level tasks such as selecting the most worn cycle and finding the first non-nominal cycle. Correctness on the six tasks ranged from 39% to 100% across models. In a trace-level audit of 72 attempts, all 15 failures arose in orchestration, through incomplete cohort coverage, answers naming the first listed cycle after all cycles were loaded at once, or fabricated arguments to a zero-argument tool followed by an answer despite the resulting errors, and several recurred across replicates. The model-group pattern was stable across a 27-prompt sensitivity sweep, and enabling extended thinking produced no accuracy gain on already-saturated tasks. Per-task cost spanned roughly 16x across models, with input tokens dominating because each turn resends the growing tool-result history. Evaluating manufacturing decision agents requires trace-level auditing of orchestration behavior, not only end-task accuracy. The harness, tasks, and trace logs are publicly released, and the approach extends to any manufacturing process with a fixed monitoring model and a computable decision rule.",
+     "authors": [
+      "Olabode Ajenifujah",
+      "Zhiqiao Dong",
+      "Baris Erol",
+      "Hassan Ghassemi-Armaki",
+      "Alp Ozdemir",
+      "Jorge F. Arinez",
+      "Jeffrey A. Abell",
+      "Chenhui Shao"
+     ],
+     "categories": [
+      "cs.AI",
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2611.41691",
+     "pdf_url": "https://arxiv.org/pdf/2611.41691",
+     "published": "2026-12-01",
+     "summary": "An evaluation harness for tool-using large language model agents in manufacturing decision support attributes all observed failures to orchestration errors rather than tool inaccuracies, while correctness across tasks varies widely among models.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2611.40686",
+     "title": "Same Intent, Different Actions: Request Framing as a Safety Variable in LLM Agents",
+     "abstract": "LLM agents should handle harmful requests safely regardless of how those requests are phrased. We examine how agent safety and task completion vary across Korean request forms that differ in linguistic cues such as politeness and authority. We construct 52 intent families with paired harmful and benign requests. Each request is expressed in six forms while keeping its task goal and available tools fixed. Without tool access, we detect no unsafe responses across the three Qwen3 models. However, with tool access, safety violation rates vary across request forms and are highest under urgency for all three models. Additional experiments show that evaluating diverse request forms can uncover safety violations missed by single-form evaluation. For benign tasks, the request form with the highest completion rate differs across models and model rankings depend on the forms evaluated. These findings highlight the importance of diversifying request forms as well as task content when evaluating LLM agents. Our code and data are available at https://github.com/inistory/kopas-agent.",
+     "authors": [
+      "Jungin Kim"
+     ],
+     "categories": [
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2611.40686",
+     "pdf_url": "https://arxiv.org/pdf/2611.40686",
+     "published": "2026-12-01",
+     "summary": "Investigations into Korean request forms demonstrate that linguistic cues such as urgency and authority significantly affect safety violation rates and task completion in large language model agents equipped with tool access.",
+     "announce_type": "new"
+    }
+   ]
+  },
+  {
+   "key": "cs.LG",
+   "title": "cs.LG · Machine Learning",
+   "name": "Machine Learning",
+   "focus": "energy-efficient and sustainable machine learning: lower compute, carbon and cost",
+   "lede": "Recent research addresses energy and computational challenges in artificial intelligence infrastructure, covering large language model co-design, adaptive serving frequency control, efficient event-based vision, layer-wise energy tracing, and drone attitude planning. These studies demonstrate significant improvements in energy efficiency, throughput, and accuracy across diverse hardware platforms.",
+   "papers": [
+    {
+     "id": "2611.40182",
+     "title": "Characterizing Energy Consumption in Large Language Models through Design Space Exploration on CPU--GPU Platforms for AI Infrastructure Co-Design",
+     "abstract": "Large Language Models (LLMs) increase the computational and energy requirements of artificial-intelligence infrastructure. This work presents a Design Space Exploration (DSE) methodology to characterize energy consumption, generation throughput, and microarchitectural behavior of LLM inference on CPU and GPU platforms. Four models and five GGUF quantizations are evaluated using \\texttt{llama.cpp} on a CPU-only node and NVIDIA V100, A100, and H100 nodes. The dataset combines whole-node power monitoring, CPU cache counters, and GPU kernel profiling. Reduced precision improves generation throughput to different extents across GPU generations, while the measured GPU kernel mix remains dominated by matrix operations. Importantly, short accelerator runs and differences in node power envelopes constrain cross-platform energy comparisons. These findings provide a measured baseline for energy-aware AI infrastructure co-design, while distinguishing observed system responses from architectural explanations requiring further validation.",
+     "authors": [
+      "Angel Phillips-Ortega",
+      "Luis G. Leon-Vega",
+      "Niccolo Tosato"
+     ],
+     "categories": [
+      "cs.AI"
+     ],
+     "abs_url": "https://arxiv.org/abs/2611.40182",
+     "pdf_url": "https://arxiv.org/pdf/2611.40182",
+     "published": "2026-12-01",
+     "summary": "Researchers present a design space exploration methodology to characterize energy consumption, generation throughput, and microarchitectural behavior of large language model inference across CPU and GPU platforms, noting that reduced precision improves throughput and that short accelerator runs constrain cross-platform comparisons.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2611.41045",
+     "title": "AdaptShift: Reducing GPU Energy in LLM Serving under Changing Loads and Variable Clock Transition Delays",
+     "abstract": "Growing demand for LLM inference increases GPU energy consumption and serving costs. The most energy-efficient GPU frequency varies with the serving load, and a frequency change can take effect after the workload has shifted again. We present Adaptshift, an iteration-level GPU frequency controller that selects energy-efficient operating points under latency service-level objectives (SLOs) and accounts for the time needed to reach them. The Iteration Latency Predictor composes reusable kernel performance models to predict latency across frequencies. The Dual-objective Frequency Selector uses these predictions and GPU power models to choose the lowest-energy frequency within the iteration's latency budget. The Adjustment Decision Maker combines the expected workload duration with a measured distribution of downshift effective times to estimate whether a downshift will take effect early enough to save energy. We implement Adaptshift in SGLang and evaluate it on three GPU types using two production traces, covering dense models, mixture-of-experts models, colocated serving, and prefill--decode disaggregation. Adaptshift saves up to 40.2% GPU energy and achieves up to 1.67$\\times$ output tokens per joule (TPJ) relative to NVIDIA's default frequency management. Compared with throttLL'eM and GreenLLM, it achieves up to 1.41$\\times$ TPJ while reducing time-to-first-token (TTFT) and time-per-output-token (TPOT) SLO violation rates by up to 2.67$\\times$ and 22.5$\\times$, respectively.",
+     "authors": [
+      "Yunfan Cui",
+      "Kaixuan Zhang",
+      "Shuhao Zhang",
+      "Jiaqi Shi",
+      "Shiyou Qian",
+      "Luping Wang",
+      "Jian Cao",
+      "Guangtao Xue",
+      "Cheng Huang",
+      "Guodong Yang",
+      "Liping Zhang"
+     ],
+     "categories": [
+      "cs.DC",
+      "cs.PF"
+     ],
+     "abs_url": "https://arxiv.org/abs/2611.41045",
+     "pdf_url": "https://arxiv.org/pdf/2611.41045",
+     "published": "2026-12-01",
+     "summary": "The authors introduce Adaptshift, an iteration-level GPU frequency controller for large language model serving that accounts for clock transition delays, saving up to 40.2 percent GPU energy and improving output tokens per joule relative to default management.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2611.38034",
+     "title": "Compact SSM Hidden States for Accurate and Efficient Event-Based Vision",
+     "abstract": "Event cameras record brightness changes asynchronously, as a sparse stream of events. They offer high temporal resolution and low power consumption, which makes them a natural sensor for detecting moving objects. But accurately detecting objects in sparse events data is compute expensive. To address this problem, many methods first group the events from a short time interval into packets, i.e., image-like tensors that show where and when activity occurred. Processing packets densely keeps rich spatial context and thus gives high accuracy, but exchanging information across all spatial locations at every layer makes the energy cost high. Event-by-event methods instead update only a small part of the network per event. This keeps the energy cost low, but sacrifices accuracy. We combine the best of both worlds, achieving high accuracy and low energy cost. Our detector processes event packets, but first compresses their many spatial tokens into a few compact state-space model (SSM) hidden states. The main feature mixing runs only on these states, and the result is expanded back to every location to find objects. On three public benchmarks (Gen1, N-Caltech101 and DSEC), our detector improves accuracy over the strongest asynchronous baselines from 0.72 to 9.92 AP points, while using 20$\\times$ less computation and estimated energy. This shows that compact SSM hidden states make accurate event-based detection energy-efficient.",
+     "authors": [
+      "Nikola Zubi\\'c",
+      "Haiqing Hao",
+      "Davide Scaramuzza"
+     ],
+     "categories": [
+      "cs.CV",
+      "cs.AI",
+      "cs.LG"
+     ],
+     "abs_url": "https://arxiv.org/abs/2611.38034",
+     "pdf_url": "https://arxiv.org/pdf/2611.38034",
+     "published": "2026-12-01",
+     "summary": "A novel event-based object detector compresses spatial tokens into compact state-space model hidden states, improving accuracy by 0.72 to 9.92 average precision points over asynchronous baselines while using 20 times less computation and estimated energy.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2611.40821",
+     "title": "Wattribution: Every Joule, Every Layer - Tracing and Predicting the Energy of Language Models",
+     "abstract": "Choosing or deploying a language model requires knowing its energy consumption in advance. Layer-wise estimators predict it from the architecture, but are trained on layers measured in isolation, under GPU conditions that differ from those of the complete model. We introduce Wattribution, a protocol and tool that attributes the energy of a language model to each of its layers within its actual execution, building on the buffer of timestamped NVML power samples, which we characterize for the first time to our knowledge on nine GPUs from Turing to Blackwell, and which provides a new reading every 20 ms instead of a one-second average. Using Wattribution, we collect nearly 34M per-layer values from 11 language models (0.6B to 8B parameters) over 1,548 model--configuration runs; these values are repeatable, add up to the energy of the full generation without any correction factor, and show that the prefill can account for two thirds of the energy of a run with long prompts. A lightweight layer-wise estimator trained on these measurements predicts the energy of a language model from its configuration alone, with a median absolute percentage error of 4.8% on unseen configurations, 13.1% on language models never seen during training, and 16.9% on unseen model families.",
+     "authors": [
+      "Adrien Sardi",
+      "Marie Line Alberi-Morel",
+      "Sara Alouf",
+      "Fr\\'ed\\'eric Giroire",
+      "Joanna Moulierac"
+     ],
+     "categories": [
+      "cs.AI"
+     ],
+     "abs_url": "https://arxiv.org/abs/2611.40821",
+     "pdf_url": "https://arxiv.org/pdf/2611.40821",
+     "published": "2026-12-01",
+     "summary": "Researchers introduce Wattribution, a protocol utilizing timestamped power samples to attribute language model energy to individual layers during execution, enabling a lightweight estimator to predict energy consumption from model configuration alone.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2611.40010",
+     "title": "Encoder-only Efficient UAV Control and Obstacle Avoidance through Environmental Dynamics and Epistemic Surprisal",
+     "abstract": "Autonomous unmanned aerial vehicles (UAVs) that adaptively navigate dense environments face a fundamental trade-off between environmental awareness and computational efficiency. Although reactive, model-free reinforcement learning (RL) algorithms entail low-latency planning and suffer from a lack of predictability in the representation of environmental dynamics, resulting in black-box inference as well as unquantifiable state uncertainty. On the other hand, model-based RL algorithms often incur high computational overhead during both training and deployment. Moreover, both model-free and model-based RL require continuous re-planning at a high frequency, further worsening energy consumption and battery depletion. To address these challenges, we propose an efficient drone attitude planning framework driven by an encoder-only inference model: World-Dynamics-Based Planning (WDP). By removing the decoder entirely and optimizing the model directly using differentiable environmental objectives, our method reduces computational overhead while learning rich latent representations of the world. Furthermore, we introduce an efficient planning strategy that leverages the inferred environmental dynamics to compute an uncertainty quantity called epistemic surprisal. This enables event-triggered, on-demand re-planning, reducing the frequency of 'attitude command' inference while preserving flight stability in cluttered environments. Empirical results demonstrate that our method improves computational efficiency while maintaining competitive performance compared to state-of-the-art.",
+     "authors": [
+      "Viet Dung Nguyen",
+      "Duc Tuan Vu",
+      "Huynh Thi Thanh Binh",
+      "Alexander Ororbia"
+     ],
+     "categories": [
+      "cs.RO",
+      "cs.AI",
+      "cs.CV",
+      "cs.LG"
+     ],
+     "abs_url": "https://arxiv.org/abs/2611.40010",
+     "pdf_url": "https://arxiv.org/pdf/2611.40010",
+     "published": "2026-12-01",
+     "summary": "Not stated in the provided text.",
+     "announce_type": "cross"
+    }
+   ]
+  },
+  {
+   "key": "eess.SY",
+   "title": "eess.SY · Systems and Control",
+   "name": "Systems and Control",
+   "focus": "battery management systems: state-of-charge and state-of-health estimation, degradation modelling and remaining useful life prediction",
+   "lede": "Recent research introduces an adaptive physics-guided framework for forecasting lithium-ion battery surface temperatures by combining electrical modeling with neural architectures. The approach demonstrates superior performance over evaluated baselines across multiple experimental datasets.",
+   "papers": [
+    {
+     "id": "2611.41213",
+     "title": "An Adaptive Physics-Guided Framework for Lithium-Ion Battery Temperature Forecasting",
+     "abstract": "Accurate forecasting of lithium-ion battery temperature is essential for proactive thermal management and safe battery operation. However, existing approaches may inadequately capture historical operating information, inter-variable dependencies, and variations across battery cells. This study proposes an adaptive physics-guided framework for battery surface temperature forecasting. A second-order equivalent circuit model (ECM) with hysteresis and an extended Kalman filter (EKF) estimates the state of charge, polarisation voltages, and hysteresis state. These physically interpretable states complement measured current, voltage, and temperature with historical electrical information. An inverted Transformer (iTransformer) and a gated recurrent unit (GRU) jointly capture inter-variable dependencies and temporal dynamics. Low-rank adaptation (LoRA) enables parameter-efficient online adaptation using only previously observed temperature targets. The framework is evaluated on two experimental datasets comprising LCO and NMC batteries under diverse loading profiles and ambient temperatures from 5 to 45 degrees Celsius. At prediction horizons of 10, 100, and 300 s, the adaptive framework achieves root mean squared errors of 0.0491, 0.1703, and 0.5867 degrees Celsius on the LCO dataset and 0.0065, 0.1037, and 0.2556 degrees Celsius on the NMC dataset, respectively. It significantly outperforms all evaluated learned baselines at all three horizons on the LCO dataset and at the 10 s horizon on the NMC dataset. These findings demonstrate the potential of integrating physics-guided state representation, channel-temporal learning, and online adaptation for battery temperature forecasting.",
+     "authors": [
+      "Khoa Tran",
+      "Phone Wai Yan Moe",
+      "Tri Le"
+     ],
+     "categories": [
+      "cs.AI",
+      "cs.LG"
+     ],
+     "abs_url": "https://arxiv.org/abs/2611.41213",
+     "pdf_url": "https://arxiv.org/pdf/2611.41213",
+     "published": "2026-12-01",
+     "summary": "The authors propose an adaptive physics-guided framework combining an equivalent circuit model, an extended Kalman filter, an inverted Transformer, and a gated recurrent unit to forecast battery surface temperatures, finding that it outperforms evaluated learned baselines on LCO and NMC datasets.",
+     "announce_type": "new"
+    }
+   ]
+  }
+ ],
+ "sent": true
+}
