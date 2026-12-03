@@ -1,0 +1,165 @@
+{
+ "date": "2026-12-03",
+ "issued": "2026-12-03T06:20:46.984971+00:00",
+ "total": 767,
+ "sections": [
+  {
+   "key": "cs.CL",
+   "title": "cs.CL · Computation and Language",
+   "name": "Computation and Language",
+   "focus": "conversational AI, dialogue systems, LLM agents and retrieval-augmented generation",
+   "lede": "Recent research addresses core limitations in conversational AI and agentic systems by introducing structured memory frameworks, trajectory-based confidence estimation, inference-time dialogue planning, and evolutionary solver optimization. These studies collectively advance the reliability, long-term consistency, and reasoning capabilities of large language models across diverse interactive and computational tasks.",
+   "papers": [
+    {
+     "id": "2612.03541",
+     "title": "Schema-Mem: Structured and Evolving Memory for Long-term Conversational Knowledge",
+     "abstract": "Long-term conversational agents require memory systems that continuously acquire and maintain user-specific knowledge from unstructured dialogue histories. Existing LLM memory solutions often rely on flat text storage or coarse summaries, which suffer from redundancy and weak factual grounding, making it difficult to reason over evolving information in long-term interactions. To address this issue, we propose \\textit{Schema-Mem}, a structured and evolving memory framework inspired by Schema Theory in cognitive psychology, which represents conversational knowledge as fact-level schema units. Schema-Mem incrementally builds a connected memory graph by extracting key facts from each dialogue turn, linking related historical units through hybrid lexical-semantic search, and refining memory via LLM-based verification to resolve conflicts and incorporate new details. For response generation, it performs multi-source retrieval to provide grounded evidence for reliable answers. Extensive experiments on LoCoMo and LongMemEval show the efficacy of Schema-Mem in maintaining long-term memory and producing reliable responses during extended interactions.",
+     "authors": [
+      "Jiajun Zhu",
+      "Kai Zhang",
+      "Meikai Bao",
+      "Ye Liu",
+      "Yalong He",
+      "Renyu Zhu",
+      "Runze Wu"
+     ],
+     "categories": [
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.03541",
+     "pdf_url": "https://arxiv.org/pdf/2612.03541",
+     "published": "2026-12-03",
+     "summary": "The authors propose Schema-Mon, a structured and evolving memory framework that represents conversational knowledge as fact-level schema units within a connected memory graph, demonstrating efficacy in maintaining long-term memory on LoCoMo and LongMemEval.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.03206",
+     "title": "DoG: Sniffing Out Overconfidence in LLM Agents via Post-hoc Trajectory Restructuring",
+     "abstract": "The overconfidence of Large Language Model (LLM) agents poses a critical challenge to their reliable deployment for complex, high-stakes tasks. Current confidence estimation methods predominantly treat agent execution as a flat, time-ordered sequence. This oversimplification fundamentally fails to capture the complex logical dependencies, branching paths, error propagation, and tool interactions inherent in agentic reasoning. To address this, we introduce DAG of Grounds (DoG), a novel method for agent confidence estimation via post-hoc trajectory restructuring. By transforming linear trajectories into Directed Acyclic Graphs (DAGs), DoG explicitly maps the grounding of an agent's final answer to its intermediate reasoning steps and tool outputs. We evaluate DoG on three benchmarks (GAIA, GPQA, and HLE), which involve long-horizon reasoning and iterative tool use. DoG outperforms existing calibration methods designed for general LLM outputs, performs comparably to or better than methods specifically designed for agent trajectories, and remains well calibrated across different LLM backbones and tool settings when its calibrator is fit on each. Without refitting, its ranking of trajectories also transfers across benchmarks, backbones, and tool settings. Furthermore, we release an interactive diagnostic tool that offers interpretability for analyzing opaque failure modes. Together, these contributions establish a structured, graph-based paradigm for confidence estimation that \"sniffs out\" overconfidence in autonomous systems.",
+     "authors": [
+      "Hyunjun Jeon",
+      "Dongha Lim",
+      "Kunwoong Kim",
+      "Daewon Choi",
+      "Jinwoo Shin"
+     ],
+     "categories": [
+      "cs.AI",
+      "cs.CL",
+      "cs.LG"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.03206",
+     "pdf_url": "https://arxiv.org/pdf/2612.03206",
+     "published": "2026-12-03",
+     "summary": "The authors introduce DAG of Grounds, a method that transforms linear agent trajectories into Directed Acyclic Graphs for post-hoc confidence estimation, outperforming existing calibration methods across GAIA, GPQA, and HLE benchmarks.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.02814",
+     "title": "Imagine Before You Answer: Inference-Time Planning for Multi-Turn Dialogue",
+     "abstract": "RLHF-trained language models are typically optimized during training for the quality of individual responses and deployed with fixed parameters, without explicitly optimizing for how each response shapes subsequent user behavior. Yet dialogue is inherently sequential: a response that appears preferable in isolation, such as a confident answer to an ambiguous request, may lead to a worse conversational outcome than a seemingly less helpful response, such as a clarifying question. We propose imagined-conversation planning, an inference-time method that couples a preference oracle, an LLM-based user simulator, and a conversation-level value function. For each candidate response, the model imagines how the conversation would unfold over $H$ assistant-user exchanges, evaluates the resulting trajectories using turn-level preference rewards, a terminal conversation score, or their combination, and selects the candidate with the highest estimated objective, inspired by the principles of model predictive control. We use a preference reward defined relative to a fixed reference policy to avoid the degeneracy of comparing a policy against its own samples. We also discuss gradient-based local policy adaptation as an extension and examine the challenges of differentiating through discrete rollouts. We evaluate the resulting conversations on PRISM and ColBench, using multiple LLM-based evaluators to compare the three planning objectives against direct sampling and Best-of-$K$ selection. Our preliminary results highlight the potential of conversational lookahead to improve response selection and suggest that the effectiveness of inference-time planning depends on the choice of planning objective.",
+     "authors": [
+      "Fatemeh Fardno",
+      "Vishesh Prasad",
+      "Arindam Banerjee"
+     ],
+     "categories": [
+      "cs.CL",
+      "cs.AI",
+      "cs.LG",
+      "cs.SY",
+      "eess.SY"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.02814",
+     "pdf_url": "https://arxiv.org/pdf/2612.02814",
+     "published": "2026-12-03",
+     "summary": "The authors propose an inference-time planning method for multi-turn dialogue that uses an LLM-based user simulator and conversation-level value function to imagine future exchanges, evaluating the approach on PRISM and ColBench.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.02477",
+     "title": "EpicCO: Evolving Frontier Solvers for Combinatorial Optimization with LLM Agents",
+     "abstract": "Large language models (LLMs) have shown promise in designing heuristics for combinatorial optimization, but most existing approaches focus on modifying individual functions within relatively simple solvers, where substantial improvements are easier to achieve. Whether LLM agents can further improve state-of-the-art solvers refined by experts over many years remains an open question. To this end, we formulate solver improvement as an evolutionary search over complete solver implementations. We propose EpicCO, a multi-agent framework in which one lead and two scout islands explore diverse source-code modifications, with migration integrating improvements into the lead solver and paired statistical tests guiding reliable selection. We evaluate EpicCO on eight state-of-the-art solvers covering four classical combinatorial optimization problems (capacitated vehicle routing, job-shop scheduling, two-dimensional bin packing, and weighted vertex coloring) and four problems involving real-world or industrial data (maximum-weight independent set, critical node detection, glass cutting, and last-mile routing). Experimental results demonstrate that EpicCO consistently improves all eight solvers and achieves new state-of-the-art results under comparable or smaller computational budgets. Specifically, it reduces the gap to the best-known solutions from 0.238% to 0.089% in vehicle routing, from 3.80% to 1.51% in weighted vertex coloring, from 0.305% to 0.222% in maximum-weight independent set, and from 41.09% to 12.73% in glass cutting. EpicCO also improves job-shop scheduling and bin packing, achieves solutions that outperform the best published results in critical node detection by 0.86% on average, and attains a last-mile routing score of 0.02389, surpassing the challenge winner and all subsequently published results.",
+     "authors": [
+      "Ni Zhang",
+      "Kuan Xu",
+      "Zhiguang Cao"
+     ],
+     "categories": [
+      "cs.NE",
+      "cs.AI",
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.02477",
+     "pdf_url": "https://arxiv.org/pdf/2612.02477",
+     "published": "2026-12-03",
+     "summary": "The authors propose EpicCO, a multi-agent evolutionary framework for combinatorial optimization that modifies complete solver implementations, successfully improving eight state-of-the-art solvers across classical and real-world industrial problems.",
+     "announce_type": "cross"
+    },
+    {
+     "id": "2612.02922",
+     "title": "Remember Me: Enhancing Long-term Character Persistence in LLM-Generated Stories using Knowledge Graphs",
+     "abstract": "Despite advances in the instruction-following capabilities of LLMs, long-form content generated by state-of-the-art models still lacks coherence and consistency. Previous work in Question Answering and factual text generation has leveraged knowledge graphs (KG)' representation capabilities, but there have been limited efforts to incorporate KGs in creative tasks. To improve LLMs' zero-shot performance in narrative generation, we propose a multi-agent story generation pipeline with knowledge graphs as long-term context storage to improve character and relationship consistency in long fiction. To this end, we designed and tested a pipeline that can generate long narratives chapter by chapter with LLM agents responsible for generation planning, knowledge graph extraction, and next chapter generation. We also created a comprehensive list of starting prompts to evaluate the pipeline's performance across genres. In order to evaluate the pipeline quantitatively, we devised a novel retention-based story consistency metric due to a gap in effective quantitative metrics for unreferenced text generation. The character retention metrics and relationship retention metrics reflect a narrative's long-term consistency across chapters. Through a statistical analysis of stories generated with the multi-agent KG pipeline and those generated with naive prompting, we found significant improvement in retention and cohesion in stories generated with KG guidance.",
+     "authors": [
+      "Alvin Tan",
+      "Jay Campanell",
+      "Richa Misra",
+      "Naina Panjwani",
+      "Jessica Fu",
+      "Rida Faraz",
+      "Joel Walsh"
+     ],
+     "categories": [
+      "cs.CL",
+      "cs.AI"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.02922",
+     "pdf_url": "https://arxiv.org/pdf/2612.02922",
+     "published": "2026-12-03",
+     "summary": "The authors propose a multi-agent story generation pipeline using knowledge graphs as long-term context storage, finding significant improvements in character and relationship retention for long-form narrative generation.",
+     "announce_type": "new"
+    }
+   ]
+  },
+  {
+   "key": "cs.LG",
+   "title": "cs.LG · Machine Learning",
+   "name": "Machine Learning",
+   "focus": "energy-efficient and sustainable machine learning: lower compute, carbon and cost",
+   "lede": "New research addresses the growing computational and energetic costs of artificial intelligence by targeting token usage in language model agents. A newly published paper demonstrates that multi-objective search techniques can significantly reduce token consumption without compromising task performance.",
+   "papers": [
+    {
+     "id": "2612.02484",
+     "title": "Search-Based Context Engineering for AI Agents: Optimizing Token Usage and Task Performance",
+     "abstract": "LLM-based agents rely on tools to retrieve the information needed to solve complex tasks. However, every retrieved token enlarges the context, increasing cost and energy consumption. Context engineering addresses this trade-off, yet its design space is too large to explore manually, and existing search-based approaches optimize only isolated aspects of an agent rather than its entire context. To fill this gap, we approach context engineering as a multi-objective search problem and use NSGA-II with accuracy and token usage as objectives to simultaneously optimize an agent's system prompt, its tool-call budget, and the parameters controlling how much content its tools return. We evaluate our approach with two open-weight LLMs on fact verification and question-answering benchmarks against the baseline configuration. On fact verification, NSGA-II finds configurations that reduce token usage by 8%-27% without any significant loss in accuracy. On question answering, token usage is reduced by up to 23%, and in most cases NSGA-II again finds configurations that reduce token usage without sacrificing accuracy. These results show that search-based optimization is an effective approach to design agents that are both accurate and efficient.",
+     "authors": [
+      "Alina Geiger",
+      "Lukas Twist",
+      "Giusy Annunziata",
+      "Ruizhen Gu",
+      "Franz Rothlauf",
+      "Dominik Sobania"
+     ],
+     "categories": [
+      "cs.NE",
+      "cs.AI"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.02484",
+     "pdf_url": "https://arxiv.org/pdf/2612.02484",
+     "published": "2026-12-03",
+     "summary": "Researchers frame context engineering for language model agents as a multi-objective search problem using NSGA-II, finding that optimizing system prompts, tool-call budgets, and return content parameters reduces token usage by up to 27 percent across fact verification and question-answering benchmarks without significant accuracy loss.",
+     "announce_type": "cross"
+    }
+   ]
+  },
+  {
+   "key": "eess.SY",
+   "title": "eess.SY · Systems and Control",
+   "name": "Systems and Control",
+   "focus": "battery management systems: state-of-charge and state-of-health estimation, degradation modelling and remaining useful life prediction",
+   "lede": "",
+   "papers": []
+  }
+ ],
+ "sent": true
+}
