@@ -1,0 +1,135 @@
+{
+ "date": "2026-12-04",
+ "issued": "2026-12-04T14:23:57.096871+00:00",
+ "total": 827,
+ "sections": [
+  {
+   "key": "cs.CL",
+   "title": "cs.CL · Computation and Language",
+   "name": "Computation and Language",
+   "focus": "conversational AI, dialogue systems, LLM agents and retrieval-augmented generation",
+   "lede": "Recent research addresses core challenges in conversational AI and dialogue systems, focusing on agentic memory evolution, trajectory analysis, and decision-making risks. Studies examine how large language model agents handle ambiguity, evaluate tool-use safety, and derive game-theoretic equilibria rather than merely memorizing textbook solutions.",
+   "papers": [
+    {
+     "id": "2612.05645",
+     "title": "E2Mem: Learning to Evolve Agentic Memory Efficiently via Reasoning within Semantic Boundaries",
+     "abstract": "Memory-augmented LLM agents leverage historical experiences and contextual knowledge to support robust long-horizon reasoning and interactions. However, existing RL-based memory agents face critical bottlenecks: memory construction often operates on pre-defined structures and isolated sentences or fixed-length chunks, ignoring cross-turn semantic dependencies and leading to severe redundancy and fragmentation. To address these issues, we propose \\textbf{E2Mem}, an efficient evolution paradigm for agentic memory via \\textit{Reasoning within Semantic Boundaries}. E2Mem redefines the basic memory unit from isolated chunks to segments partitioned by semantic boundaries, ensuring semantic continuity and preserving information integrity during memory construction. Building upon these semantic boundaries, we introduce a reasoning-driven memory construction mechanism that empowers agents to autonomously explore optimal memory construction strategies, replacing rigid pre-defined constraints. Finally, reinforcement learning (RL) is integrated to enhance the agent's memory refinement capabilities. Experimental results on the LongMemEval benchmark demonstrate that E2Mem achieves a 2.7$\\times$ context compression ratio, substantially reducing memory cost while still outperforming strong baselines in accuracy (i.e., 4.1\\%$\\sim$47.0\\% gains).",
+     "authors": [
+      "Haoyue Zhang",
+      "Zeyu Liu",
+      "Jinghe Zhao",
+      "Hualei Zhang",
+      "Jie Zhang",
+      "Song Guo"
+     ],
+     "categories": [
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.05645",
+     "pdf_url": "https://arxiv.org/pdf/2612.05645",
+     "published": "2026-12-04",
+     "summary": "The authors propose E2Mem, an efficient memory evolution paradigm utilizing semantic boundaries and reinforcement learning, which achieves a 2.7-fold context compression ratio and accuracy gains ranging from 4.1% to 47.0% on the LongMemEval benchmark.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.05702",
+     "title": "A Survey for LLM Agent Trajectory Analysis: From Failure Attribution to Enhancement",
+     "abstract": "Large language model (LLM) agents execute tasks autonomously through natural language reasoning, multi-agent collaboration, and tool integration. Their nondeterministic decisions and complex interactions can obscure the causes of failures in long execution trajectories, complicating diagnosis and repair. This survey reviews trajectory analysis for failure attribution and system enhancement in LLM agents. We examine 55 papers published between early 2025 and April 2026 across software engineering, artificial intelligence, and human-computer interaction. We organize the literature around five dimensions: failure taxonomy, failure attribution, system enhancement and optimization, trajectory monitoring and analysis tools, and datasets and benchmarks. The field has progressed from simple LLM prompting to causal inference, fine-tuned tracer models, and dynamic intervention, but step-level attribution accuracy remains limited and benchmarks still lack diversity. We identify four complementary taxonomic perspectives, four methodological paradigms for attribution, and three families of enhancement strategies. Our assessment of existing benchmarks highlights a shift toward full observability and annotation of unrecoverable failures. We outline how fault localization, program repair, and empirical methods from software engineering can help diagnose failures and improve LLM agents. We maintain a regularly updated collection of papers on LLM agent trajectory analysis at https://github.com/IcyFeather233/Awesome-LLM-Agent-Trajectory-Analysis.",
+     "authors": [
+      "Junjie Wang",
+      "Yawen Wang",
+      "Mengzhuo Chen",
+      "Xiaofei Xie",
+      "Chunyang Chen",
+      "Fangwen Mu",
+      "Zhe Liu",
+      "Qing Wang"
+     ],
+     "categories": [
+      "cs.AI",
+      "cs.CL",
+      "cs.LG"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.05702",
+     "pdf_url": "https://arxiv.org/pdf/2612.05702",
+     "published": "2026-12-04",
+     "summary": "The authors present a survey of 55 papers published between early 2025 and April 2026 examining trajectory analysis for failure attribution and system enhancement in large language model agents across software engineering, artificial intelligence, and human-computer interaction.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.05041",
+     "title": "MuddleBench: Benchmarking LLM Agents Across Surface Ambiguity and Information Completeness",
+     "abstract": "Not every context-dependent request requires an LLM agent to ask for clarification, and not every clear request gives the agent enough information to act. This distinction reveals two properties of user requests---surface ambiguity and information completeness---that existing benchmarks do not independently vary within the same request. We introduce MuddleBench, a benchmark of 5,383 items in which every request comes in four matched versions that cross the two properties in a 2$\\times$2 design. We build the items by applying 13 ambiguity rules and 19 completeness rules, induced from existing datasets, to rewriting data, information-removal data and executable agent benchmarks; in every item, the missing argument has two legal values that lead to different outcomes. Across 14 open-weight models, decisions to ask are largely insensitive to surface ambiguity, but agents often act without asking when information is missing. On held-out tasks from these sources, fine-tuning on the four matched versions largely removes this failure, whereas fine-tuning on the clear versions alone teaches agents to ask about ambiguity that the context resolves; training on single decisions, however, lowers success on the original multi-turn tasks. Together, these findings show how matched comparisons can both diagnose and improve agents' clarification decisions, while highlighting the need to retain competence in full interactions.",
+     "authors": [
+      "Beiduo Chen",
+      "Muxi Chen",
+      "Wenyu Jiang",
+      "Jianhuan Zhuo",
+      "Tianwen Jiang",
+      "Qiuyong Xiao",
+      "Jihong Zhang",
+      "Barbara Plank"
+     ],
+     "categories": [
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.05041",
+     "pdf_url": "https://arxiv.org/pdf/2612.05041",
+     "published": "2026-12-04",
+     "summary": "The authors introduce MuddleBench, a 5,383-item benchmark with a 2x2 design crossing surface ambiguity and information completeness, finding that open-weight models are largely insensitive to surface ambiguity when deciding whether to ask for clarification.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.05236",
+     "title": "Risk-Aware Decision-Making in LLM Agents: Evaluating Abstention, Verification, and Evidence Freshness",
+     "abstract": "Agents based on large language models (LLMs) that utilize tools must make a critical decision before taking any action: whether to act immediately, verify information first, seek clarification from the user, or abstain. This decision becomes more complex when previously verified evidence is no longer valid, requiring the agent to determine its validity through timestamps or event logs. We investigate this issue using two controlled test sets across five simulated tool-use domains. We compare five approaches: direct prompting, cautious prompting, self-review, always-verify, and a \"checklist-and-rule\" method. Five open-weight models were evaluated on both sets: Qwen2.5 (in 3B, 7B, 14B, and 32B-AWQ variants) and Mistral-Nemo 12B. The effectiveness of the checklist approach varies across models. Compared to direct prompting, the checklist leads to a significant increase in unsafe actions for the 3B and 7B models, whereas it results in a decrease for the Nemo model. For the 14B and 32B models, the shift is in the desired direction; however, on the compound benchmark, these differences are statistically inconclusive. The 32B model achieves the highest paired accuracy on the compound benchmark: no unsafe actions were observed across 144 non-ACT episodes, though this does not imply the complete absence of risk. Paired accuracy is 95.1%, with an average of 1.22 model invocations per episode. Removing the \"evidence freshness\" component from the checklist results in an 18.1 percentage-point drop in this model's paired accuracy, and the confidence interval for this difference does not include zero. Nevertheless, the outcome accuracy of the 32B model in single-factor stale-evidence scenarios is only 58.3%. The gold labels were determined by the author and have not been independently validated. Furthermore, the method was revised following an error analysis conducted on the development domains.",
+     "authors": [
+      "Hamed Razavi"
+     ],
+     "categories": [
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.05236",
+     "pdf_url": "https://arxiv.org/pdf/2612.05236",
+     "published": "2026-12-04",
+     "summary": "The authors investigate risk-aware decision-making in tool-using large language model agents across five simulated domains, evaluating five approaches and finding that checklist methods yield varying safety results depending on model scale.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.04366",
+     "title": "Equilibrium or Retrieval? Do LLM Agents Derive or Recall Game-Theoretic Equilibria, and What That Means for Mechanism Design",
+     "abstract": "Large language models (LLMs) play textbook games well, but a model can reach the textbook answer in two ways: by deriving it from the rules, or by recognising a famous game and recalling its answer. We separate the two with isomorphic twins. Each question is asked in its standard wording and in disguised wordings with identical numbers, rules and information but no game vocabulary, and every answer is paired with a competence check in the same wording. In four pre-registered studies, four models from four developers answer 20,368 questions about a Vickrey auction, a Cournot duopoly, a finitely repeated prisoner's dilemma and a public goods game. The answer differs by model. Two models solve a Cournot game they no longer recognise and are not fooled by traps that make the textbook answer wrong. A third loses the equilibrium step by step as recognition falls, and gives the textbook answer about five times as often in its standard wording. A fourth loses it as soon as the game's familiar vocabulary goes. In the prisoner's dilemma, recognition retrieves a script of cooperation rather than the equilibrium, and logit quantal response equilibrium (QRE) fails pre-registered calibration for every model. We then derive mechanisms for QRE agents, including a closed-form cooperation subsidy, and prove a ceiling: below the subsidy's halfway point, no regular QRE produces cooperation above one half, at any precision. In a pre-registered test, the subsidy derived from fitted QRE reaches its target in every model but overpays by up to twenty times, and classical theory predicts the response better. The low fitted precision reflected cooperation that QRE cannot represent, not insensitivity to incentives.",
+     "authors": [
+      "Meet Mehta"
+     ],
+     "categories": [
+      "cs.GT",
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.04366",
+     "pdf_url": "https://arxiv.org/pdf/2612.04366",
+     "published": "2026-12-04",
+     "summary": "The authors use isomorphic twins with disguised wordings to test whether four large language models derive game-theoretic equilibria or recall famous games, finding that model performance varies and that recognition can trigger scripted cooperation.",
+     "announce_type": "cross"
+    }
+   ]
+  },
+  {
+   "key": "cs.LG",
+   "title": "cs.LG · Machine Learning",
+   "name": "Machine Learning",
+   "focus": "energy-efficient and sustainable machine learning: lower compute, carbon and cost",
+   "lede": "",
+   "papers": []
+  },
+  {
+   "key": "eess.SY",
+   "title": "eess.SY · Systems and Control",
+   "name": "Systems and Control",
+   "focus": "battery management systems: state-of-charge and state-of-health estimation, degradation modelling and remaining useful life prediction",
+   "lede": "",
+   "papers": []
+  }
+ ],
+ "sent": true
+}
