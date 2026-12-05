@@ -1,0 +1,289 @@
+{
+ "date": "2026-12-05",
+ "issued": "2026-12-05T15:15:09.832059+00:00",
+ "total": 4505,
+ "kind": "review",
+ "covered": [
+  "2026-11-30",
+  "2026-12-01",
+  "2026-12-03",
+  "2026-12-04"
+ ],
+ "sections": [
+  {
+   "key": "cs.CL",
+   "title": "cs.CL · Computation and Language",
+   "name": "Computation and Language",
+   "focus": "conversational AI, dialogue systems, LLM agents and retrieval-augmented generation",
+   "lede": "Recent research addresses core challenges in conversational AI and autonomous agents by advancing dialogue management strategies, long-term memory frameworks, and confidence estimation. These studies introduce novel computational methods to improve reasoning, reliability, and adaptation in complex multi-turn and agentic systems.",
+   "papers": [
+    {
+     "id": "2611.37484",
+     "title": "Comparing Dialogue Management Strategies with a Modular Platform for Conversational Agent Voting Advice Applications",
+     "abstract": "Voting Advice Applications (VAAs) rely on questionnaires to recommend parties or candidates to voters. However, voters perceive some of the VAA statements as too complex to answer meaningfully. In this paper, we present a platform that integrates a conversational agent into a VAA to support users in asking questions, reflecting on their preferences, and giving better-informed responses. The LLM-based chatbot contains specialized modules for guardrails, query routing, factual retrieval, and per-turn stance classification. It supports two dialogue management strategies: a reactive assistant and a proactive interviewer. We evaluate the modules on dedicated datasets and compare the two strategies in a user study with 75 participants. Users of the assistant mainly ask factual questions, whereas users of the interviewer mainly answer the chatbot's yes/no questions and state their own opinion more often. At the same time, participants tend to rate the interviewer as revealing a political stance of its own and as steering them toward an answer more than the assistant, with no conclusive differences in usability ratings, political interest, or vote certainty. The open-source platform is intended to support the community in investigating how different dialogue management strategies in conversational VAAs affect users' political knowledge and engagement. \\keywords{Voting Advice Applications \\and Conversational Agents \\and Stance Classification \\and Dialogue Management \\and Retrieval-Augmented Generation}",
+     "authors": [
+      "Selene B\\'aez Santamar\\'ia",
+      "Patric Salvisberg",
+      "Fynn Bachmann"
+     ],
+     "categories": [
+      "cs.HC",
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2611.37484",
+     "pdf_url": "https://arxiv.org/pdf/2611.37484",
+     "published": "2026-11-30",
+     "summary": "The authors present an open-source platform integrating a large language model chatbot into a voting advice application, finding in a user study that a proactive interviewer strategy leads users to state their opinions more often than a reactive assistant.",
+     "announce_type": "cross"
+    },
+    {
+     "id": "2612.03541",
+     "title": "Schema-Mem: Structured and Evolving Memory for Long-term Conversational Knowledge",
+     "abstract": "Long-term conversational agents require memory systems that continuously acquire and maintain user-specific knowledge from unstructured dialogue histories. Existing LLM memory solutions often rely on flat text storage or coarse summaries, which suffer from redundancy and weak factual grounding, making it difficult to reason over evolving information in long-term interactions. To address this issue, we propose \\textit{Schema-Mem}, a structured and evolving memory framework inspired by Schema Theory in cognitive psychology, which represents conversational knowledge as fact-level schema units. Schema-Mem incrementally builds a connected memory graph by extracting key facts from each dialogue turn, linking related historical units through hybrid lexical-semantic search, and refining memory via LLM-based verification to resolve conflicts and incorporate new details. For response generation, it performs multi-source retrieval to provide grounded evidence for reliable answers. Extensive experiments on LoCoMo and LongMemEval show the efficacy of Schema-Mem in maintaining long-term memory and producing reliable responses during extended interactions.",
+     "authors": [
+      "Jiajun Zhu",
+      "Kai Zhang",
+      "Meikai Bao",
+      "Ye Liu",
+      "Yalong He",
+      "Renyu Zhu",
+      "Runze Wu"
+     ],
+     "categories": [
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.03541",
+     "pdf_url": "https://arxiv.org/pdf/2612.03541",
+     "published": "2026-12-03",
+     "summary": "The authors propose Schema-Mon, a structured and evolving memory framework that represents conversational knowledge as fact-level schema units within a connected memory graph, demonstrating efficacy in maintaining long-term memory on LoCoMo and LongMemEval.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.03206",
+     "title": "DoG: Sniffing Out Overconfidence in LLM Agents via Post-hoc Trajectory Restructuring",
+     "abstract": "The overconfidence of Large Language Model (LLM) agents poses a critical challenge to their reliable deployment for complex, high-stakes tasks. Current confidence estimation methods predominantly treat agent execution as a flat, time-ordered sequence. This oversimplification fundamentally fails to capture the complex logical dependencies, branching paths, error propagation, and tool interactions inherent in agentic reasoning. To address this, we introduce DAG of Grounds (DoG), a novel method for agent confidence estimation via post-hoc trajectory restructuring. By transforming linear trajectories into Directed Acyclic Graphs (DAGs), DoG explicitly maps the grounding of an agent's final answer to its intermediate reasoning steps and tool outputs. We evaluate DoG on three benchmarks (GAIA, GPQA, and HLE), which involve long-horizon reasoning and iterative tool use. DoG outperforms existing calibration methods designed for general LLM outputs, performs comparably to or better than methods specifically designed for agent trajectories, and remains well calibrated across different LLM backbones and tool settings when its calibrator is fit on each. Without refitting, its ranking of trajectories also transfers across benchmarks, backbones, and tool settings. Furthermore, we release an interactive diagnostic tool that offers interpretability for analyzing opaque failure modes. Together, these contributions establish a structured, graph-based paradigm for confidence estimation that \"sniffs out\" overconfidence in autonomous systems.",
+     "authors": [
+      "Hyunjun Jeon",
+      "Dongha Lim",
+      "Kunwoong Kim",
+      "Daewon Choi",
+      "Jinwoo Shin"
+     ],
+     "categories": [
+      "cs.AI",
+      "cs.CL",
+      "cs.LG"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.03206",
+     "pdf_url": "https://arxiv.org/pdf/2612.03206",
+     "published": "2026-12-03",
+     "summary": "The authors introduce DAG of Grounds, a method that transforms linear agent trajectories into Directed Acyclic Graphs for post-hoc confidence estimation, outperforming existing calibration methods across GAIA, GPQA, and HLE benchmarks.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2611.35621",
+     "title": "EvoMoSkill: Evolving a Mixture-of-Skills for LLM Agents",
+     "abstract": "Enabling agent skills to autonomously refine reusable knowledge is a central challenge in adapting large language model (LLM) agents to real-world applications. Recent work treats skills as trainable external parameters, following the iterative optimization paradigm of deep learning. However, these methods typically optimize a single skill across tasks, so revisions that benefit one task group can disrupt others. A skill library can limit this interference, but raises questions across skill creation, task routing, failure attribution, and evaluation. We introduce EvoMoSkill, a mixture-of-skills framework that jointly optimizes a share skill, expert skills, and a router. Each optimization step applies Credit-Assigned Gradient Descent (CreAGD) in five stages: (1) Forward execution and credit assignment attributes execution failures to skill text or router scope; (2) Textual and routing gradient descent edits skills, creates experts, and revises routing; (3) Scope-conditioned paired evaluation compares candidates with the original system on tasks they would serve; (4) History-calibrated step acceptance checks gains against past outcomes and accepts revisions after validation-set checks; and (5) Optimizer memory accumulation uses rejected drafts and feedback to improve later updates. Experiments with five LLMs on five benchmarks demonstrate state-of-the-art performance, substantially outperforming human-authored skills, LLM-generated skills, and baselines that optimize only a single skill. These results show that evolving mixture-of-skills yields more adaptable agents. Code is available at https://github.com/Irving-Feng/EvoMoSkill .",
+     "authors": [
+      "Kehua Feng",
+      "Yuqi Tang",
+      "Qiang Zhang",
+      "Keyan Ding",
+      "Huajun Chen"
+     ],
+     "categories": [
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2611.35621",
+     "pdf_url": "https://arxiv.org/pdf/2611.35621",
+     "published": "2026-11-30",
+     "summary": "The authors introduce EvoMoSkill, a mixture-of-skills framework that jointly optimizes a shared skill, expert skills, and a router using a five-stage gradient descent process, achieving state-of-the-art performance across five benchmarks.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.05645",
+     "title": "E2Mem: Learning to Evolve Agentic Memory Efficiently via Reasoning within Semantic Boundaries",
+     "abstract": "Memory-augmented LLM agents leverage historical experiences and contextual knowledge to support robust long-horizon reasoning and interactions. However, existing RL-based memory agents face critical bottlenecks: memory construction often operates on pre-defined structures and isolated sentences or fixed-length chunks, ignoring cross-turn semantic dependencies and leading to severe redundancy and fragmentation. To address these issues, we propose \\textbf{E2Mem}, an efficient evolution paradigm for agentic memory via \\textit{Reasoning within Semantic Boundaries}. E2Mem redefines the basic memory unit from isolated chunks to segments partitioned by semantic boundaries, ensuring semantic continuity and preserving information integrity during memory construction. Building upon these semantic boundaries, we introduce a reasoning-driven memory construction mechanism that empowers agents to autonomously explore optimal memory construction strategies, replacing rigid pre-defined constraints. Finally, reinforcement learning (RL) is integrated to enhance the agent's memory refinement capabilities. Experimental results on the LongMemEval benchmark demonstrate that E2Mem achieves a 2.7$\\times$ context compression ratio, substantially reducing memory cost while still outperforming strong baselines in accuracy (i.e., 4.1\\%$\\sim$47.0\\% gains).",
+     "authors": [
+      "Haoyue Zhang",
+      "Zeyu Liu",
+      "Jinghe Zhao",
+      "Hualei Zhang",
+      "Jie Zhang",
+      "Song Guo"
+     ],
+     "categories": [
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.05645",
+     "pdf_url": "https://arxiv.org/pdf/2612.05645",
+     "published": "2026-12-04",
+     "summary": "The authors propose E2Mem, an efficient memory evolution paradigm utilizing semantic boundaries and reinforcement learning, which achieves a 2.7-fold context compression ratio and accuracy gains ranging from 4.1% to 47.0% on the LongMemEval benchmark.",
+     "announce_type": "new"
+    }
+   ]
+  },
+  {
+   "key": "cs.LG",
+   "title": "cs.LG · Machine Learning",
+   "name": "Machine Learning",
+   "focus": "energy-efficient and sustainable machine learning: lower compute, carbon and cost",
+   "lede": "Recent research addresses energy efficiency in machine learning by exploring hardware co-design, adaptive frequency control, and model compression for diverse platforms. These studies offer new methodologies to reduce power consumption across large language models, perception systems, and event-based vision.",
+   "papers": [
+    {
+     "id": "2611.40182",
+     "title": "Characterizing Energy Consumption in Large Language Models through Design Space Exploration on CPU--GPU Platforms for AI Infrastructure Co-Design",
+     "abstract": "Large Language Models (LLMs) increase the computational and energy requirements of artificial-intelligence infrastructure. This work presents a Design Space Exploration (DSE) methodology to characterize energy consumption, generation throughput, and microarchitectural behavior of LLM inference on CPU and GPU platforms. Four models and five GGUF quantizations are evaluated using \\texttt{llama.cpp} on a CPU-only node and NVIDIA V100, A100, and H100 nodes. The dataset combines whole-node power monitoring, CPU cache counters, and GPU kernel profiling. Reduced precision improves generation throughput to different extents across GPU generations, while the measured GPU kernel mix remains dominated by matrix operations. Importantly, short accelerator runs and differences in node power envelopes constrain cross-platform energy comparisons. These findings provide a measured baseline for energy-aware AI infrastructure co-design, while distinguishing observed system responses from architectural explanations requiring further validation.",
+     "authors": [
+      "Angel Phillips-Ortega",
+      "Luis G. Leon-Vega",
+      "Niccolo Tosato"
+     ],
+     "categories": [
+      "cs.AI"
+     ],
+     "abs_url": "https://arxiv.org/abs/2611.40182",
+     "pdf_url": "https://arxiv.org/pdf/2611.40182",
+     "published": "2026-12-01",
+     "summary": "Researchers present a design space exploration methodology to characterize energy consumption, generation throughput, and microarchitectural behavior of large language model inference across CPU and GPU platforms, noting that reduced precision improves throughput and that short accelerator runs constrain cross-platform comparisons.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2611.41045",
+     "title": "AdaptShift: Reducing GPU Energy in LLM Serving under Changing Loads and Variable Clock Transition Delays",
+     "abstract": "Growing demand for LLM inference increases GPU energy consumption and serving costs. The most energy-efficient GPU frequency varies with the serving load, and a frequency change can take effect after the workload has shifted again. We present Adaptshift, an iteration-level GPU frequency controller that selects energy-efficient operating points under latency service-level objectives (SLOs) and accounts for the time needed to reach them. The Iteration Latency Predictor composes reusable kernel performance models to predict latency across frequencies. The Dual-objective Frequency Selector uses these predictions and GPU power models to choose the lowest-energy frequency within the iteration's latency budget. The Adjustment Decision Maker combines the expected workload duration with a measured distribution of downshift effective times to estimate whether a downshift will take effect early enough to save energy. We implement Adaptshift in SGLang and evaluate it on three GPU types using two production traces, covering dense models, mixture-of-experts models, colocated serving, and prefill--decode disaggregation. Adaptshift saves up to 40.2% GPU energy and achieves up to 1.67$\\times$ output tokens per joule (TPJ) relative to NVIDIA's default frequency management. Compared with throttLL'eM and GreenLLM, it achieves up to 1.41$\\times$ TPJ while reducing time-to-first-token (TTFT) and time-per-output-token (TPOT) SLO violation rates by up to 2.67$\\times$ and 22.5$\\times$, respectively.",
+     "authors": [
+      "Yunfan Cui",
+      "Kaixuan Zhang",
+      "Shuhao Zhang",
+      "Jiaqi Shi",
+      "Shiyou Qian",
+      "Luping Wang",
+      "Jian Cao",
+      "Guangtao Xue",
+      "Cheng Huang",
+      "Guodong Yang",
+      "Liping Zhang"
+     ],
+     "categories": [
+      "cs.DC",
+      "cs.PF"
+     ],
+     "abs_url": "https://arxiv.org/abs/2611.41045",
+     "pdf_url": "https://arxiv.org/pdf/2611.41045",
+     "published": "2026-12-01",
+     "summary": "The authors introduce Adaptshift, an iteration-level GPU frequency controller for large language model serving that accounts for clock transition delays, saving up to 40.2 percent GPU energy and improving output tokens per joule relative to default management.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2611.37501",
+     "title": "CoptV2X: Coupling-Aware Bilevel Optimization for V2X Perception Model Compression and Backend Scheduling",
+     "abstract": "Cooperative vehicle-to-everything (V2X) perception extends sensing coverage, but deploying its computationally demanding models on resource-constrained edge devices requires balancing accuracy, latency, and energy consumption. Model compression and backend scheduling are often optimized separately, even though pruning and quantization reshape operators and execution paths, while backend capabilities determine whether those changes yield deployment gains. We present CoptV2X, a coupling-aware bilevel optimization framework that coordinates hardware-aware compression search with candidate-specific execution-schedule optimization. Computation-graph dependencies and hardware capabilities jointly define a compact feasible search space. Within this space, an outer loop explores pruning and quantization configurations, an inner loop tunes backend execution, and multi-metric cost models prioritize promising candidates under a limited hardware-measurement budget. Measured results feed back into subsequent search rounds. We evaluate three representative cooperative-perception models on DAIR-V2X and OPV2V, using 1,789 and 2,170 evaluation samples, respectively, across NVIDIA H800 and Jetson AGX Orin platforms. Under an accuracy-loss budget of $\\Delta\\mathrm{AP}_{70}\\leq0.10$, CoptV2X reduces latency and energy consumption by 28.03\\% and 32.94\\% on average, respectively, over the strongest feasible decoupled baseline across the two H800 backend profiles, while achieving an average inference speedup of $12.94\\times$ over the original deployments on Jetson AGX Orin. These results demonstrate the value of jointly optimizing model compression and backend execution for efficient V2X perception deployment.",
+     "authors": [
+      "Chengzhi Ji",
+      "Yuming Ge",
+      "ChengZhong Xu",
+      "Ziyuan Pu"
+     ],
+     "categories": [
+      "cs.AI"
+     ],
+     "abs_url": "https://arxiv.org/abs/2611.37501",
+     "pdf_url": "https://arxiv.org/pdf/2611.37501",
+     "published": "2026-11-30",
+     "summary": "The authors present CoptV2X, a coupling-aware bilevel optimization framework that coordinates model compression and backend scheduling, finding that it reduces average latency and energy consumption by 28.03 percent and 32.94 percent, respectively, over a strong decoupled baseline.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2611.38034",
+     "title": "Compact SSM Hidden States for Accurate and Efficient Event-Based Vision",
+     "abstract": "Event cameras record brightness changes asynchronously, as a sparse stream of events. They offer high temporal resolution and low power consumption, which makes them a natural sensor for detecting moving objects. But accurately detecting objects in sparse events data is compute expensive. To address this problem, many methods first group the events from a short time interval into packets, i.e., image-like tensors that show where and when activity occurred. Processing packets densely keeps rich spatial context and thus gives high accuracy, but exchanging information across all spatial locations at every layer makes the energy cost high. Event-by-event methods instead update only a small part of the network per event. This keeps the energy cost low, but sacrifices accuracy. We combine the best of both worlds, achieving high accuracy and low energy cost. Our detector processes event packets, but first compresses their many spatial tokens into a few compact state-space model (SSM) hidden states. The main feature mixing runs only on these states, and the result is expanded back to every location to find objects. On three public benchmarks (Gen1, N-Caltech101 and DSEC), our detector improves accuracy over the strongest asynchronous baselines from 0.72 to 9.92 AP points, while using 20$\\times$ less computation and estimated energy. This shows that compact SSM hidden states make accurate event-based detection energy-efficient.",
+     "authors": [
+      "Nikola Zubi\\'c",
+      "Haiqing Hao",
+      "Davide Scaramuzza"
+     ],
+     "categories": [
+      "cs.CV",
+      "cs.AI",
+      "cs.LG"
+     ],
+     "abs_url": "https://arxiv.org/abs/2611.38034",
+     "pdf_url": "https://arxiv.org/pdf/2611.38034",
+     "published": "2026-12-01",
+     "summary": "A novel event-based object detector compresses spatial tokens into compact state-space model hidden states, improving accuracy by 0.72 to 9.92 average precision points over asynchronous baselines while using 20 times less computation and estimated energy.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2611.40821",
+     "title": "Wattribution: Every Joule, Every Layer - Tracing and Predicting the Energy of Language Models",
+     "abstract": "Choosing or deploying a language model requires knowing its energy consumption in advance. Layer-wise estimators predict it from the architecture, but are trained on layers measured in isolation, under GPU conditions that differ from those of the complete model. We introduce Wattribution, a protocol and tool that attributes the energy of a language model to each of its layers within its actual execution, building on the buffer of timestamped NVML power samples, which we characterize for the first time to our knowledge on nine GPUs from Turing to Blackwell, and which provides a new reading every 20 ms instead of a one-second average. Using Wattribution, we collect nearly 34M per-layer values from 11 language models (0.6B to 8B parameters) over 1,548 model--configuration runs; these values are repeatable, add up to the energy of the full generation without any correction factor, and show that the prefill can account for two thirds of the energy of a run with long prompts. A lightweight layer-wise estimator trained on these measurements predicts the energy of a language model from its configuration alone, with a median absolute percentage error of 4.8% on unseen configurations, 13.1% on language models never seen during training, and 16.9% on unseen model families.",
+     "authors": [
+      "Adrien Sardi",
+      "Marie Line Alberi-Morel",
+      "Sara Alouf",
+      "Fr\\'ed\\'eric Giroire",
+      "Joanna Moulierac"
+     ],
+     "categories": [
+      "cs.AI"
+     ],
+     "abs_url": "https://arxiv.org/abs/2611.40821",
+     "pdf_url": "https://arxiv.org/pdf/2611.40821",
+     "published": "2026-12-01",
+     "summary": "Researchers introduce Wattribution, a protocol utilizing timestamped power samples to attribute language model energy to individual layers during execution, enabling a lightweight estimator to predict energy consumption from model configuration alone.",
+     "announce_type": "new"
+    }
+   ]
+  },
+  {
+   "key": "eess.SY",
+   "title": "eess.SY · Systems and Control",
+   "name": "Systems and Control",
+   "focus": "battery management systems: state-of-charge and state-of-health estimation, degradation modelling and remaining useful life prediction",
+   "lede": "Recent research addresses lithium-ion battery management through innovative thermal forecasting and cooling hardware design. The studies introduce an adaptive physics-guided framework for temperature prediction and an evolutionary cold plate to optimize thermal performance.",
+   "papers": [
+    {
+     "id": "2611.41213",
+     "title": "An Adaptive Physics-Guided Framework for Lithium-Ion Battery Temperature Forecasting",
+     "abstract": "Accurate forecasting of lithium-ion battery temperature is essential for proactive thermal management and safe battery operation. However, existing approaches may inadequately capture historical operating information, inter-variable dependencies, and variations across battery cells. This study proposes an adaptive physics-guided framework for battery surface temperature forecasting. A second-order equivalent circuit model (ECM) with hysteresis and an extended Kalman filter (EKF) estimates the state of charge, polarisation voltages, and hysteresis state. These physically interpretable states complement measured current, voltage, and temperature with historical electrical information. An inverted Transformer (iTransformer) and a gated recurrent unit (GRU) jointly capture inter-variable dependencies and temporal dynamics. Low-rank adaptation (LoRA) enables parameter-efficient online adaptation using only previously observed temperature targets. The framework is evaluated on two experimental datasets comprising LCO and NMC batteries under diverse loading profiles and ambient temperatures from 5 to 45 degrees Celsius. At prediction horizons of 10, 100, and 300 s, the adaptive framework achieves root mean squared errors of 0.0491, 0.1703, and 0.5867 degrees Celsius on the LCO dataset and 0.0065, 0.1037, and 0.2556 degrees Celsius on the NMC dataset, respectively. It significantly outperforms all evaluated learned baselines at all three horizons on the LCO dataset and at the 10 s horizon on the NMC dataset. These findings demonstrate the potential of integrating physics-guided state representation, channel-temporal learning, and online adaptation for battery temperature forecasting.",
+     "authors": [
+      "Khoa Tran",
+      "Phone Wai Yan Moe",
+      "Tri Le"
+     ],
+     "categories": [
+      "cs.AI",
+      "cs.LG"
+     ],
+     "abs_url": "https://arxiv.org/abs/2611.41213",
+     "pdf_url": "https://arxiv.org/pdf/2611.41213",
+     "published": "2026-12-01",
+     "summary": "The authors propose an adaptive physics-guided framework combining an equivalent circuit model, an extended Kalman filter, an inverted Transformer, and a gated recurrent unit to forecast battery surface temperatures, finding that it outperforms evaluated learned baselines on LCO and NMC datasets.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2611.36821",
+     "title": "Hotspot-Aware Evolutionary Cold Plate for Pouch-Cell Thermal Management: Design and Experimental Validation",
+     "abstract": "A cold plate for a lithium-ion pouch cell must distribute cooling across a nonuniform heat source without imposing excessive hydraulic losses. This work combines an evolutionary constructal design procedure with a pseudo-three-dimensional model that couples spatially resolved battery heat generation to cold-plate flow and heat transfer. An organic network selected from the simulated design set was machined in aluminium and assembled with a commercial pouch cell. A separate numerical benchmark compares that network with its straight-channel reconstruction and two parametric plates under matched thermal and flow conditions. At the selected simulated condition, the organic network requires approximately half the simulated pumping power of the fine parametric plate while reducing the battery-surface temperature-nonuniformity objective. The reconstruction retains 60\\% of the thermal-hydraulic benefit, while reducing manufacturing time by an order of magnitude. Experiments on the machined organic plate measure cell temperatures, coolant temperatures, and pumping power across four coolant-flow settings and three nominal inlet-temperature conditions. The resulting operating-condition map distinguishes reductions in mean and maximum cell-temperature rise from the power required to circulate coolant and identifies condition-dependent trade-offs. Together, the numerical benchmark and experimental map establish a design-to-hardware workflow and characterize the thermal--power choices available for pouch cells. The results of this workflow are readily extensible for any form factors.",
+     "authors": [
+      "Matei Ignuta-Ciuncanu",
+      "Chris Noon",
+      "Ricardo Martinez-Botas",
+      "Monica Marinescu"
+     ],
+     "categories": [
+      "cs.CE",
+      "physics.app-ph"
+     ],
+     "abs_url": "https://arxiv.org/abs/2611.36821",
+     "pdf_url": "https://arxiv.org/pdf/2611.36821",
+     "published": "2026-11-30",
+     "summary": "Researchers developed a hotspot-aware evolutionary cold plate for lithium-ion pouch cells using a coupled pseudo-three-dimensional model and constructal design, finding that the organic network reduced simulated pumping power by half compared to a fine parametric plate while improving temperature uniformity.",
+     "announce_type": "cross"
+    }
+   ]
+  }
+ ],
+ "sent": true
+}
