@@ -1,0 +1,853 @@
+{
+ "date": "2026-12-06",
+ "issued": "2026-12-06T10:41:19.342255+00:00",
+ "edition": "Vol. I · No. 49",
+ "week_range": "29 Nov – 06 Dec 2026",
+ "scanned": 60,
+ "picked": 19,
+ "sections": [
+  {
+   "key": "cs.CL",
+   "title": "cs.CL · Computation and Language",
+   "name": "Computation and Language",
+   "focus": "conversational AI, dialogue systems, LLM agents and retrieval-augmented generation",
+   "categories": [
+    "cs.CL"
+   ],
+   "overview": "Recent research focuses on enhancing long-term conversational interactions and dialogue systems through advanced memory management frameworks, such as emotion-disentangled memory and Schema-Mem. Additionally, studies investigate the evaluation, reliability, and security of large language model agents. These contributions address critical aspects of agent behavior, including overconfidence and failure attribution.",
+   "beyond": [
+    {
+     "title": "Comprehensive Comparison of RAG Methods Across Multi-Domain Conversational QA - ACL Anthology",
+     "url": "https://aclanthology.org/2026.eacl-srw.17",
+     "snippet": "Conversational question answering increasingly relies on retrieval-augmented generation (RAG) to ground large language models (LLMs) in external knowledge. Yet, most existing…",
+     "host": "aclanthology.org"
+    },
+    {
+     "title": "Artificial Intelligence in Measurement and Education Conference (AIME-Con) (2026) - ACL Anthology",
+     "url": "https://aclanthology.org/events/aimecon-2026",
+     "snippet": "PsychMet is a domain-grounded chatbot that uses a GPT-4.1 conversational model with retrieval-augmented generation over a curated psychometrics corpus, with emphasis on IRT and…",
+     "host": "aclanthology.org"
+    },
+    {
+     "title": "Hello Again! LLM-powered Personalized Agent for Long-term Dialogue - ACL Anthology",
+     "url": "https://aclanthology.org/2025.naacl-long.272",
+     "snippet": "short-term memory banks are employed to separately focus on historical and ongoing sessions, while a topic-based retrieval mechanism is introduced to enhance the accuracy of…",
+     "host": "aclanthology.org"
+    },
+    {
+     "title": "Tianle Xia - ACL Anthology",
+     "url": "https://aclanthology.org/people/tianle-xia",
+     "snippet": "Retrieval-Augmented Generation (RAG) enhances large language models (LLMs) by incorporating external knowledge, yet traditional single-round retrieval struggles with complex…",
+     "host": "aclanthology.org"
+    }
+   ],
+   "featured": [
+    {
+     "id": "2612.01725",
+     "title": "Emotion-Disentangled Memory Management Framework for LLM Agents",
+     "abstract": "Large Language Models (LLMs) and memory system agents have become essential for long-term conversational interactions. However, existing LLM-based conversational agents typically treat emotional information as general contextual tokens, resulting in uniform memory processing that dilutes personalization and undermines user trust. To bridge this gap, we propose an \\textbf{E}motion-Disentangled \\textbf{M}emory \\textbf{M}anagement Framework for LLM \\textbf{A}gents (\\textbf{EMMA}). First, we introduce an \\textbf{A}ffective \\textbf{R}outing \\textbf{G}ate Network (\\textbf{ARG-Net}) that decouples memory encoding into two distinct routes: an affective route preserving sentiment polarity and intensity, and a contextual route capturing factual event progress. This disentanglement prevents emotional decay during memory consolidation. Second, we design a dynamic information maintenance and archival module that continuously updates high-frequency memories while offloading low-frequency information into long-term storage. To balance speed and accuracy, we propose a two-stage hybrid retrieval method that jointly accesses memories across both high-frequency memory pools and low-frequency vector databases. We evaluate our framework on EvoEmo and HLME datasets across five core metrics. Results show consistent superiority over state-of-the-art baselines in effectiveness and efficiency, with over 10\\% gains in emotional recall, personalization alignment, and dialogue consistency.",
+     "authors": [
+      "Peng Liu",
+      "Jihao Zhao",
+      "Zhen Tao",
+      "Yansong Zhang",
+      "Cuiping Li",
+      "Suyun Zhao",
+      "Zhiyu Li",
+      "Hong Chen"
+     ],
+     "published": "2026-12-01T12:57:46Z",
+     "categories": [
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.01725",
+     "pdf_url": "https://arxiv.org/pdf/2612.01725v1",
+     "insight": {
+      "tldr": "Researchers have introduced an emotion-disentangled memory management framework for large language model agents that separates affective signals from factual context to improve long-term conversational interactions.",
+      "problem": "Existing conversational agents powered by large language models treat emotional information as general contextual tokens, resulting in uniform memory processing that dilutes personalization, causes emotional decay during consolidation, and undermines user trust.",
+      "approach": "The authors propose EMMA (Emotion-Disentangled Memory Management Framework for LLM Agents). It features an Affective Routing Gate Network (ARG-Net) to decouple memory encoding into an affective route and a contextual route, a dynamic information maintenance and archival module for updating high-frequency memories and offloading low-frequency data, and a two-stage hybrid retrieval method.",
+      "key_findings": [
+       "Consistent superiority over state-of-the-art baselines in effectiveness and efficiency.",
+       "Over 10% gains in emotional recall.",
+       "Over 10% gains in personalization alignment.",
+       "Over 10% gains in dialogue consistency."
+      ],
+      "limitations": "Future research will focus on extending this differentiated memory processing paradigm to multimodal affective information and more complex interactive scenarios.",
+      "why_it_matters": "For conversational AI, dialogue systems, LLM agents, and retrieval-augmented generation, this approach overcomes the limitations of standard semantic-centric, monolithic memory approaches by dynamically tracking evolving emotional intensity and preventing emotional decay over extended interactions.",
+      "tags": [
+       "conversational ai",
+       "llm agents",
+       "retrieval-augmented generation"
+      ],
+      "source": "llm"
+     },
+     "links": [
+      {
+       "title": "GitHub - EmonLu/llm-inference-cost-radar: Daily radar for LLM routing, coding-agent model routing, heterogeneous MoE inference, and cost-efficient LLM inference research. · GitHub",
+       "url": "https://github.com/EmonLu/llm-inference-cost-radar",
+       "snippet": "- 中文解读: 这项工作主要关注Agent systems and multi-agent efficiency、Cost-efficient LLM inference、Heterogeneous MoE inference，核心内容是《Emotion-Disentangled Memory Management Framework for LLM…",
+       "host": "github.com"
+      },
+      {
+       "title": "GitHub - gianlucamazza/emotional-memory: Affect-aware episodic memory for LLM agents, based on Affective Field Theory (AFT). Python library, beta. Recall ranks by meaning plus valence, arousal and mood. It is not a general RAG replacement. Benchmark datasets are published on Hugging Face, with a card that lists the main negative results. · GitHub",
+       "url": "https://github.com/gianlucamazza/emotional-memory",
+       "snippet": "`emotional_memory` is a focused primitive for affect-discriminative recall, not a general-purpose memory system. Its measured advantage holds only when relevance is itself…",
+       "host": "github.com"
+      },
+      {
+       "title": "emotional-memory/docs/research/07_related_work.md at main · gianlucamazza/emotional-memory · GitHub",
+       "url": "https://github.com/gianlucamazza/emotional-memory/blob/main/docs/research/07_related_work.md",
+       "snippet": "Implements \"Mood-Dependent Memory\" theory in a RAG pipeline for role-playing agents: memories are retrieved based on the agent's current emotional state as well as semantic…",
+       "host": "github.com"
+      }
+     ]
+    },
+    {
+     "id": "2612.03541",
+     "title": "Schema-Mem: Structured and Evolving Memory for Long-term Conversational Knowledge",
+     "abstract": "Long-term conversational agents require memory systems that continuously acquire and maintain user-specific knowledge from unstructured dialogue histories. Existing LLM memory solutions often rely on flat text storage or coarse summaries, which suffer from redundancy and weak factual grounding, making it difficult to reason over evolving information in long-term interactions. To address this issue, we propose \\textit{Schema-Mem}, a structured and evolving memory framework inspired by Schema Theory in cognitive psychology, which represents conversational knowledge as fact-level schema units. Schema-Mem incrementally builds a connected memory graph by extracting key facts from each dialogue turn, linking related historical units through hybrid lexical-semantic search, and refining memory via LLM-based verification to resolve conflicts and incorporate new details. For response generation, it performs multi-source retrieval to provide grounded evidence for reliable answers. Extensive experiments on LoCoMo and LongMemEval show the efficacy of Schema-Mem in maintaining long-term memory and producing reliable responses during extended interactions.",
+     "authors": [
+      "Jiajun Zhu",
+      "Kai Zhang",
+      "Meikai Bao",
+      "Ye Liu",
+      "Yalong He",
+      "Renyu Zhu",
+      "Runze Wu"
+     ],
+     "published": "2026-12-02T09:59:23Z",
+     "categories": [
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.03541",
+     "pdf_url": "https://arxiv.org/pdf/2612.03541v1",
+     "insight": {
+      "tldr": "Researchers propose Schema-Mem, a structured and evolving memory framework inspired by Schema Theory that represents conversational knowledge as fact-level schema units to improve long-term dialogue systems.",
+      "problem": "Existing LLM memory solutions rely on flat text storage or coarse summaries, leading to redundancy, weak factual grounding, fact entanglement, and fact fragmentation that impede reasoning over evolving information in long-term interactions.",
+      "approach": "The authors introduce Schema-Mem, which extracts key facts from each dialogue turn into fact-level schema units, builds a connected memory graph via hybrid lexical-semantic search, refines memory using LLM-based verification to resolve conflicts and add new details, and performs multi-source retrieval for response generation.",
+      "key_findings": [
+       "Schema-Mem overcomes utterance-level memory limitations such as fact entanglement and fact fragmentation.",
+       "The framework incrementally builds a connected memory graph by extracting key facts from dialogue turns.",
+       "It refines memory via LLM-based verification to resolve conflicts and incorporate new details.",
+       "Extensive experiments on LoCoMo and LongMemEval demonstrate the efficacy of Schema-Mem in maintaining long-term memory and producing reliable responses."
+      ],
+      "limitations": "Not stated in the provided text.",
+      "why_it_matters": "It addresses core limitations in conversational AI and retrieval-augmented generation by enabling LLM agents to maintain structured, evolving, and fact-level long-term memory across extended interactions.",
+      "tags": [
+       "conversational ai",
+       "memory systems",
+       "retrieval-augmented generation"
+      ],
+      "source": "llm"
+     },
+     "links": [
+      {
+       "title": "Paper page - Mem-Gallery: Benchmarking Multimodal Long-Term Conversational Memory for MLLM Agents",
+       "url": "https://huggingface.co/papers/2601.03515",
+       "snippet": "Long-term memory is a critical capability for multimodal large language model (MLLM) agents, particularly in conversational settings where information accumulates and evolves over…",
+       "host": "huggingface.co"
+      },
+      {
+       "title": "Daily Papers - Hugging Face",
+       "url": "https://huggingface.co/papers?q=Memory+Wiki",
+       "snippet": "propose TrajWiki, a trajectory-based memory framework for long-horizon conversational agents. Instead of treating memory as static entries, TrajWiki represents each memory as a…",
+       "host": "huggingface.co"
+      },
+      {
+       "title": "GitHub - EvolvingAgentsLabs/evolving-memory: [MOVED → evolving-agents/packages/memory] Cognitive Trajectory Engine. Its dual-embedding resolver was rebuilt and measured at 80% acc@1 against 80% for plain description matching — no advantage, published anyway. · GitHub",
+       "url": "https://github.com/EvolvingAgentsLabs/evolving-memory",
+       "snippet": "Evolving Memory has moved beyond research prototype into production-grade infrastructure. Three capabilities address the key concerns of enterprise deployment: When you change how…",
+       "host": "github.com"
+      }
+     ]
+    },
+    {
+     "id": "2612.03206",
+     "title": "DoG: Sniffing Out Overconfidence in LLM Agents via Post-hoc Trajectory Restructuring",
+     "abstract": "The overconfidence of Large Language Model (LLM) agents poses a critical challenge to their reliable deployment for complex, high-stakes tasks. Current confidence estimation methods predominantly treat agent execution as a flat, time-ordered sequence. This oversimplification fundamentally fails to capture the complex logical dependencies, branching paths, error propagation, and tool interactions inherent in agentic reasoning. To address this, we introduce DAG of Grounds (DoG), a novel method for agent confidence estimation via post-hoc trajectory restructuring. By transforming linear trajectories into Directed Acyclic Graphs (DAGs), DoG explicitly maps the grounding of an agent's final answer to its intermediate reasoning steps and tool outputs. We evaluate DoG on three benchmarks (GAIA, GPQA, and HLE), which involve long-horizon reasoning and iterative tool use. DoG outperforms existing calibration methods designed for general LLM outputs, performs comparably to or better than methods specifically designed for agent trajectories, and remains well calibrated across different LLM backbones and tool settings when its calibrator is fit on each. Without refitting, its ranking of trajectories also transfers across benchmarks, backbones, and tool settings. Furthermore, we release an interactive diagnostic tool that offers interpretability for analyzing opaque failure modes. Together, these contributions establish a structured, graph-based paradigm for confidence estimation that \"sniffs out\" overconfidence in autonomous systems.",
+     "authors": [
+      "Hyunjun Jeon",
+      "Dongha Lim",
+      "Kunwoong Kim",
+      "Daewon Choi",
+      "Jinwoo Shin"
+     ],
+     "published": "2026-12-02T05:39:32Z",
+     "categories": [
+      "cs.AI",
+      "cs.CL",
+      "cs.LG"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.03206",
+     "pdf_url": "https://arxiv.org/pdf/2612.03206v1",
+     "insight": {
+      "tldr": "Researchers introduce a method called DAG of Grounds (DoG) to evaluate the overconfidence of Large Language Model agents by restructuring linear execution trajectories into Directed Acyclic Graphs.",
+      "problem": "The overconfidence of Large Language Model agents in complex, multi-step tasks poses a reliable deployment challenge, while current confidence estimation methods mistakenly treat agent execution as a flat, time-ordered sequence that fails to capture logical dependencies, error propagation, and tool interactions.",
+      "approach": "The authors propose DAG of Grounds (DoG), which transforms linear agent trajectories into Directed Acyclic Grounds (DAGs) via post-hoc restructuring to map the grounding of a final answer to intermediate reasoning steps and tool outputs, followed by feature extraction and a logistic regression classifier.",
+      "key_findings": [
+       "DoG outperforms existing calibration methods designed for general LLM outputs and performs comparably to or better than methods specifically designed for agent trajectories.",
+       "The method remains well calibrated across different LLM backbones and tool settings when its calibrator is fitted on each.",
+       "Trajectory rankings generated by DoG transfer across benchmarks, backbones, and tool settings without refitting.",
+       "Human validation reveals that 8.0% of randomly sampled edges are unsupported, based on a single annotator."
+      ],
+      "limitations": "The DAGs are built by an LLM and contain errors (with human validation finding 8.0% of randomly sampled edges unsupported), absolute calibration does not transfer without refitting on target labels, and the method adds one post-hoc LLM call per trajectory.",
+      "why_it_matters": "It establishes a structured, graph-based paradigm for confidence estimation that helps address overconfidence in autonomous LLM agents and multi-step reasoning systems without requiring token-level log-probabilities or external embedding models.",
+      "tags": [
+       "llm agents",
+       "confidence estimation",
+       "trajectory restructuring"
+      ],
+      "source": "llm"
+     },
+     "links": [
+      {
+       "title": "https://openreview.net/pdf/b2c1149bcb05cc7914d93995e3febf22e8d1e231.pdf",
+       "url": "https://openreview.net/pdf/b2c1149bcb05cc7914d93995e3febf22e8d1e231.pdf",
+       "snippet": "we obtain the log-probability trajectory after LLM execution: LT = \u0010 (ℓ1,1, . . . , ℓ1,m1), . . . , (ℓN,1, . . . , ℓN,mN ) \u0011 . (1) This trajectory captures the agent’s complete…",
+       "host": "openreview.net"
+      },
+      {
+       "title": "https://openreview.net/pdf/13e1b3445638eb34bf18995f66ea7e684dc0359f.pdf",
+       "url": "https://openreview.net/pdf/13e1b3445638eb34bf18995f66ea7e684dc0359f.pdf",
+       "snippet": "overconfidence in failure remains a fundamental barrier to deployment in high-stakes settings. Existing calibration methods, built for static single-turn outputs, cannot address…",
+       "host": "openreview.net"
+      },
+      {
+       "title": "Paper page - TRACES: Proactive Safety Auditing for Multi-Turn LLM Agents via Trajectory-State Modeling",
+       "url": "https://huggingface.co/papers/2605.27690",
+       "snippet": "LLM agents increasingly operate through multi-turn tool use and environment interaction, where safety risks often emerge from intermediate steps long before they surface in the…",
+       "host": "huggingface.co"
+      }
+     ]
+    }
+   ],
+   "more": [
+    {
+     "id": "2612.00909",
+     "title": "Evaluating KV-Cache Eviction Policies for LLM Agents: The Effect on the Shared System Prompt",
+     "abstract": "Large Language Model (LLM) agents run long sessions that all begin with the same system prompt, which holds the agent's instructions and the documentation of its tools. Serving engines store this shared prefix once for all sessions, so removing it from the key-value (KV) cache of one session frees no memory, but the session loses the documentation that the agent needs to call its tools. Published KV-cache eviction policies treat every cached token the same way against the memory budget, so they remove the shared prefix like any other text. In this paper, we measure seven published eviction policies on recorded sessions of SWE-agent, a coding agent, and we count the memory of each session the way a serving engine does, with the shared prefix counted once for all sessions. We test four models of the Qwen2.5 and Llama-3.1 families, with 1.5 to 14 billion parameters. When a session keeps an eighth of its cache, four of the policies, which choose tokens by attention or by position, keep at most 14% of the shared prefix, and the model can rarely recall how to call its tools. Under prefix caching, keeping the whole prefix costs no extra memory per session, and it lets the model recall its tool documentation in nearly every case. Keeping the prefix also improves how often the agent's next commands follow the command format documented in the system prompt by 10 to 22 percentage points on three models. For five of the six policies that we test on recall, it never significantly lowers the recall of facts from the session's own history (the part of its input after the shared prefix). Our results show that a serving engine with prefix caching can keep the shared prefix out of eviction at no memory cost, and that the agent then recalls its tool documentation and writes valid commands more often.",
+     "authors": [
+      "Hriday Ampavatina",
+      "Magdalini Eirinaki"
+     ],
+     "published": "2026-12-01T04:18:28Z",
+     "categories": [
+      "cs.AI",
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.00909",
+     "pdf_url": "https://arxiv.org/pdf/2612.00909v1",
+     "insight": null,
+     "links": null
+    },
+    {
+     "id": "2612.05702",
+     "title": "A Survey for LLM Agent Trajectory Analysis: From Failure Attribution to Enhancement",
+     "abstract": "Large language model (LLM) agents execute tasks autonomously through natural language reasoning, multi-agent collaboration, and tool integration. Their nondeterministic decisions and complex interactions can obscure the causes of failures in long execution trajectories, complicating diagnosis and repair. This survey reviews trajectory analysis for failure attribution and system enhancement in LLM agents. We examine 55 papers published between early 2025 and April 2026 across software engineering, artificial intelligence, and human-computer interaction. We organize the literature around five dimensions: failure taxonomy, failure attribution, system enhancement and optimization, trajectory monitoring and analysis tools, and datasets and benchmarks. The field has progressed from simple LLM prompting to causal inference, fine-tuned tracer models, and dynamic intervention, but step-level attribution accuracy remains limited and benchmarks still lack diversity. We identify four complementary taxonomic perspectives, four methodological paradigms for attribution, and three families of enhancement strategies. Our assessment of existing benchmarks highlights a shift toward full observability and annotation of unrecoverable failures. We outline how fault localization, program repair, and empirical methods from software engineering can help diagnose failures and improve LLM agents. We maintain a regularly updated collection of papers on LLM agent trajectory analysis at https://github.com/IcyFeather233/Awesome-LLM-Agent-Trajectory-Analysis.",
+     "authors": [
+      "Junjie Wang",
+      "Yawen Wang",
+      "Mengzhuo Chen",
+      "Xiaofei Xie",
+      "Chunyang Chen",
+      "Fangwen Mu",
+      "Zhe Liu",
+      "Qing Wang"
+     ],
+     "published": "2026-12-03T13:45:26Z",
+     "categories": [
+      "cs.AI",
+      "cs.CL",
+      "cs.LG"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.05702",
+     "pdf_url": "https://arxiv.org/pdf/2612.05702v1",
+     "insight": null,
+     "links": null
+    },
+    {
+     "id": "2612.05645",
+     "title": "E2Mem: Learning to Evolve Agentic Memory Efficiently via Reasoning within Semantic Boundaries",
+     "abstract": "Memory-augmented LLM agents leverage historical experiences and contextual knowledge to support robust long-horizon reasoning and interactions. However, existing RL-based memory agents face critical bottlenecks: memory construction often operates on pre-defined structures and isolated sentences or fixed-length chunks, ignoring cross-turn semantic dependencies and leading to severe redundancy and fragmentation. To address these issues, we propose \\textbf{E2Mem}, an efficient evolution paradigm for agentic memory via \\textit{Reasoning within Semantic Boundaries}. E2Mem redefines the basic memory unit from isolated chunks to segments partitioned by semantic boundaries, ensuring semantic continuity and preserving information integrity during memory construction. Building upon these semantic boundaries, we introduce a reasoning-driven memory construction mechanism that empowers agents to autonomously explore optimal memory construction strategies, replacing rigid pre-defined constraints. Finally, reinforcement learning (RL) is integrated to enhance the agent's memory refinement capabilities. Experimental results on the LongMemEval benchmark demonstrate that E2Mem achieves a 2.7$\\times$ context compression ratio, substantially reducing memory cost while still outperforming strong baselines in accuracy (i.e., 4.1\\%$\\sim$47.0\\% gains).",
+     "authors": [
+      "Haoyue Zhang",
+      "Zeyu Liu",
+      "Jinghe Zhao",
+      "Hualei Zhang",
+      "Jie Zhang",
+      "Song Guo"
+     ],
+     "published": "2026-12-03T13:07:41Z",
+     "categories": [
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.05645",
+     "pdf_url": "https://arxiv.org/pdf/2612.05645v1",
+     "insight": null,
+     "links": null
+    },
+    {
+     "id": "2611.41691",
+     "title": "Orchestration reliability and failure modes of tool-using LLM agents for manufacturing decision support",
+     "abstract": "Large language model (LLM) agents that call external tools are increasingly proposed for manufacturing decision support, yet little is known about how reliably they orchestrate an existing monitoring pipeline, how they fail, and what they cost. We present a process-agnostic evaluation harness that wraps a fixed monitoring model in a tool interface and grades answers by exact match against a reference computed from that model, so that failures are attributed to the agent's orchestration rather than to its tools, without a human or model judge. We demonstrate the harness on an ultrasonic metal welding pipeline that classifies tool condition (a maintenance decision) and surface condition (a factor in quality control) from multi-sensor signals, benchmarking six API-hosted LLM agents from two vendors in July 2026 on batch-level tasks such as selecting the most worn cycle and finding the first non-nominal cycle. Correctness on the six tasks ranged from 39% to 100% across models. In a trace-level audit of 72 attempts, all 15 failures arose in orchestration, through incomplete cohort coverage, answers naming the first listed cycle after all cycles were loaded at once, or fabricated arguments to a zero-argument tool followed by an answer despite the resulting errors, and several recurred across replicates. The model-group pattern was stable across a 27-prompt sensitivity sweep, and enabling extended thinking produced no accuracy gain on already-saturated tasks. Per-task cost spanned roughly 16x across models, with input tokens dominating because each turn resends the growing tool-result history. Evaluating manufacturing decision agents requires trace-level auditing of orchestration behavior, not only end-task accuracy. The harness, tasks, and trace logs are publicly released, and the approach extends to any manufacturing process with a fixed monitoring model and a computable decision rule.",
+     "authors": [
+      "Olabode Ajenifujah",
+      "Zhiqiao Dong",
+      "Baris Erol",
+      "Hassan Ghassemi-Armaki",
+      "Alp Ozdemir",
+      "Jorge F. Arinez",
+      "Jeffrey A. Abell",
+      "Chenhui Shao"
+     ],
+     "published": "2026-11-30T17:29:27Z",
+     "categories": [
+      "cs.AI",
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2611.41691",
+     "pdf_url": "https://arxiv.org/pdf/2611.41691v1",
+     "insight": null,
+     "links": null
+    },
+    {
+     "id": "2612.05041",
+     "title": "MuddleBench: Benchmarking LLM Agents Across Surface Ambiguity and Information Completeness",
+     "abstract": "Not every context-dependent request requires an LLM agent to ask for clarification, and not every clear request gives the agent enough information to act. This distinction reveals two properties of user requests---surface ambiguity and information completeness---that existing benchmarks do not independently vary within the same request. We introduce MuddleBench, a benchmark of 5,383 items in which every request comes in four matched versions that cross the two properties in a 2$\\times$2 design. We build the items by applying 13 ambiguity rules and 19 completeness rules, induced from existing datasets, to rewriting data, information-removal data and executable agent benchmarks; in every item, the missing argument has two legal values that lead to different outcomes. Across 14 open-weight models, decisions to ask are largely insensitive to surface ambiguity, but agents often act without asking when information is missing. On held-out tasks from these sources, fine-tuning on the four matched versions largely removes this failure, whereas fine-tuning on the clear versions alone teaches agents to ask about ambiguity that the context resolves; training on single decisions, however, lowers success on the original multi-turn tasks. Together, these findings show how matched comparisons can both diagnose and improve agents' clarification decisions, while highlighting the need to retain competence in full interactions.",
+     "authors": [
+      "Beiduo Chen",
+      "Muxi Chen",
+      "Wenyu Jiang",
+      "Jianhuan Zhuo",
+      "Tianwen Jiang",
+      "Qiuyong Xiao",
+      "Jihong Zhang",
+      "Barbara Plank"
+     ],
+     "published": "2026-12-03T05:44:18Z",
+     "categories": [
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.05041",
+     "pdf_url": "https://arxiv.org/pdf/2612.05041v1",
+     "insight": null,
+     "links": null
+    },
+    {
+     "id": "2612.04309",
+     "title": "Multi Surface Attack: An Agent Is Only as Safe as Its Weakest Surface",
+     "abstract": "Large language model (LLM) agents expose numerous attack surfaces, e.g., user messages, system prompts, tool outputs, environment states etc. Yet existing studies typically inject malicious prompts through only one specific surface or a limited combination of surfaces. These studies generally bind each malicious prompt to a fixed attack surface. In this paper, we systematically study how the attack surface affects success by delivering the same attack through different surfaces of an agent. We further study whether a chat LLM is vulnerable to such agentic-style multi-surface attacks when provided with a synthetic agentic context payload. Finally, we study what happens when an agent or LLM is attacked through multiple surfaces simultaneously. We evaluate nine common agent attack surfaces across five large language models and four existing benchmarks. Our extensive experiments show that routing the same malicious prompts through a more vulnerable surface can increase the attack success rate (ASR) by up to 100% relative to the baseline surface. We also show that chat LLMs are similarly vulnerable to agentic multi-surface attacks when we use fake agent-like context payloads. We find that attacking multiple surfaces simultaneously can significantly increase the ASR. However, attacking more surfaces does not necessarily yield a higher ASR and can even make an agent more resistant to attacks, as surfaces can interact both positively and negatively. Based on our findings, we propose a novel multi-surface attack (MSA) approach for any agent or chat LLM that can increase the attack success rate by up to 100%. Finally, we release a comprehensive multi-surface attack benchmark constructed by adapting attacks from four existing benchmarks using our methodology.",
+     "authors": [
+      "Md Touhidul Islam",
+      "Khan Thamid Hasan",
+      "Md Shah Imran Shovon",
+      "Alaena Jayden Flores",
+      "Mark Tehranipoor",
+      "Farimah Farahmandi"
+     ],
+     "published": "2026-12-02T18:40:59Z",
+     "categories": [
+      "cs.CR",
+      "cs.AI",
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.04309",
+     "pdf_url": "https://arxiv.org/pdf/2612.04309v1",
+     "insight": null,
+     "links": null
+    }
+   ]
+  },
+  {
+   "key": "cs.LG",
+   "title": "cs.LG · Machine Learning",
+   "name": "Machine Learning",
+   "focus": "energy-efficient and sustainable machine learning: lower compute, carbon and cost",
+   "categories": [
+    "cs.LG",
+    "cs.AI",
+    "cs.CV",
+    "cs.CL",
+    "cs.DC"
+   ],
+   "overview": "Recent research addresses energy efficiency in artificial intelligence infrastructure, focusing on large language models. Investigators present design space exploration methodologies, dynamic frequency controllers, and layer-level measurement protocols to characterize and reduce power consumption during inference and serving. These studies collectively aim to optimize computational workloads across diverse hardware platforms while maintaining performance objectives.",
+   "beyond": [
+    {
+     "title": "Digital twins and artificial intelligence for sustainable infrastructure management: A lifecycle review of performance evaluation and emerging technologies in the built environment",
+     "url": "https://www.sciencedirect.com/science/article/pii/S122679882600262X",
+     "snippet": "multi-year field evidence, and they are reported with that distinction preserved. Dynamic lifecycle assessment frameworks demonstrated 25% energy reductions and 15% carbon…",
+     "host": "sciencedirect.com"
+    },
+    {
+     "title": "AI-driven battery materials innovation for AIDC energy storage",
+     "url": "https://www.sciencedirect.com/science/article/pii/S2666546826002004",
+     "snippet": "we highlight a bidirectional synergy: AI workloads challenge storage, yet AI-driven methods—machine learning, high-throughput experimentation, and digital twins—greatly accelerate…",
+     "host": "sciencedirect.com"
+    },
+    {
+     "title": "Unlocking the carbon sequestration potential: Machine learning-driven low-carbon design of recycled aggregate concrete",
+     "url": "https://www.sciencedirect.com/science/article/pii/S2214509526006339",
+     "snippet": "models with the Non-dominated Sorting Genetic Algorithm II (NSGA-II), we established a multi-objective optimization framework designed to minimize both cost and carbon emissions,…",
+     "host": "sciencedirect.com"
+    },
+    {
+     "title": "Machine Learning for Renewable-Powered Data Centers and AI ...",
+     "url": "https://www.mdpi.com/2071-1050/18/23/12320/pdf",
+     "snippet": "Compute Flexibility Envelope \\\\(CompFE\\\\)) endobj 106 0 obj &lt;&gt; endobj 107 0 obj &lt;&gt; endobj 68 0 obj &lt;&gt; endobj 109 0 obj (Thermal Energy Recovery and Data Centers…",
+     "host": "mdpi.com"
+    }
+   ],
+   "featured": [
+    {
+     "id": "2611.40182",
+     "title": "Characterizing Energy Consumption in Large Language Models through Design Space Exploration on CPU--GPU Platforms for AI Infrastructure Co-Design",
+     "abstract": "Large Language Models (LLMs) increase the computational and energy requirements of artificial-intelligence infrastructure. This work presents a Design Space Exploration (DSE) methodology to characterize energy consumption, generation throughput, and microarchitectural behavior of LLM inference on CPU and GPU platforms. Four models and five GGUF quantizations are evaluated using \\texttt{llama.cpp} on a CPU-only node and NVIDIA V100, A100, and H100 nodes. The dataset combines whole-node power monitoring, CPU cache counters, and GPU kernel profiling. Reduced precision improves generation throughput to different extents across GPU generations, while the measured GPU kernel mix remains dominated by matrix operations. Importantly, short accelerator runs and differences in node power envelopes constrain cross-platform energy comparisons. These findings provide a measured baseline for energy-aware AI infrastructure co-design, while distinguishing observed system responses from architectural explanations requiring further validation.",
+     "authors": [
+      "Angel Phillips-Ortega",
+      "Luis G. Leon-Vega",
+      "Niccolo Tosato"
+     ],
+     "published": "2026-11-30T00:04:47Z",
+     "categories": [
+      "cs.AI"
+     ],
+     "abs_url": "https://arxiv.org/abs/2611.40182",
+     "pdf_url": "https://arxiv.org/pdf/2611.40182v1",
+     "insight": {
+      "tldr": "Researchers present a design space exploration methodology to characterize the energy consumption, generation throughput, and microarchitectural behavior of large language model inference across CPU and GPU platforms.",
+      "problem": "Large language models increase the computational and energy requirements of artificial-intelligence infrastructure, and the combined effects of model choice, quantization, and hardware configuration on measured inference energy cannot be reduced to a single optimization parameter.",
+      "approach": "The authors apply a Design Space Exploration (DSE) methodology using four models and five GGUF quantizations evaluated via llama.cpp on a CPU-only node and NVIDIA V100, A100, and H100 nodes, combining whole-node power monitoring, CPU cache counters, and GPU kernel profiling.",
+      "key_findings": [
+       "Reduced precision improves generation throughput to different extents across GPU generations.",
+       "The measured GPU kernel mix remains dominated by matrix operations.",
+       "Short accelerator runs and differences in node power envelopes constrain cross-platform energy comparisons.",
+       "The released energy dataset comprises 537 executions across CPU-only and GPU-only modes."
+      ],
+      "limitations": "Short accelerator runs and differences in node power envelopes constrain cross-platform energy comparisons, and the evaluation compares CPU-only and GPU-only modes rather than simultaneous CPU-GPU partitioning.",
+      "why_it_matters": "The findings provide a measured baseline for energy-aware AI infrastructure co-design, helping future computing system dimensioning align with application requirements to lower compute, carbon, and cost.",
+      "tags": [
+       "energy measurement",
+       "design space exploration",
+       "gpu profiling"
+      ],
+      "source": "llm"
+     },
+     "links": [
+      {
+       "title": "research-publications/papers/energy-consumption-analysis-large-language-models-cpu-gpu/README.md at main · naser/research-publications · GitHub",
+       "url": "https://github.com/naser/research-publications/blob/main/papers/energy-consumption-analysis-large-language-models-cpu-gpu/README.md",
+       "snippet": "The reported examples show higher total GPU energy than CPU energy over a 10-second window in some comparisons, but higher CPU energy per iteration; MiniLM is given as…",
+       "host": "github.com"
+      },
+      {
+       "title": "chenxuniu (Chenxu Niu) · GitHub",
+       "url": "https://github.com/chenxuniu",
+       "snippet": "- NeurIPS 2026 · Accepted The 1/W Law: Context Length is the Dominant Energy Lever in LLM Inference Fleets Proceedings forthcoming. - ICCAD 2026 · Accepted MicroEvo:…",
+       "host": "github.com"
+      },
+      {
+       "title": "Daily Papers - Hugging Face",
+       "url": "https://huggingface.co/papers?q=hardware-aware",
+       "snippet": "candidates in the design space, and efficiently produces many SubTransformers with weight sharing. Finally, we perform an evolutionary search with a hardware latency constraint to…",
+       "host": "huggingface.co"
+      }
+     ]
+    },
+    {
+     "id": "2611.41045",
+     "title": "AdaptShift: Reducing GPU Energy in LLM Serving under Changing Loads and Variable Clock Transition Delays",
+     "abstract": "Growing demand for LLM inference increases GPU energy consumption and serving costs. The most energy-efficient GPU frequency varies with the serving load, and a frequency change can take effect after the workload has shifted again. We present Adaptshift, an iteration-level GPU frequency controller that selects energy-efficient operating points under latency service-level objectives (SLOs) and accounts for the time needed to reach them. The Iteration Latency Predictor composes reusable kernel performance models to predict latency across frequencies. The Dual-objective Frequency Selector uses these predictions and GPU power models to choose the lowest-energy frequency within the iteration's latency budget. The Adjustment Decision Maker combines the expected workload duration with a measured distribution of downshift effective times to estimate whether a downshift will take effect early enough to save energy. We implement Adaptshift in SGLang and evaluate it on three GPU types using two production traces, covering dense models, mixture-of-experts models, colocated serving, and prefill--decode disaggregation. Adaptshift saves up to 40.2% GPU energy and achieves up to 1.67$\\times$ output tokens per joule (TPJ) relative to NVIDIA's default frequency management. Compared with throttLL'eM and GreenLLM, it achieves up to 1.41$\\times$ TPJ while reducing time-to-first-token (TTFT) and time-per-output-token (TPOT) SLO violation rates by up to 2.67$\\times$ and 22.5$\\times$, respectively.",
+     "authors": [
+      "Yunfan Cui",
+      "Kaixuan Zhang",
+      "Shuhao Zhang",
+      "Jiaqi Shi",
+      "Shiyou Qian",
+      "Luping Wang",
+      "Jian Cao",
+      "Guangtao Xue",
+      "Cheng Huang",
+      "Guodong Yang",
+      "Liping Zhang"
+     ],
+     "published": "2026-11-30T12:32:27Z",
+     "categories": [
+      "cs.DC",
+      "cs.PF"
+     ],
+     "abs_url": "https://arxiv.org/abs/2611.41045",
+     "pdf_url": "https://arxiv.org/pdf/2611.41045v1",
+     "insight": {
+      "tldr": "Researchers introduce AdaptShift, an iteration-level GPU frequency controller for large language model serving that accounts for variable clock transition delays and serving loads. The framework achieves significant energy reductions while respecting latency service-level objectives.",
+      "problem": "Growing demand for large language model (LLM) inference increases GPU energy consumption and serving costs. While GPU frequency scaling offers an energy-saving mechanism, the most energy-efficient frequency varies with serving load, and frequency changes can take effect after the workload has already shifted. Existing methods can miss the energy-optimal frequency and ignore variable frequency transition delays.",
+      "approach": "The authors present AdaptShift, an iteration-level GPU frequency controller implemented in SGLang that consists of three main modules: an Iteration Latency Predictor that uses reusable kernel performance models to predict latency across frequencies, a Dual-objective Frequency Selector that chooses the lowest-energy frequency within the latency budget using power models, and an Adjustment Decision Maker that combines expected workload duration with measured downshift effective times to evaluate whether downshifts will save energy.",
+      "key_findings": [
+       "AdaptShift saves up to 40.2% GPU energy relative to NVIDIA's default frequency management.",
+       "It achieves up to 1.67 times output tokens per joule (TPJ) compared to NVIDIA's default frequency management.",
+       "Compared with throttLL'eM and GreenLLM, it achieves up to 1.41 times TPJ.",
+       "It reduces time-to-first-token (TTFT) and time-per-output-token (TPOT) SLO violation rates by up to 2.67 times and 22.5 times, respectively."
+      ],
+      "limitations": "Future work will extend AdaptShift to additional GPU architectures, backends, and parallel configurations, while exploring broader control policies.",
+      "why_it_matters": "Improving the energy efficiency of LLM inference is crucial for reducing operating costs and easing electricity-supply limits on data-center serving infrastructure amid rapidly growing global electricity consumption.",
+      "tags": [
+       "llm serving",
+       "gpu energy efficiency",
+       "frequency scaling"
+      ],
+      "source": "llm"
+     },
+     "links": [
+      {
+       "title": "Paper page - From Tokens to Layers: Redefining Stall-Free Scheduling for LLM Serving with Layered Prefill",
+       "url": "https://huggingface.co/papers/2510.08055",
+       "snippet": "while eliminating chunk-induced MoE weight reloads. It reduces off-chip bandwidth demand, lowering TTFT by up to 70%, End-to-End latency by 41% and per-token energy by up to 22%.…",
+       "host": "huggingface.co"
+      },
+      {
+       "title": "Paper page - WarmServe: Enabling One-for-Many GPU Prewarming for Multi-LLM Serving",
+       "url": "https://huggingface.co/papers/2512.09472",
+       "snippet": "Deploying multiple models within shared GPU clusters is a key strategy to improve resource efficiency in large language model (LLM) serving. Existing multi-LLM serving systems…",
+       "host": "huggingface.co"
+      },
+      {
+       "title": "GitHub - ericleee/GPU-LLM-Telemetry-Benchmark: GPU observability + LLM inference-serving stack on an RTX 3060: NVML telemetry, FastAPI server with a control console, Prometheus + Grafana, k6 load testing. · GitHub",
+       "url": "https://github.com/ericleee/GPU-LLM-Telemetry-Benchmark",
+       "snippet": "- Across every model size and load level, the GPU stayed between 65 and 68 C at 120 to 143 W and never thermally throttled. LLM decoding waits on memory bandwidth, so the chip is…",
+       "host": "github.com"
+      }
+     ]
+    },
+    {
+     "id": "2611.40821",
+     "title": "Wattribution: Every Joule, Every Layer - Tracing and Predicting the Energy of Language Models",
+     "abstract": "Choosing or deploying a language model requires knowing its energy consumption in advance. Layer-wise estimators predict it from the architecture, but are trained on layers measured in isolation, under GPU conditions that differ from those of the complete model. We introduce Wattribution, a protocol and tool that attributes the energy of a language model to each of its layers within its actual execution, building on the buffer of timestamped NVML power samples, which we characterize for the first time to our knowledge on nine GPUs from Turing to Blackwell, and which provides a new reading every 20 ms instead of a one-second average. Using Wattribution, we collect nearly 34M per-layer values from 11 language models (0.6B to 8B parameters) over 1,548 model--configuration runs; these values are repeatable, add up to the energy of the full generation without any correction factor, and show that the prefill can account for two thirds of the energy of a run with long prompts. A lightweight layer-wise estimator trained on these measurements predicts the energy of a language model from its configuration alone, with a median absolute percentage error of 4.8% on unseen configurations, 13.1% on language models never seen during training, and 16.9% on unseen model families.",
+     "authors": [
+      "Adrien Sardi",
+      "Marie Line Alberi-Morel",
+      "Sara Alouf",
+      "Frédéric Giroire",
+      "Joanna Moulierac"
+     ],
+     "published": "2026-11-30T09:55:53Z",
+     "categories": [
+      "cs.AI"
+     ],
+     "abs_url": "https://arxiv.org/abs/2611.40821",
+     "pdf_url": "https://arxiv.org/pdf/2611.40821v1",
+     "insight": {
+      "tldr": "Researchers have introduced a new measurement protocol and predictive tool called Wattribution to trace and estimate the energy consumption of individual language model layers during actual execution.",
+      "problem": "Deploying language models requires knowing their energy consumption in advance, but current layer-wise estimators rely on layers measured in isolation under differing GPU conditions, lacking standardized, fine-grained energy tracking during actual execution.",
+      "approach": "The authors developed Wattribution, a protocol and tool that leverages high-resolution, timestamped NVML power sample buffers (providing readings every 20 ms) to attribute energy to each layer during the forward pass, subsequently training a lightweight layer-wise estimator on these measurements.",
+      "key_findings": [
+       "Collected nearly 34 million per-layer values across 11 language models and 1,548 model-configuration runs.",
+       "Demonstrated that per-layer measurements add up to the full generation energy without correction factors.",
+       "Showed that the prefill phase can account for two thirds of total energy during runs with long prompts.",
+       "Achieved a median absolute percentage error of 4.8% on unseen configurations, 13.1% on unseen models, and 16.9% on unseen model families."
+      ],
+      "limitations": "Not stated in the provided text.",
+      "why_it_matters": "By making energy consumption as transparent and predictable as accuracy and latency at design time, this approach empowers developers and organizations to integrate energy efficiency into model selection and deployment, directly lowering compute requirements, carbon footprints, and operational costs.",
+      "tags": [
+       "language models",
+       "energy estimation",
+       "sustainable ai"
+      ],
+      "source": "llm"
+     },
+     "links": [
+      {
+       "title": "GitHub - wuisabel-gif/Joule: Joule helps AI agents waste less: fewer unnecessary tokens, less energy per response, and lower carbon emissions. · GitHub",
+       "url": "https://github.com/wuisabel-gif/Joule",
+       "snippet": "AI energy isn't burned in one place. There are opportunities to reduce it at every layer of the stack, from the user's prompt all the way down to the power grid. Organizing them…",
+       "host": "github.com"
+      },
+      {
+       "title": "causal-tracing · GitHub Topics · GitHub",
+       "url": "https://github.com/topics/causal-tracing",
+       "snippet": "Causal-tracing benchmark for neural-net interpretability: activation patching recovers the ground-truth circuit where correlational and gradient attribution each collapse --…",
+       "host": "github.com"
+      },
+      {
+       "title": "GitHub - UIUC-MONET/vlm-circuit-tracing: [CVPR Findings 2026] \"Circuit Tracing in Vision-Language Models\" · GitHub",
+       "url": "https://github.com/UIUC-MONET/vlm-circuit-tracing",
+       "snippet": "This writes numbered images to `./your_graph/attention_maps/`. The frontend serves them through `/emb_image/` when inspecting image-token nodes. Use `--method similarity` to…",
+       "host": "github.com"
+      }
+     ]
+    }
+   ],
+   "more": [
+    {
+     "id": "2611.40010",
+     "title": "Encoder-only Efficient UAV Control and Obstacle Avoidance through Environmental Dynamics and Epistemic Surprisal",
+     "abstract": "Autonomous unmanned aerial vehicles (UAVs) that adaptively navigate dense environments face a fundamental trade-off between environmental awareness and computational efficiency. Although reactive, model-free reinforcement learning (RL) algorithms entail low-latency planning and suffer from a lack of predictability in the representation of environmental dynamics, resulting in black-box inference as well as unquantifiable state uncertainty. On the other hand, model-based RL algorithms often incur high computational overhead during both training and deployment. Moreover, both model-free and model-based RL require continuous re-planning at a high frequency, further worsening energy consumption and battery depletion. To address these challenges, we propose an efficient drone attitude planning framework driven by an encoder-only inference model: World-Dynamics-Based Planning (WDP). By removing the decoder entirely and optimizing the model directly using differentiable environmental objectives, our method reduces computational overhead while learning rich latent representations of the world. Furthermore, we introduce an efficient planning strategy that leverages the inferred environmental dynamics to compute an uncertainty quantity called epistemic surprisal. This enables event-triggered, on-demand re-planning, reducing the frequency of 'attitude command' inference while preserving flight stability in cluttered environments. Empirical results demonstrate that our method improves computational efficiency while maintaining competitive performance compared to state-of-the-art.",
+     "authors": [
+      "Viet Dung Nguyen",
+      "Duc Tuan Vu",
+      "Huynh Thi Thanh Binh",
+      "Alexander Ororbia"
+     ],
+     "published": "2026-11-29T19:37:42Z",
+     "categories": [
+      "cs.RO",
+      "cs.AI",
+      "cs.CV",
+      "cs.LG"
+     ],
+     "abs_url": "https://arxiv.org/abs/2611.40010",
+     "pdf_url": "https://arxiv.org/pdf/2611.40010v1",
+     "insight": null,
+     "links": null
+    },
+    {
+     "id": "2611.39994",
+     "title": "Glimpse: Exploiting Draft Attention for Bandwidth-Efficient Verification in Mobile Edge Speculative Decoding",
+     "abstract": "Large language models (LLMs) deployed on edge devices face a severe memory-bandwidth bottleneck during autoregressive decoding, which is further worsened by the ever-growing KV cache of emerging agentic workloads. Tree-based speculative decoding (SD) only shifts this bottleneck to verification, where the full prefix KV cache must be reloaded at every step. We observe that most prefix tokens contribute negligibly to verification yet cost the same to load, while the draft model's attention scores offer a free importance proxy for selective KV loading. Building on this insight, we present Glimpse, an algorithm-hardware co-design that turns draft attention into verification bandwidth savings for mobile edge speculative decoding. At the algorithm level, Glimpse introduces a two-pass verification scheme. A lossy pass loads only the top-ranked prefix chunks guided by accumulated draft scores, while a periodic lossless pass merges the lossy-accepted chain with a reduced draft tree into one full-attention re-verification, restoring the target model's greedy output and amortizing its bandwidth cost over many accepted tokens. At the hardware level, Glimpse extends a conventional edge NPU with a lightweight Importance Selection Unit that performs on-chip score accumulation and top-K chunk selection at negligible overhead. Evaluated on six target LLMs and three benchmarks against the state-of-the-art (SotA) EAGLE-3, Glimpse delivers 1.33-1.74x speedup and 1.40-1.76x energy efficiency across 2K-64K contexts, with only 2.7% area overhead over the baseline edge NPU.",
+     "authors": [
+      "Chao Fang",
+      "Xiaodong Liu",
+      "Robin Geens",
+      "Xiaoling Yi",
+      "Arne Symons",
+      "Yuqi Jiang",
+      "Marian Verhelst"
+     ],
+     "published": "2026-11-29T19:15:47Z",
+     "categories": [
+      "cs.AR",
+      "cs.AI",
+      "cs.LG"
+     ],
+     "abs_url": "https://arxiv.org/abs/2611.39994",
+     "pdf_url": "https://arxiv.org/pdf/2611.39994v1",
+     "insight": null,
+     "links": null
+    },
+    {
+     "id": "2611.41219",
+     "title": "SNN-STEM: Towards High-Performance Aerial Object Detection with Frequency-Enhanced Spiking Neural Networks",
+     "abstract": "Object detection from unmanned aerial vehicles (UAVs) is an important task in edge intelligence, but UAVs' endurance is severely limited by the high energy consumption of conventional Artificial Neural Networks (ANNs). While Spiking Neural Networks (SNNs) offer a promising, energy-efficient alternative, an accuracy gap remains in complex aerial scenes. In this paper, we identify that this gap may derive from the intrinsic frequency-domain properties of spiking neurons: they act as a temporal low-pass filter, attenuating high-frequency information crucial for encoding precision, and as a spatial \"low-cut\" filter, eroding low-frequency components vital for representing prevalent small objects in aerial imagery. To overcome these challenges, we propose SNN-STEM: spatial and temporal enhancement modules. Our temporal module enriches input with multi-frequency cues via a novel RGB-F encoding, while our spatial module supplements attenuated low-frequency signals using a frequency-aware shortcut. Extensive experiments on the VisDrone and VHR-10 datasets demonstrate that SNN-STEM consistently boosts the performance of state-of-the-art SNN detectors with minimal overheads. In particular, the enhanced SpikeYOLO models improve both mAP50 and mAP50:95 on VHR-10, supporting the effectiveness of SNN-STEM for high-performance, energy-efficient aerial object detection.",
+     "authors": [
+      "Yuxuan Hou",
+      "Wentao Tong",
+      "Di Yu",
+      "Linshan Jiang",
+      "Xin Du"
+     ],
+     "published": "2026-11-30T13:56:51Z",
+     "categories": [
+      "cs.CV",
+      "cs.NE"
+     ],
+     "abs_url": "https://arxiv.org/abs/2611.41219",
+     "pdf_url": "https://arxiv.org/pdf/2611.41219v1",
+     "insight": null,
+     "links": null
+    },
+    {
+     "id": "2611.41132",
+     "title": "Lattice: Alleviating the Shared-Channel Bottleneck in Solid-State Drives to Enable Scalable In-Flash Processing",
+     "abstract": "Data-intensive applications spend significant time and energy moving large volumes of data between storage, memory, and processing units. In-flash processing (IFP) reduces these costs by computing inside NAND flash chips, where datasets reside. Prior IFP techniques distribute computation across chips and aggregate partial results. However, two bottlenecks limit IFP's scalability in solid-state drives (SSDs). First, shared channels serialize transfers. While adding chips increases compute parallelism, channel bandwidth remains fixed. Second, every partial result passes through the SSD controller, increasing aggregation latency and energy. Prior network-in-SSD architectures provide more paths but still rely on controller-orchestrated transfers and lack in-network aggregation. We propose Lattice, a lightweight IFP architecture that enables flash chips to exchange and aggregate partial results directly. Lattice is based on three key ideas. First, Lattice places an IFP-aware router next to each flash chip and connects neighboring routers via short, high-speed links. Second, IFP-aware communication primitives support operand distribution, synchronization, and in-network aggregation. Third, Lattice performs complex computations (e.g., matrix multiplication) across flash chips and simple non-linear operations (e.g., masking) in routers during transfer. We reformulate general matrix-matrix multiplication (GEMM) and convolution as distributed vector-scalar multiplications that map efficiently to IFP primitives. Across five GEMM- (convolution-) intensive machine learning workloads, Lattice outperforms IFP on a state-of-the-art network-in-SSD architecture by 2.6x (2.5x) and reduces energy consumption by 1.3x (1.7x) on average. Each router chip adds printed circuit board area equal to 8% of a flash die's footprint and consumes 2.2 mW. Each link consumes 1.08 mW during a 4 KB page transfer.",
+     "authors": [
+      "Rakesh Nadig",
+      "Manos Frouzakis",
+      "Nika Mansouri Ghiasi",
+      "Yonggon Park",
+      "Mayank Kabra",
+      "Sahand Divsalar",
+      "Harshita Gupta",
+      "Andreas Kosmas Kakolyris",
+      "Jisung Park",
+      "Mohammad Sadrosadati",
+      "Onur Mutlu"
+     ],
+     "published": "2026-11-30T13:06:03Z",
+     "categories": [
+      "cs.AR",
+      "cs.DC",
+      "cs.ET",
+      "cs.LG"
+     ],
+     "abs_url": "https://arxiv.org/abs/2611.41132",
+     "pdf_url": "https://arxiv.org/pdf/2611.41132v1",
+     "insight": null,
+     "links": null
+    },
+    {
+     "id": "2612.01070",
+     "title": "DRONE: Diffractive Optical Neural Networks for Ultra-Light-Weight Medical Image Segmentation",
+     "abstract": "While deep convolutional neural networks have revolutionized medical image segmentation, their reliance on power-intensive processors creates a bottleneck for real-time point-of-care diagnostics. To bypass this, we propose a hybrid opto-electronic framework that offloads high-dimensional feature extraction directly into the system's physical optics via a diffractive optical neural network (ONN). By leveraging the physical properties of light such as diffraction and interference, this model executes complex spatial convolutions at the speed of light with near-zero energy consumption. We introduce several optical architectural variants, and demonstrate through physically grounded simulations that hybrid opto-electronic neural networks achieve competitive performance against state-of-the-art lightweight electronic networks alone on skin lesion segmentation tasks. This work establishes a scalable \"digital twin\" for future medical devices that compute natively within the imaging optics, enabling high-resolution, sub-nanosecond latency inference at the edge device. Source codes will be made public at: https://github.com/ucsdbiag/DRONE",
+     "authors": [
+      "Soumitri Chattopadhyay",
+      "Yujie Wang",
+      "Debabrata Mandal",
+      "Basar Demir",
+      "Marc Niethammer",
+      "Praneeth Chakravarthula"
+     ],
+     "published": "2026-12-01T06:14:59Z",
+     "categories": [
+      "cs.CV"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.01070",
+     "pdf_url": "https://arxiv.org/pdf/2612.01070v1",
+     "insight": null,
+     "links": null
+    }
+   ]
+  },
+  {
+   "key": "eess.SY",
+   "title": "eess.SY · Systems and Control",
+   "name": "Systems and Control",
+   "focus": "battery management systems: state-of-charge and state-of-health estimation, degradation modelling and remaining useful life prediction",
+   "categories": [
+    "eess.SY",
+    "eess.SP",
+    "cs.LG",
+    "stat.ML",
+    "physics.app-ph",
+    "cond-mat.mtrl-sci"
+   ],
+   "overview": "Recent research addresses critical operational challenges in energy storage and battery management systems. One study introduces an adaptive, physics-guided framework for forecasting lithium-ion battery surface temperature by integrating equivalent circuit models with neural networks. Another investigation examines resource adequacy for storage fleets and coupled systems, demonstrating that standard conventions frequently underestimate requirements for grid reliability. Together, these papers highlight the necessity of advanced modeling for accurate battery state estimation and large-scale storage deployment.",
+   "beyond": [
+    {
+     "title": "A robust SOH estimation method for lithium-ion battery under data scarcity via diffusion-enhanced feature fusion and conditional domain adversarial - ScienceDirect",
+     "url": "https://www.sciencedirect.com/science/article/abs/pii/S036054422602815X",
+     "snippet": "machine learning-based approaches strongly depend on manually engineered health features (HFs) \\, \\. By contrast, deep learning-based methods are capable of automatically learning…",
+     "host": "sciencedirect.com"
+    },
+    {
+     "title": "Bayesian-optimized machine learning models for state of charge estimation of lithium-ion EV batteries: sensitivity analysis and XAI via SHAP | Scientific Reports",
+     "url": "https://www.nature.com/articles/s41598-026-75604-y.pdf",
+     "snippet": "Precise state-of-charge (SOC) estimation is essential for reliable battery management systems (BMSs) in electric vehicles (EVs). This study presents a comprehensive comparative…",
+     "host": "nature.com"
+    },
+    {
+     "title": "Bayesian-optimized machine learning models for state of charge estimation of lithium-ion EV batteries: sensitivity analysis and XAI via SHAP | Scientific Reports",
+     "url": "https://www.nature.com/articles/s41598-026-75604-y",
+     "snippet": "Precise state-of-charge (SOC) estimation is essential for reliable battery management systems (BMSs) in electric vehicles (EVs). This study presents a comprehensive comparative…",
+     "host": "nature.com"
+    },
+    {
+     "title": "Domain adaptation state of health estimation for lithium-ion batteries accounting for state of charge dependence",
+     "url": "https://www.sciencedirect.com/science/article/abs/pii/S2352152X26048516",
+     "snippet": "Data-driven methods regard SOH estimation as a black-box problem. Through extracting aging-related features from operational data and training machine learning models with…",
+     "host": "sciencedirect.com"
+    }
+   ],
+   "featured": [
+    {
+     "id": "2611.41213",
+     "title": "An Adaptive Physics-Guided Framework for Lithium-Ion Battery Temperature Forecasting",
+     "abstract": "Accurate forecasting of lithium-ion battery temperature is essential for proactive thermal management and safe battery operation. However, existing approaches may inadequately capture historical operating information, inter-variable dependencies, and variations across battery cells. This study proposes an adaptive physics-guided framework for battery surface temperature forecasting. A second-order equivalent circuit model (ECM) with hysteresis and an extended Kalman filter (EKF) estimates the state of charge, polarisation voltages, and hysteresis state. These physically interpretable states complement measured current, voltage, and temperature with historical electrical information. An inverted Transformer (iTransformer) and a gated recurrent unit (GRU) jointly capture inter-variable dependencies and temporal dynamics. Low-rank adaptation (LoRA) enables parameter-efficient online adaptation using only previously observed temperature targets. The framework is evaluated on two experimental datasets comprising LCO and NMC batteries under diverse loading profiles and ambient temperatures from 5 to 45 degrees Celsius. At prediction horizons of 10, 100, and 300 s, the adaptive framework achieves root mean squared errors of 0.0491, 0.1703, and 0.5867 degrees Celsius on the LCO dataset and 0.0065, 0.1037, and 0.2556 degrees Celsius on the NMC dataset, respectively. It significantly outperforms all evaluated learned baselines at all three horizons on the LCO dataset and at the 10 s horizon on the NMC dataset. These findings demonstrate the potential of integrating physics-guided state representation, channel-temporal learning, and online adaptation for battery temperature forecasting.",
+     "authors": [
+      "Khoa Tran",
+      "Phone Wai Yan Moe",
+      "Tri Le"
+     ],
+     "published": "2026-11-30T13:54:25Z",
+     "categories": [
+      "cs.AI",
+      "cs.LG"
+     ],
+     "abs_url": "https://arxiv.org/abs/2611.41213",
+     "pdf_url": "https://arxiv.org/pdf/2611.41213v1",
+     "insight": {
+      "tldr": "Researchers have developed an adaptive, physics-guided framework that forecasts lithium-ion battery surface temperature by combining equivalent circuit models with advanced neural networks and online adaptation.",
+      "problem": "Conventional data-driven temperature forecasting approaches often fail to adequately capture historical operating information, complex inter-variable dependencies, and variations across different battery cells and operating conditions.",
+      "approach": "The authors propose a framework that uses a second-order equivalent circuit model with hysteresis and an extended Kalman filter to estimate physical states like state of charge, which complement measured current, voltage, and temperature. An inverted Transformer and a gated recurrent unit jointly capture temporal dynamics and variable dependencies, while low-rank adaptation facilitates parameter-efficient online tuning using past temperature targets.",
+      "key_findings": [
+       "Evaluated on experimental datasets containing LCO and NMC batteries under diverse loading profiles and ambient temperatures from 5 to 45 degrees Celsius.",
+       "Achieved root mean squared errors of 0.0491, 0.1703, and 0.5867 degrees Celsius on the LCO dataset at prediction horizons of 10, 100, and 300 seconds, respectively.",
+       "Achieved root mean squared errors of 0.0065, 0.1037, and 0.2556 degrees Celsius on the NMC dataset at prediction horizons of 10, 100, and 300 seconds, respectively.",
+       "Significantly outperformed all evaluated learned baselines at all three horizons on the LCO dataset and at the 10-second horizon on the NMC dataset."
+      ],
+      "limitations": "Not stated in the provided text.",
+      "why_it_matters": "Accurate and adaptive temperature forecasting supports proactive thermal management, preventing thermal instability and degradation, which is critical for safe battery operation and reliable state estimation in battery management systems.",
+      "tags": [
+       "temperature forecasting",
+       "physics-guided machine learning",
+       "lithium-ion batteries"
+      ],
+      "source": "llm"
+     },
+     "links": [
+      {
+       "title": "GitHub - Event-AHU/PINN_Paper_List: Paper List of Physics-Informed Neural Network (PINN) · GitHub",
+       "url": "https://github.com/Event-AHU/PINN_Paper_List",
+       "snippet": "18. Physics-informed neural networks for the shallow-water equations on the sphere, Alex Bihlo, Roman O.Popovych, Journal of Computational Physics, 2022. [paper] 19. A…",
+       "host": "github.com"
+      },
+      {
+       "title": "lithium-ion-battery · GitHub Topics · GitHub",
+       "url": "https://github.com/topics/lithium-ion-battery",
+       "snippet": "Mit diesem Tool können die aus Fahrzeuglevel pOCV Kurven, sowohl DVA, als auch ICA Kurven abgeleitet werden. - Updated Aug 7, 2024 - Jupyter Notebook We trained GAT-LSTM as AI…",
+       "host": "github.com"
+      },
+      {
+       "title": "lithium-ion-batteries · GitHub Topics · GitHub",
+       "url": "https://github.com/topics/lithium-ion-batteries?l=python&o=desc&s=updated",
+       "snippet": "Comparative study of finite-volume, physics-informed, and hybrid machine-learning methods for thermo-diffusive lithium transport in a Single Particle Model. 🌡️ Extract thermal…",
+       "host": "github.com"
+      }
+     ]
+    },
+    {
+     "id": "2612.01859",
+     "title": "Resource Adequacy with Renewables and Storage -- Part IV: Storage Fleets, Coupled Reservoirs, and Fuel Security",
+     "abstract": "This paper extends the single-reservoir analysis of Parts I to III of this study to storage fleets and coupled reservoirs. Those Parts decompose expected energy not served exactly into a power-limited term and an energy-limited boundary term, and price storage power and storage energy separately. The joint state of charge of a storage fleet is a reflected process in a box, the product of the units' ranges, with one boundary term for each unit's empty face. On 76 years of Spanish weather, a fleet behaves as a single reservoir with its total power and energy only when dispatch levels the units' remaining hours and the fleet's sustained-power envelope matches that of the single reservoir. Single-reservoir prices overstate the class ratings of added units by 21% to 77%. Reservoirs coupled across years or through the weather need more energy than single-reservoir conventions assume. In a low-thermal system with hydrogen-like storage, the convention of starting each year full understates the energy needed by 27%. In New England with electrified heating, a fuel inventory drained by the same cold spells as the battery multiplies the added firm capacity needed by up to 10, and roughly doubles the inventory needed to remove the shortfall, compared with a fuel limit independent of the weather.",
+     "authors": [
+      "Philip Q. Hanser"
+     ],
+     "published": "2026-12-01T14:10:47Z",
+     "categories": [
+      "eess.SY",
+      "econ.GN"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.01859",
+     "pdf_url": "https://arxiv.org/pdf/2612.01859v1",
+     "insight": {
+      "tldr": "New research extends single-reservoir energy storage analysis to multi-unit fleets and coupled systems, demonstrating that standard conventions frequently underestimate the energy and firm capacity required for grid reliability.",
+      "problem": "The paper tackles the challenge of resource adequacy in power systems with high shares of renewables, moving beyond single-reservoir storage models to address storage fleets with units of differing ratings, reservoirs coupled across years, and fuel inventories subject to the same weather drivers as batteries.",
+      "approach": "The authors extend single-reservoir analysis using stochastic processes—specifically modeling a storage fleet's joint state of charge as a reflected process in a multi-dimensional box. They evaluate the approach using 76 years of Spanish weather data and a New England system model with electrified heating and offshore wind.",
+      "key_findings": [
+       "A storage fleet behaves as a single reservoir only when dispatch levels the units' remaining hours and the fleet's sustained-power envelope matches that of the single reservoir.",
+       "Single-reservoir prices overstate the class ratings of added units by 21% to 77%.",
+       "In a low-thermal system with hydrogen-like storage, the convention of starting each year full understates the energy needed by 27%.",
+       "In New England with electrified heating, a fuel inventory drained by the same cold spells as the battery multiplies the added firm capacity needed by up to 10."
+      ],
+      "limitations": "Not stated in the provided text.",
+      "why_it_matters": "For battery management systems, state-of-charge estimation and multi-unit fleet coordination must account for complex boundary conditions and coupled reservoirs rather than relying on single-reservoir simplifications, as fleet-level dispatch and weather-driven depletion heavily influence unserved energy and capacity requirements.",
+      "tags": [
+       "energy storage",
+       "capacity accreditation",
+       "power system reliability"
+      ],
+      "source": "llm"
+     },
+     "links": [
+      {
+       "title": "GitHub - sandialabs/snl-progress: The Probabilistic Grid Reliability Analysis with Energy Storage Systems (ProGRESS) software is a Python-based open-source tool for assessing the resource adequacy of the evolving electric power grid integrated with energy storage systems (ESS). · GitHub",
+       "url": "https://github.com/sandialabs/snl-progress",
+       "snippet": "The tool includes detailed, state-of-the-art ESS models that represent charge-discharge behavior, state-of-charge (SOC) evolution, failures, repairs, and technology-specific…",
+       "host": "github.com"
+      },
+      {
+       "title": "Consistent/70MPa-Type-IV-Hydrogen-Storage-Bottle-Market.md at main · pujanagargoje/Consistent · GitHub",
+       "url": "https://github.com/pujanagargoje/Consistent/blob/main/70MPa-Type-IV-Hydrogen-Storage-Bottle-Market.md",
+       "snippet": "Title: Consistent/70MPa-Type-IV-Hydrogen-Storage-Bottle-Market.md at main · pujanagargoje/Consistent · GitHub ## Navigation Menu. You signed in with another tab or window. You…",
+       "host": "github.com"
+      },
+      {
+       "title": "azure-content/articles/storage/storage-security-guide.md at master · uglide/azure-content · GitHub",
+       "url": "https://github.com/uglide/azure-content/blob/master/articles/storage/storage-security-guide.md",
+       "snippet": "- Management Plane Security – Securing your Storage Account The management plane consists of the resources used to manage your storage account. In this section, we’ll talk about…",
+       "host": "github.com"
+      }
+     ]
+    }
+   ],
+   "more": []
+  }
+ ]
+}
