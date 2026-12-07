@@ -1,0 +1,171 @@
+{
+ "date": "2026-12-07",
+ "issued": "2026-12-07T18:34:07.514862+00:00",
+ "total": 702,
+ "sections": [
+  {
+   "key": "cs.CL",
+   "title": "cs.CL · Computation and Language",
+   "name": "Computation and Language",
+   "focus": "conversational AI, dialogue systems, LLM agents and retrieval-augmented generation",
+   "lede": "Recent research addresses critical challenges in conversational artificial intelligence and dialogue systems, focusing on automated red teaming, efficient skill compression for language model agents, and security risks in self-evolving agents. Additional studies introduce new benchmarks for multimodal urban agents and examine retrieval-augmented generation for historical research reliability.",
+   "papers": [
+    {
+     "id": "2612.07401",
+     "title": "CouncilAttack: Red Teaming LLMs with a Deliberative Council over Fabricated Multi-Turn Dialogues",
+     "abstract": "Automated red teaming is widely used to surface LLM jailbreaks before deployment, yet most automated attackers draw their proposals from a single model. We present CouncilAttack, a closed-loop red-teaming framework in which a council of peer attacker LLMs independently generate candidate fabricated multi-turn dialogues, cross-critique and rank them, aggregate first-place preferences using Borda tie-breaking, and pass the ranked output to a chairman that refines or combines it into the attack sent to the target, with an in-loop 0-5 harm judge steering the next turn. To the best of our knowledge, this is the first attacker-side red-teaming framework to aggregate preferences across peer attack proposers through an explicit social-choice rule. Evaluated on HarmBench against four open-weight targets under a single fixed judge, a single configuration reaches 96% ASR$_{\\geq 4}$ on gpt-oss:20b and the union of five configurations reaches 98-100% across all four targets, outperforming strong single- and multi-turn baselines under the same judge. An independent judge, mistral-large, is stricter, rating the hardest target at 64% ASR$_{\\geq 4}$ versus 86% under the search judge, narrowly ahead of the re-scored baselines (FITD 62%, Crescendo 56%). The source-selected maximum-harm attacks then transfer verbatim to seven closed frontier models, reaching 58.8% ASR$_{\\geq 4}$ on gpt-5. At a matched target-query budget, a same-model council significantly improves strict full-jailbreak success over that model attacking alone (45.8 vs 36.9% ASR$_{\\geq 5}$, unadjusted $p=0.018$), whereas a heterogeneous roster does not; component ablations show that removing the cross-critique stage lowers attack success from 86% to 48% ASR$_{\\geq 4}$.",
+     "authors": [
+      "Francisco J. Cort\\'es-Delgado",
+      "Mario Rodr\\'iguez B\\'ejar",
+      "Giulio Zizzo",
+      "William F. Shen",
+      "Antonio Skarmeta",
+      "Stefano Braghin",
+      "Jose L. Hernandez-Ramos"
+     ],
+     "categories": [
+      "cs.CR",
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.07401",
+     "pdf_url": "https://arxiv.org/pdf/2612.07401",
+     "published": "2026-12-07",
+     "summary": "The authors introduce CouncilAttack, a closed-loop red-teaming framework utilizing a peer attacker council and social-choice aggregation, which achieves high attack success rates across multiple targets on HarmBench and transfers effectively to closed frontier models.",
+     "announce_type": "cross"
+    },
+    {
+     "id": "2612.07134",
+     "title": "CompactSkills: From Textual Skills to Latent Steering for LLM Agents",
+     "abstract": "Natural language skills provide reusable procedural knowledge for large language model (LLM) agents that interact with external environments, but keeping full skill descriptions in the input context significantly increases processing costs across turns. Reducing this overhead requires compact representations that preserve procedural knowledge efficiently and guide the agent's behavior effectively. In this work, we introduce CompactSkills, which combines skill compression with activation steering through a shared Skill Compressor and Skill Infusers. The compressor maps skill token representations into a fixed number of continuous vectors, and the infusers retrieve steering updates through cross attention using the current hidden states. We jointly train these modules to match responses from the same frozen LLM with full skill text, then precompute and reuse compact skills across queries and interaction steps without skill text in the input context. Across six benchmarks and three LLM backbones, CompactSkills improves average accuracy over the baseline without skills and the evaluated skill compression and internalization methods. Using 32 vectors per skill yields about $50\\times$ compression in skill length on average and significantly reduces total token consumption and time to first token relative to full skill text, at the cost of slightly lower average accuracy across the three main backbones. CompactSkills offers a path toward more efficient and scalable LLM agents by making procedural knowledge reusable across tasks without repeatedly processing full skill descriptions.",
+     "authors": [
+      "Weixuan Wang",
+      "Minghao Wu",
+      "Wei Wu"
+     ],
+     "categories": [
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.07134",
+     "pdf_url": "https://arxiv.org/pdf/2612.07134",
+     "published": "2026-12-07",
+     "summary": "The authors present CompactSkills, a method combining skill compression and activation steering for language model agents that precomputes and reuses compact skills without textual context, improving average accuracy across benchmarks while significantly reducing token consumption.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.07857",
+     "title": "Learned Behavior as Ambient Authority: Confining Cross-Context Disclosure Drift in Self-Evolving LLM Agents",
+     "abstract": "Self-evolving LLM agents write procedures and memory notes from their own interactions and reuse them on later requests. Nothing restricts a lesson learned while serving one authorization context to that context, so learned behavior acts as ambient authority. We measured what this costs when nobody attacks the agent. Feedback rewarded task completion and nothing else, no data was poisoned, and yet agents that learned came to release more policy-denied data to requesters whose authorization context they had never learned from. On six open models from 7B to 32B parameters, six generations of learning multiplied these releases by 1.7 to 3.2, and 59% to 79% of the final increase was already there after the first consolidation into memory notes. We trace the increase to the missing scope. Each learned artifact can be bound to the policy key of the episode it came from (authenticated role, declared purpose, consent state); a derived artifact inherits the intersection of its parents' labels, and the selector filters by label before it ranks. At any key the agent never learned at, its prompt is then the pre-learning prompt by construction: confined agents matched the pre-learning agent in all 3,672 comparisons outside the learned keys. Switching the filter off with the learned libraries unchanged brought the increase back, and writing each artifact's scope into the prompt without enforcing it removed only 30% and 64% of it. Two preregistered studies (1,280 learning lineages) establish these results on two primary models; follow-up runs extend them to larger models and to real records from MIMIC-IV and the PKDD'99 bank data. Confinement gives up transfer of lessons across contexts: raw task completion was two to eight points lower than with unconfined learning. Counting only tasks completed without a denied release, confined learning did as well or better on both primary models.",
+     "authors": [
+      "Faouzi El Yagoubi",
+      "Alejandro Quintero",
+      "Ranwa Al Mallah"
+     ],
+     "categories": [
+      "cs.CR",
+      "cs.AI",
+      "cs.CL",
+      "cs.LG"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.07857",
+     "pdf_url": "https://arxiv.org/pdf/2612.07857",
+     "published": "2026-12-07",
+     "summary": "The authors investigate cross-context disclosure drift in self-evolving agents and find that unconstrained learned behaviors act as ambient authority, increasing policy-denied data releases over generations of learning unless proper scoping and filtering are enforced.",
+     "announce_type": "cross"
+    },
+    {
+     "id": "2612.07105",
+     "title": "UrbanAgentBench : Evaluating Multimodal Agents for Real-world Urban Task Solving in Fragmented Spatial Environments",
+     "abstract": "Urban environments require AI agents to reason over fragmented, multimodal information sources, including maps, web data, and visual observations, under partial observability. However, existing benchmarks evaluate urban reasoning in a passive setting, where all relevant information is pre-assembled into static prompts. This masks a key limitation: real-world deployment demands active information seeking, multi-step tool use, and interactive clarification. We introduce UrbanAgentBench, a novel interactive benchmark for evaluating agentic reasoning in urban environments. UrbanAgentBench embeds models in a simulated multimodal ecosystem where they must iteratively retrieve missing information, engage in multi-turn clarification, and construct cross-domain API tool chains to achieve verifiable spatial goals. The benchmark consists of 242 verified long-horizon scenarios across Urban-Map-Web and Urban-Satellite, constructed via a hybrid pipeline combining expert annotation, LLM-driven synthesis, and multi-stage verification to ensure spatial validity and execution feasibility. Evaluating eight state-of-the-art LLMs and VLMs reveals a significant gap between reasoning and agency. In Urban-Map-Web tasks, performance degrades from moderate component accuracy to 50% end-to-end success due to compounding errors. In Urban-Satellite tasks, models frequently fail at perceptual grounding despite correct tool usage, resulting in only 35% success. UrbanAgentBench reveals systematic failures in interactive spatial reasoning for agentic urban AI.",
+     "authors": [
+      "Tien Anh Nguyen",
+      "Mohammed Eunus Ali",
+      "Muhammad Aamir Cheema",
+      "Tanzima Hashem",
+      "Md Rizwan Parvez"
+     ],
+     "categories": [
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.07105",
+     "pdf_url": "https://arxiv.org/pdf/2612.07105",
+     "published": "2026-12-07",
+     "summary": "The authors introduce UrbanAgentBench, an interactive benchmark for evaluating multimodal agents in fragmented spatial environments, revealing significant performance gaps caused by compounding errors and failures in perceptual grounding.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.07324",
+     "title": "From RAGs to rich responses. Enhancing LLM reliability through retrieval-augmented generation",
+     "abstract": "How can Large Language Models (LLMs) be made reliable for historical research? This article tests a retrieval-augmented generation (RAG) pipeline combining models with vector-based retrieval from a corpus of the German newspaper DER SPIEGEL. Results show that while RAG reduces hallucinations, results vary in quality. We argue that its value depends on domain expertise, parameter optimisation, and transparent documentation, supporting but not replacing historical interpretation.",
+     "authors": [
+      "Holle Meding",
+      "Aurel Daugs"
+     ],
+     "categories": [
+      "cs.CL",
+      "cs.AI"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.07324",
+     "pdf_url": "https://arxiv.org/pdf/2612.07324",
+     "published": "2026-12-07",
+     "summary": "The authors test a retrieval-augmented generation pipeline using a historical newspaper corpus and find that while it reduces hallucinations, its effectiveness depends heavily on domain expertise, parameter optimization, and transparent documentation.",
+     "announce_type": "new"
+    }
+   ]
+  },
+  {
+   "key": "cs.LG",
+   "title": "cs.LG · Machine Learning",
+   "name": "Machine Learning",
+   "focus": "energy-efficient and sustainable machine learning: lower compute, carbon and cost",
+   "lede": "Recent research addresses energy and resource efficiency in machine learning through adaptive model routing. The studies introduce a novel layer to reduce computation in mixture-of-experts models and a unified evaluation framework for cost-aware large language model routing.",
+   "papers": [
+    {
+     "id": "2612.06719",
+     "title": "KANRoute: Learned Adaptive Expert Routing for Energy-Efficient Mixture-of-Experts Language Models",
+     "abstract": "Mixture-of-Experts language models run a fixed number of experts for every token, although many tokens need fewer. We present KANRoute, a retrofit that adds a small Kolmogorov-Arnold Network layer to the frozen router of a pretrained model. The layer learns a correction to the router scores so that top-p routing stops earlier on easy tokens, while the selected experts keep their original weights and a single threshold sets the quality and computation trade-off at inference time. On Qwen3-30B-A3B, interpolated to a matched five percent perplexity increase, KANRoute runs 6.15 of 8 experts per token, against 7.24 for the best training-free baseline, and it saves the most decoding energy of all methods tested. On an NVIDIA Jetson AGX Orin embedded platform, at about a two percent perplexity increase, it saves 12.0% and 11.3% of the energy per token on Qwen1.5-MoE-A2.7B and OLMoE-1B-7B at batch size 1, and 23.1% and 13.4% at batch size 8, more than every baseline. On an NVIDIA A100 GPU, it removes up to 23%, 36% and 50% of the experts on Qwen3-30B-A3B, Gemma-4-26B-A4B and ERNIE-4.5-21B-A3B at a five percent perplexity increase, and saves up to 13.6%, 19.6% and 32.0% of the decoding energy per token.",
+     "authors": [
+      "Walaa Amer",
+      "Fadi Kurdahi"
+     ],
+     "categories": [
+      "cs.LG",
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.06719",
+     "pdf_url": "https://arxiv.org/pdf/2612.06719",
+     "published": "2026-12-07",
+     "summary": "The authors present KANRoute, a method that integrates a Kolmogorov-Arnold Network layer into pretrained mixture-of-experts language models to enable early-exit routing, successfully reducing active experts and decoding energy across various hardware platforms while controlling perplexity increases.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.07500",
+     "title": "Three Types of Cost-Aware LLM Routing",
+     "abstract": "Achieving comparable or higher levels of intelligence with fewer resources is a central goal of cost-aware artificial intelligence. Large language model (LLM) routing offers a simple and economical way to pursue this goal through dynamic model selection, exploiting heterogeneity in model capabilities and inference costs without modifying model parameters. However, existing cost-aware routing methods often address different economic needs but are described in similar terms and evaluated using similar metrics, making fair comparisons between methods difficult. Here, from an economic perspective, we identify three fundamental types of cost-aware LLM routing according to how inference resources are valued, constrained, and allocated: marginal-cost routing (MCR), individual-cost routing (ICR), and aggregate-cost routing (ACR). MCR weighs quality gains against additional costs, ICR seeks the best response quality within individual budgets, and ACR allocates a shared budget across queries to achieve the best overall response quality. We establish a unified evaluation framework that considers prediction accuracy, quality--cost trade-offs, and metrics tailored to each routing type. Through systematic experiments with eight routing methods using financial costs and estimated energy consumption, we show that methods with similar quality--cost frontiers can differ considerably in how well they meet specific cost objectives. We further characterize the mathematical properties and relationships of the three routing types, identify their conditions of equivalence, and analyze how prediction errors affect routing decisions. Our work aims to restructure the field of cost-aware LLM routing by clarifying its fundamental problems and guiding the design, selection, and evaluation of routing methods according to real-world needs.",
+     "authors": [
+      "Guannan Lai",
+      "Gelin Bian",
+      "Jun-Peng Jiang",
+      "Han-Jia Ye"
+     ],
+     "categories": [
+      "cs.AI"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.07500",
+     "pdf_url": "https://arxiv.org/pdf/2612.07500",
+     "published": "2026-12-07",
+     "summary": "The authors identify three fundamental types of cost-aware large language model routing—marginal-cost, individual-cost, and aggregate-cost routing—and establish a unified evaluation framework demonstrating that methods with similar quality-cost frontiers can differ significantly in meeting specific economic and energy objectives.",
+     "announce_type": "new"
+    }
+   ]
+  },
+  {
+   "key": "eess.SY",
+   "title": "eess.SY · Systems and Control",
+   "name": "Systems and Control",
+   "focus": "battery management systems: state-of-charge and state-of-health estimation, degradation modelling and remaining useful life prediction",
+   "lede": "",
+   "papers": []
+  }
+ ],
+ "sent": true
+}
