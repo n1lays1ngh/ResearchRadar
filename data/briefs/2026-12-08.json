@@ -1,0 +1,246 @@
+{
+ "date": "2026-12-08",
+ "issued": "2026-12-08T17:43:19.831976+00:00",
+ "total": 1650,
+ "sections": [
+  {
+   "key": "cs.CL",
+   "title": "cs.CL · Computation and Language",
+   "name": "Computation and Language",
+   "focus": "conversational AI, dialogue systems, LLM agents and retrieval-augmented generation",
+   "lede": "Recent research in conversational AI and large language models highlights innovations in automated phenomenological interviews, adaptive memory routing, and educational chatbots. Additional studies examine optimizing agent personas for creative tasks and evaluating the decision-making processes of financial agents.",
+   "papers": [
+    {
+     "id": "2612.09258",
+     "title": "Capturing and Assessing Experimentally Altered States of Consciousness With Conversational Agents in Cognitive Neuroscience",
+     "abstract": "Large language models (LLMs) are increasingly used for psychological text analysis and as conversational agents in mental health settings. While LLM-powered agents have recently been deployed as automated interviewers in survey, clinical, and forensic settings, their use for capturing phenomenological reports in controlled experiments remains underexplored. We present the first application of an LLM-powered conversational agent for semi-structured phenomenological interviews in a within-subject cognitive neuroscience experiment, and propose a hierarchical Question-Interaction-Exchange-Trigger (QuIET) model combining experimenter-defined structure with LLM-generated adaptive probing. Twenty-eight healthy participants were interviewed after synchronous and asynchronous conditions of a robotic somatomotor task, the latter inducing presence hallucinations (PHs), the sensation of a nearby presence when nobody is there. Agent-collected Likert ratings replicated established findings, with asynchronous stimulation producing stronger PHs (p = .017), more passivity experiences (p < .001), and lower illusory self-touch (p = .037). In exploratory analyses of LLM coding, two of four planned individual-level Likert-code correlations survived false-discovery-rate correction, the strongest for presence ($\\rho_s$ = .65, q < .001). Mixed-methods transcript analyses revealed that participants used more negative language after asynchronous stimulation (p < .001) and, early in each interview, framed the touch as self-produced more often after synchronous stimulation. Only 14 of 1,266 follow-up questions (1.1%) introduced the timing manipulation by prohibited keyword, so the agent rarely led participants toward it. This case study suggests that LLM-powered conversational agents can serve as valid, scalable, and reproducible tools for acquiring rich phenomenological data across experimental conditions.",
+     "authors": [
+      "Juan Carlos Farah",
+      "Louis Albert",
+      "Fosco Bernasconi",
+      "Unnat Antani",
+      "Lucas Burget",
+      "\\'Elise Collet",
+      "Grace Hamilton",
+      "Angelina Matthey-Junod",
+      "Bruno Herbelin",
+      "Jevita Potheegadoo",
+      "Olaf Blanke"
+     ],
+     "categories": [
+      "q-bio.NC",
+      "cs.CL",
+      "cs.HC"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.09258",
+     "pdf_url": "https://arxiv.org/pdf/2612.09258",
+     "published": "2026-12-08",
+     "summary": "Researchers demonstrate the first use of an LLM-powered conversational agent for semi-structured phenomenological interviews in a cognitive neuroscience experiment, finding that agent-collected ratings successfully replicate established psychological findings regarding presence hallucinations.",
+     "announce_type": "cross"
+    },
+    {
+     "id": "2612.10320",
+     "title": "Different Strokes for Different Folks: Memory Transformation Routing for LLM Agents",
+     "abstract": "Long-term memory enables language agents to retain information beyond a bounded context window. Existing systems typically transform interaction histories through consolidation, augmentation, or relational structuring, applying a fixed transformation across queries. We show that these transformations offer complementary benefits: each improves some queries while degrading others, and no single transformation consistently dominates. This finding motivates MemRx, a memory-aware router that selects among raw and transformed memory views for each query. However, routing based solely on the query and answer-level supervision is insufficient: the query does not reveal how relevant evidence is organized in memory, while answer scores overlook evidence quality and can be sensitive to wording. MemRx addresses these limitations through two components. Probe-Conditioned Routing (PCR) combines query representations with memory-state signals extracted from a lightweight retrieval probe to estimate each view's utility. Dual-Level Utility Supervision (DUS) integrates LLM judgments of evidence sufficiency and answer correctness with gold-answer F1, giving greater weight to judge signals when F1 poorly distinguishes candidate views. At inference time, MemRx executes only on the selected view and requires a single LLM call. Experiments on LoCoMo and PerLTQA demonstrate the benefits of adaptive transformation selection, with gains of up to 2.05 average F1 points over the strongest fixed transformation on LoCoMo.",
+     "authors": [
+      "Zhenyu Lei",
+      "Jundong Li"
+     ],
+     "categories": [
+      "cs.CL",
+      "cs.AI",
+      "cs.IR",
+      "cs.LG"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.10320",
+     "pdf_url": "https://arxiv.org/pdf/2612.10320",
+     "published": "2026-12-08",
+     "summary": "The authors introduce MemRx, a memory-aware router that selects among raw and transformed memory views for each query using probe-conditioned routing and dual-level utility supervision, achieving performance gains over fixed transformations on benchmark tasks.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.09422",
+     "title": "EduRAG: A Retrieval-Augmented Chatbot for Open Educational Resource Discovery",
+     "abstract": "The increasing accessibility of open educational resources (OER) has posed new obstacles for the efficient identification of pertinent learning materials due to the fragmented nature of digital repositories. Based on a grant-supported research project at Towson University, this article presents EduRAG, a research-driven chatbot built on Retrieval-Augmented Generation (RAG), designed to enhance access to open textbooks and educational materials. Unlike standard generative models, this open textbook chatbot combines semantic retrieval with large language model (LLM) development to deliver contextually relevant, grounded responses to academic inquiries. To ensure technical transparency and reproducibility, metadata for 15,225 textbooks was gathered from various OER repositories, including the Open Textbook Library, OASIS, and MERLOT, and subsequently indexed utilizing a FAISS vector database with sentence transformer embeddings. The open textbook chatbot employs a locally hosted Llama 3.1 model to produce replies derived from acquired contextual information, mitigating the risk of AI hallucinations. The experimental assessment of relevant academic queries yielded an average response delay of 7.85 seconds and semantic similarity score of 0.56. The model was adapted by following the librarian-curated reference service standards. The findings demonstrate that this method significantly enhances the accessibility and discoverability of open textbooks via structured conversational engagement, providing a proof of concept of a scalable framework for intelligent educational assistants and AI-powered library reference support.",
+     "authors": [
+      "Tayyab Ali",
+      "Sowmya Sathi",
+      "Shivani Samarla",
+      "Hong Li",
+      "Xiaocan Lucy Wang",
+      "Bill Helman",
+      "Rick Davis",
+      "Xin Huang"
+     ],
+     "categories": [
+      "cs.IR",
+      "cs.CL",
+      "cs.DL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.09422",
+     "pdf_url": "https://arxiv.org/pdf/2612.09422",
+     "published": "2026-12-08",
+     "summary": "The article presents EduRAG, a retrieval-augmented generation chatbot combining a FAISS vector database of textbook metadata with a locally hosted Llama 3.1 model to improve the accessibility and discoverability of open educational resources.",
+     "announce_type": "cross"
+    },
+    {
+     "id": "2612.11008",
+     "title": "Optimizing LLM Personas for the Two-Agent Divergent Association Task",
+     "abstract": "Effective persona assignment in multi-agent LLMs remains unclear, especially for creativity tasks. We study this question using a two-agent setting for the Divergent Association Task (DAT), in which two LLM agents interact over two rounds and the final response is scored. We search all 1,024 pairs of binary Big Five personas with Gemma 4 26B A4B using an adaptive best-arm identification race. The race identified 18 high-scoring candidates, in 17 of which the second agent had the same persona: extroverted, antagonistic, conscientious, emotionally stable, and open to experience. The identified candidates also scored significantly higher than the rejected candidates on Qwen3.6-35B-A3B and Claude Opus 5, the two most persona-sensitive among five additional LLMs.",
+     "authors": [
+      "Hiroya Makino",
+      "Hiroyuki Sakai"
+     ],
+     "categories": [
+      "cs.CL",
+      "cs.AI",
+      "cs.MA"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.11008",
+     "pdf_url": "https://arxiv.org/pdf/2612.11008",
+     "published": "2026-12-08",
+     "summary": "Investigators examine persona assignment in a two-agent divergent association task using an adaptive best-arm identification race across 1,024 binary Big Five persona pairs, identifying high-scoring candidate configurations that outperform rejected candidates across multiple models.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.09395",
+     "title": "TradeCraft: What Decision Processes Set Profitable Trading Agents Apart?",
+     "abstract": "As large language models (LLMs) increasingly operate through agent harnesses that support planning, tool use, and long-horizon execution, evaluating models through static financial tasks provides an incomplete account of their decision-making capabilities. We introduce TradeCraft, a benchmark for evaluating LLM agents as financial decision makers under modern, general-purpose agent harnesses. Beyond realized returns, we propose CREDO (Contrastive Rubrics from Ex-post Decision Outcomes), which automatically induces process-evaluation criteria by contrasting trajectories that face identical market conditions but realize different outcomes. Our experiments demonstrate that it generalizes reliably across stocks, harnesses, models and markets, making it a reasonable proxy for outcome-based evaluation. We evaluate seven frontier models across three agent harnesses, yielding 21 model-harness systems on 100 tickers, 2,100 complete trajectories, and 18,837 allocation decisions. Overall, Claude Opus 4.8 with OpenClaw achieves the best performance, with particularly strong advantages over other model-harness combinations in dynamic risk management. Finally, we demonstrate that the CREDO-derived rubrics can be converted into actionable behavioral guidance, yielding higher average returns for previously unseen model families in a distinct market.",
+     "authors": [
+      "Zhengnan Guo",
+      "Yanmei Gu",
+      "Chikang Wang",
+      "Liangyu Zha",
+      "Yongzhen Guo",
+      "Fei Tan"
+     ],
+     "categories": [
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.09395",
+     "pdf_url": "https://arxiv.org/pdf/2612.09395",
+     "published": "2026-12-08",
+     "summary": "The authors introduce TradeCraft, a benchmark for evaluating LLM agents as financial decision-makers, and propose a method called CREDO to automatically induce process-evaluation criteria from trajectory outcomes, identifying top-performing model-harness combinations.",
+     "announce_type": "new"
+    }
+   ]
+  },
+  {
+   "key": "cs.LG",
+   "title": "cs.LG · Machine Learning",
+   "name": "Machine Learning",
+   "focus": "energy-efficient and sustainable machine learning: lower compute, carbon and cost",
+   "lede": "Recent research addresses the computational and energy demands of machine learning through hardware characterization, graph-based forecasting, and efficient training methods. These studies demonstrate significant reductions in energy consumption and resource usage across diverse operational settings.",
+   "papers": [
+    {
+     "id": "2612.10019",
+     "title": "Where Do My Picojoules Go? Characterizing and Modeling Energy-Optimal SM Settings for Transformer Workloads",
+     "abstract": "Finding energy-efficient operating points for DVFS-enabled accelerators such as GPUs is challenging. Race-to-completion, which maximizes clock frequency to minimize runtime before transitioning to a low-power state, is a widely used energy-management strategy. While effective for unpredictable workloads, deep learning workloads are highly regular and predictable. We investigate the energy optimality of race-to-completion for common transformer layers on an Ampere-class NVIDIA GPU. We characterize the time-energy trade-off and show that maximum frequency minimizes runtime but not energy consumption. Across evaluated configurations, the minimum-energy Pareto point reduces energy by a median of approximately 16%, at the cost of a median 16% runtime increase, with substantial variation across layer shapes and sequence lengths. Furthermore, a lightweight random-forest model predicts runtime, average power, and energy with below 4.2% MAPE, enabling efficient offline exploration of DVFS settings.",
+     "authors": [
+      "Daniel Barley",
+      "Holger Fr\\\"oning"
+     ],
+     "categories": [
+      "cs.AI"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.10019",
+     "pdf_url": "https://arxiv.org/pdf/2612.10019",
+     "published": "2026-12-08",
+     "summary": "The authors investigate energy-efficient operating points for transformer layers on an Ampere-class NVIDIA GPU, finding that a minimum-energy Pareto point reduces energy by a median of approximately 16% at the cost of a median 16% runtime increase.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.07986",
+     "title": "Context-Enriched Graph Neural Networks for EV Charging Station Energy Demand Forecasting",
+     "abstract": "Efficient management of electric vehicle charging station (EVCS) networks is essential to ensure grid stability and sustainable urban mobility. Accurate load forecasting supports operators in balancing energy consumption, handling variable demand, and planning infrastructure expansion. However, existing forecasting methods often neglect spatial dependencies among stations, or insufficiently exploit heterogeneous urban data, limiting prediction accuracy. This paper proposes a spatio-temporal graph neural network (STGNN) framework that integrates heterogeneous features, historical load profiles, points-of-interest distributions, and population density into static spatial graphs for EVCS forecasting. Four advanced STGNN architectures, Multivariate Time Graph Neural Network (MTGNN), Attention-Based Spatio-Temporal Graph Convolutional Network (ASTGCN), Spatio-Temporal Convolution (STConv), and Attention Temporal Graph Convolutional Network (A3TGCN), are systematically benchmarked against temporal baselines, Long Short-Term Memory (LSTM) and Gated Recurrent Unit (GRU). Experiments on two geographically diverse datasets, Palo Alto, USA (urban), and Yonne, France (semi-rural), demonstrate that the best STGNN reduces test root mean squared error to 8.32 and 15.16, compared with 10.65/18.24 for LSTM and 11.31/20.36 for GRU, with $R^{2}$ up to 0.86. Graph-based spatio-temporal modeling enables accurate, efficient, and generalizable EVCS forecasting across diverse urban settings.",
+     "authors": [
+      "Lydia Douaidi",
+      "Latifa Aya Zekri",
+      "Sidi-Mohammed Senouci",
+      "Fouzi Harrou"
+     ],
+     "categories": [
+      "cs.LG"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.07986",
+     "pdf_url": "https://arxiv.org/pdf/2612.07986",
+     "published": "2026-12-08",
+     "summary": "The authors propose a spatio-temporal graph neural network framework for electric vehicle charging station energy demand forecasting, demonstrating that the best architecture reduces test root mean squared error compared to traditional temporal baselines.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.11374",
+     "title": "Estimating the Energy of LLM Inference Services on Unmeasured GPUs",
+     "abstract": "The energy consumption of a self-hosted large language model (LLM) service depends on its GPU and its load: when requests arrive sporadically, the idle power of the GPU, not the work per request, sets its overall energy consumption. Estimating it today requires measuring every candidate GPU at that load. We present WattGPU+, which predicts the mean power draw, inter-token latency (ITL), and serving capacity of LLM inference on unseen GPUs from public specifications. Analytical adjustments carry the predictions to any request rate, batch size, and prompt and output length, and a service estimator turns them into energy and emissions estimates of a service, in line with ITU-T L.1801, and into an efficiency ranking of GPUs. On 60 LLMs and 8 GPUs, it predicts the mean power of unseen GPUs with a 15.4% median error and their ITL with 7.9%. On semi-synthetic services that replay a week of production request rates from Azure, with reference energy from measured tests, WattGPU+ estimates the weekly energy with an 11.0% median error, about three times lower than any baseline. For GPU selection under ITL limits, it picks the most energy-efficient GPU in 78% of the cases, on par with the best analytical baseline, exceeding the limit in 0.5% of the time against 5.7%.",
+     "authors": [
+      "Mauricio Fadel Argerich",
+      "Jonathan F\\\"urst",
+      "Marta Pati\\~no-Mart\\'inez"
+     ],
+     "categories": [
+      "cs.DC"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.11374",
+     "pdf_url": "https://arxiv.org/pdf/2612.11374",
+     "published": "2026-12-08",
+     "summary": "The authors present WattGPU+, a tool that predicts mean power draw, inter-token latency, and serving capacity of large language model inference on unseen GPUs from public specifications to estimate service energy and emissions.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.11315",
+     "title": "Post-training LLMs could have parameter updates with power-law decayed spectra under Hadamard division",
+     "abstract": "Large language models (LLMs) have demonstrated strong performance across diverse tasks. A typical training process of LLMs includes pre-training and post-training, where full fine-tuning parameters in pre-trained LLMs during post-training incurs substantial computational costs. To reduce the costs, parameter-efficient fine-tuning methods such as low-rank adaptation represents parameter updates with low-rank matrices. However, whether this representation captures the structure of parameter updates observed in post-trained LLMs remains underexplored. By examining 138,884 modules across 42 pairs of pre-trained and post-trained LLMs, here we show that the parameter updates are of high rank and that Hadamard division between parameter update and elementwise power of pre-trained parameters possesses power-law decayed spectra with decay exponents larger than 3, implying that it has low numerical rank. Built on this finding, we introduce HaFT, which formulates parameter updates as Hadamard product between the power of pre-trained parameters and learnable low-rank matrices. On several benchmarks, HaFT matches or exceeds the performance of full fine-tuning while reducing peak GPU memory usage by 67.13%-79.95%. Under memory-constrained settings, HaFT achieves training throughput up to 46.14x higher than full fine-tuning. This work helps build a more sustainable and energy-efficient post-training process for LLMs by optimizing the performance-cost trade-off.",
+     "authors": [
+      "Qiushi Huang",
+      "Yu Zhang",
+      "Yang Chen",
+      "Shuhao Chen",
+      "Haonan Hu",
+      "Yunhao Gou",
+      "Bo Wu",
+      "Tom Ko",
+      "Yuhua Qian",
+      "Lilian Tang",
+      "Qiang Yang"
+     ],
+     "categories": [
+      "cs.LG",
+      "cs.AI"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.11315",
+     "pdf_url": "https://arxiv.org/pdf/2612.11315",
+     "published": "2026-12-08",
+     "summary": "The authors show that post-trained large language model parameter updates exhibit power-law decayed spectra under Hadamard division and introduce HaFT, which reduces peak GPU memory usage by 67.13% to 79.95% while matching or exceeding full fine-tuning performance.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.09558",
+     "title": "SpikeWAM: Spike-Based World Action Model",
+     "abstract": "World action models (WAMs) connect future prediction with action generation, but dense computation limits their deployment on resource-constrained platforms. Spiking Neural Networks (SNNs) offer an energy-efficient alternative through sparse, spike-driven computation. To support embodied intelligence on edge devices, we propose SpikeWAM, the first SNN-based WAM, to our knowledge. Its shared Spiking Diffusion Transformer (SpikingDiT) combines bidirectional spiking attention and continuous readouts to jointly generate continuous actions and predict future visual latents. We introduce Flow-Parametric LIF (FP-LIF) neurons that adapt membrane retention and firing thresholds to flow time. Future visual supervision further improves policy learning. Experiments on robotic control benchmarks demonstrate that SpikeWAM significantly reduces energy consumption and computational cost while maintaining competitive performance. Humanoid simulations further show successful arm raising, walking, jogging, and basic dancing, demonstrating SpikeWAM's potential for coordinated whole-body control.",
+     "authors": [
+      "Xiaoli Liu",
+      "Malu Zhang"
+     ],
+     "categories": [
+      "cs.NE",
+      "cs.AI"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.09558",
+     "pdf_url": "https://arxiv.org/pdf/2612.09558",
+     "published": "2026-12-08",
+     "summary": "The authors propose SpikeWAM, a spiking neural network-based world action model utilizing a shared Spiking Diffusion Transformer and flow-parametric leaky integrate-and-fire neurons to significantly reduce energy consumption and computational cost in robotic control benchmarks.",
+     "announce_type": "cross"
+    }
+   ]
+  },
+  {
+   "key": "eess.SY",
+   "title": "eess.SY · Systems and Control",
+   "name": "Systems and Control",
+   "focus": "battery management systems: state-of-charge and state-of-health estimation, degradation modelling and remaining useful life prediction",
+   "lede": "",
+   "papers": []
+  }
+ ],
+ "sent": true
+}
