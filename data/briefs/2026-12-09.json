@@ -1,0 +1,181 @@
+{
+ "date": "2026-12-09",
+ "issued": "2026-12-09T20:00:48.582362+00:00",
+ "total": 838,
+ "sections": [
+  {
+   "key": "cs.CL",
+   "title": "cs.CL · Computation and Language",
+   "name": "Computation and Language",
+   "focus": "conversational AI, dialogue systems, LLM agents and retrieval-augmented generation",
+   "lede": "Recent research addresses core challenges in conversational artificial intelligence and dialogue systems, focusing on optimizing memory architectures, managing instruction constraints across multi-turn interactions, and evaluating agent capabilities in experimental environments. These studies introduce novel frameworks to improve efficiency, accuracy, and operational reliability in large language models.",
+   "papers": [
+    {
+     "id": "2612.11982",
+     "title": "FlashMEM: Bridging Agent Memory and Efficient LLM Inference",
+     "abstract": "LLM agents increasingly face long-horizon tasks requiring sustained reasoning over extended interaction histories. What agents need to remember depends on what they will be asked, yet memory must be constructed well in advance. To accommodate diverse future queries, existing systems tend to preserve increasingly rich memories, driving up both construction and inference costs. However, preserving access to historical information does not require retaining all of it in constructed memory. Building on this insight, we introduce FlashMem, a framework that co-designs agent memory and LLM serving. Its memory organization provides readily usable context while guiding on-demand access to original evidence. At the serving level, we observe that memory workloads repeatedly process the same text segments under varying prompt compositions, exposing substantial opportunities for computation reuse beyond shared prefixes. The serving engine exploits this property through efficient KV reuse, accelerating both the proposed and existing memory pipelines. Across LoCoMo, LME-S, and HaluMem, FlashMem achieves performance improvements of 10.9%, 33.1%, and 62.3%, respectively, while reducing inference costs by 93.4%, 91.1%, and 83.2%. Compared with state-of-the-art PIC methods, FlashMem reduces time to first token (TTFT) by 30.2%, while requiring 84.6% less persistent KV storage than RAG with PIC. Our full code and results will be released at https://github.com/kvcache-ai/FlashMEM.",
+     "authors": [
+      "Huanming Shen",
+      "Mengyao Xu",
+      "Jiahao Wang",
+      "Yifan Zhang",
+      "Hongtao Chen",
+      "Chen Lin",
+      "Peilin LI",
+      "Ziwei Yuan",
+      "Yongwei Wu",
+      "Mingxing Zhang"
+     ],
+     "categories": [
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.11982",
+     "pdf_url": "https://arxiv.org/pdf/2612.11982",
+     "published": "2026-12-09",
+     "summary": "The authors introduce FlashMem, a framework co-designing agent memory and LLM serving that improves performance across LoCoMo, LME-S, and HaluMem by 10.9%, 33.1%, and 62.3% respectively, while substantially reducing inference costs and time to first token.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.12564",
+     "title": "LLM Memory After Source Revocation: Claim Persistence and Targeted Invalidation in RAG",
+     "abstract": "In retrieval-augmented generation, cached answers and model-written notes can serve queries after source withdrawal. Large language model (LLM) memory writing changes which retrieved claims survive this withdrawal and what recovery must remove. We compare memory transformations and writer models on fixed input answers. On public question-answering inputs, two human annotators find that Claude Haiku rewriting leaves fewer planted claims than deterministic extraction while discarding more initially correct content. Paired input-to-memory comparisons reveal losses concealed by final correctness totals, as gains on other inputs offset some discarded answers. On a fixed subset, replacing Claude Haiku with GPT-5.6 Sol under the same correction-capable prompt increased target retention from 10/43 to 36/43 under the primary annotator. The second annotator confirmed the increase. On 200 newly assigned facts, the same Haiku prompt omits the supplied value from most outputs for both valid and invalid inputs. Human later-answer labels associate retained claims with subsequent adoption after withdrawal. A prototype records generation-time dependencies to compare recovery policies over the same stored state. In offline replay of fixed queries, full cascade invalidates all recorded descendants of revoked sources, including useful notes. Screening those descendants with a content detector preserves more useful notes but can leave planted claims. Regeneration restores memory availability and raises the correct-only memory count while losing some previously correct content. The LLM writer's semantic choices shape post-revocation content and what recovery must remove.",
+     "authors": [
+      "Chuhong Xu",
+      "Bo Su",
+      "Ziyao Chen",
+      "Ruiyang Xu",
+      "Shimeng Dai",
+      "Xinyu Qiu"
+     ],
+     "categories": [
+      "cs.CL",
+      "cs.DB"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.12564",
+     "pdf_url": "https://arxiv.org/pdf/2612.12564",
+     "published": "2026-12-09",
+     "summary": "The authors examine claim persistence and targeted invalidation in retrieval-augmented generation after source withdrawal, finding that writer model choice significantly impacts target retention and that various recovery policies present distinct trade-offs between preserving useful notes and eliminating planted claims.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.12404",
+     "title": "Constraint Lifecycle Tracking for Multi-Turn Instruction Following in Large Language Models",
+     "abstract": "Multi-turn instruction following is essential for reliable LLM-based assistants. However, when user requirements persist, change, or cease to apply across dialogue turns and topics, an assistant must determine which historical constraints remain valid for the current response. Existing methods often rely on concatenated history, retrieved context, or turn-level relations, leaving the validity of historical requirements to implicit model inference. As a result, LLMs may overlook long-distance constraints, incorrectly follow obsolete instructions, or inherit constraints from unrelated topics. We therefore formulate multi-turn instruction following as a constraint lifecycle tracking problem and propose CLIF, a training-free framework that explicitly tracks each constraint's topic scope and lifecycle state, enabling response generation to be guided by the currently applicable constraints. CLIF consists of three key modules: (1) Turn-level Semantic Parsing, which extracts turn-level semantic signals and normalizes constraint mentions; (2) Topic-aware Constraint State Tracking, which maintains a constraint state graph and updates evolving constraints across topic branches; and (3) Contract-guided Response Refinement, which compiles the current constraint state into an Active Contract for response generation, verification, and targeted repair. Extensive experiments across multiple LLM backbones on the challenging EvolIF benchmark show that CLIF consistently improves instruction-following performance and outperforms existing methods, with notable gains in long-horizon stability and failure recovery.",
+     "authors": [
+      "Yujie Feng",
+      "Yueheng Sun",
+      "Wei Yu",
+      "Qiyao Peng"
+     ],
+     "categories": [
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.12404",
+     "pdf_url": "https://arxiv.org/pdf/2612.12404",
+     "published": "2026-12-09",
+     "summary": "The authors formulate multi-turn instruction following as a constraint lifecycle tracking problem and propose CLIF, a training-free framework that explicitly tracks topic scope and lifecycle states using three dedicated modules to guide response generation.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.13082",
+     "title": "OpticsLab: Can LLM Agents Run Laboratory Experiments?",
+     "abstract": "Rapid advances in reasoning and agentic capabilities are pushing large language models (LLMs) across the frontiers of science, even prompting claims of AI-assisted solutions to Millennium Prize Problems such as Navier-Stokes and the Riemann Hypothesis. Yet in experimental science a sound argument is not enough: answers must be won at the bench from noisy, imperfect instruments under a finite budget, and reported with an error bar that covers the truth. Moving evaluation from reasoning to hands-on experimentation, we introduce OpticsLab, an interactive benchmark testing whether LLM agents can run laboratory experiments. OpticsLab simulates tabletop optics through a fast four-layer forward-physics engine that covers geometric routing, wave propagation, light--matter interaction, and detection, while injecting six classes of real-world imperfections: fabrication tolerances, mount offsets, actuator backlash, thermal drift, detector noise, and irreversible optical damage. Spanning 20 laboratory topics grounded in published experiments, monographs, and metrology standards, the benchmark procedurally instantiates tasks under hidden physical states that serve directly as verifiable ground truth, enabling deterministic grading without an LLM judge. Expert protocols reviewed by optics specialists solve 92-100% of each topic's instances. We further validate the simulator against real laboratory data: calibrated on one measurement, it accurately predicts a second, held-out measurement. Evaluating 18 closed- and open-weight LLMs shows that running laboratory experiments remains far from solved: even the best-performing model we evaluated, Claude Opus-5.5, passes only around half of the tasks under strict calibration and scores zero when assembling complex setups from scratch on our hardest topic, while smaller open-weight models barely succeed at all.",
+     "authors": [
+      "Hongjin Qian",
+      "Jingsong Gao",
+      "Lei Xiong",
+      "Yuyang Hu",
+      "Guanting Dong",
+      "Yutao Zhu",
+      "Zhicheng Dou",
+      "Zheng Liu"
+     ],
+     "categories": [
+      "cs.AI",
+      "cs.CE",
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.13082",
+     "pdf_url": "https://arxiv.org/pdf/2612.13082",
+     "published": "2026-12-09",
+     "summary": "The authors introduce OpticsLab, an interactive benchmark featuring a fast four-layer forward-physics engine and real-world imperfections to test whether LLM agents can successfully execute tabletop optics experiments across twenty laboratory topics.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.12493",
+     "title": "Recoverable Context Compression for Long-Horizon LLM Agents",
+     "abstract": "Long-horizon LLM agents accumulate message histories that repeatedly exceed context windows. Compression-based methods manage this growth by shrinking the working context. These methods are fast and low-overhead, but the original messages are permanently lost. Memory-augmented methods retain past messages in an external store and retrieve them through approximate search, so the recovered content may differ from the original. This paper presents Context Bookmarking (CB), a training-free framework for recoverable compression that combines the bounded active context of compression-based methods with the recoverability of memory-augmented ones. CB compresses in a progressive cascade that removes content in order of increasing semantic cost. Each removed observation remains accessible through a deterministic pointer that a single load call resolves. CB is evaluated on four long-horizon agent benchmarks, where it leads the strongest irrecoverable baseline on all four and especially on those with ephemeral observations, which cannot be re-obtained once compressed.",
+     "authors": [
+      "Sungyeon Kim",
+      "Kevin Cheang",
+      "Murali Krishna Ramanathan",
+      "Anoop Deoras"
+     ],
+     "categories": [
+      "cs.AI",
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.12493",
+     "pdf_url": "https://arxiv.org/pdf/2612.12493",
+     "published": "2026-12-09",
+     "summary": "The authors present Context Bookmarking, a training-free framework for recoverable compression that combines active context bounding with deterministic pointers to ensure historical observations remain accessible during long-horizon tasks.",
+     "announce_type": "new"
+    }
+   ]
+  },
+  {
+   "key": "cs.LG",
+   "title": "cs.LG · Machine Learning",
+   "name": "Machine Learning",
+   "focus": "energy-efficient and sustainable machine learning: lower compute, carbon and cost",
+   "lede": "Recent research addresses energy-efficient machine learning challenges through specialized hardware and architectures. The studies present an energy-saving vehicle velocity estimation pipeline and an FPGA accelerator for graph neural network training.",
+   "papers": [
+    {
+     "id": "2612.13143",
+     "title": "A robust and efficient vehicle velocity estimation pipeline based on short-term memory with object simplification",
+     "abstract": "Neuromorphic computing offers an energy-efficient route for processing temporal information, and has been applied widely, especially in situations where encoding and decoding temporal information are needed. However, its potential in motion perception is yet to be fully discovered and conventional methods such as optical flow usually require huge computing power and fail under changing illumination, making implementation on edge devices difficult. To solve this bottleneck, we have designed a perception pipeline that includes a YOLO detector, a short-term memory layer and a Hybrid-m neural network, whose stages can be trained separately on different datasets. The mechanism and capacity of short-term memory on motion encoding are tested on a series of Moving-MNIST-based datasets, revealing the advantages of short-term memory in processing temporal and spatial information: the encoder classifies motion direction with 99.75% accuracy, and removing the short-term memory collapses it (11x). Further, we confirm that this pipeline produces robust results in regressing the radial and tangential velocity of vehicles under illumination shifts and sensor noise in driving scenes: radial MAE degrades by 70-119% where optical flow degrades by over 400%, and the tangential estimate stays immune; system-wide, the pipeline reduces energy by 75% and parameters by 47% relative to the optical-flow baseline.",
+     "authors": [
+      "Jiuxuan Tang",
+      "Jingli Liu",
+      "Kezhou Yang"
+     ],
+     "categories": [
+      "cs.CV"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.13143",
+     "pdf_url": "https://arxiv.org/pdf/2612.13143",
+     "published": "2026-12-09",
+     "summary": "Researchers designed a neuromorphic-inspired vehicle velocity estimation pipeline combining a YOLO detector, short-term memory layer, and Hybrid-m neural network, finding it reduces energy consumption by 75 percent and parameters by 47 percent compared to an optical-flow baseline.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.12701",
+     "title": "Gannet: Accelerating Full-Batch GCN Training on Multi-SLR FPGAs",
+     "abstract": "Graph Neural Networks (GNNs) have been immensely successful in social network analytics, molecular property prediction, etc. However, GNN processing inherits the sparse, irregular memory access patterns that have affected graph analytics while interleaving dense neural network operations. Full-batch training uses the entire graph in every epoch, but is confronted by a large working set, graph irregularity, and off-chip memory traffic. To avoid the associated memory bandwidth wall, previous FPGA-based GNN training efforts resorted to sampling-based methods with carefully chosen hyperparameters for algorithm-architecture co-optimizations, to obtain scalability at the cost of stochastic approximation. This work presents an energy-efficient multi-SLR FPGA-based accelerator for full-batch training for Graph Convolutional Networks (GCN), a popular GNN model. To overcome these challenges of full-batch training, we developed efficient modular dataflow and memory subsystem techniques to (1) encourage on-chip data reuse of feature vectors during memory-bound neighbourhood aggregations, (2) enable simultaneous computation of various GNN message-passing steps, and (3) keep several requests in-flight in the memory subsystem. These optimizations mitigate the memory bandwidth-related latencies by overlapping them with GNN computation, and are incorporated into our deep dataflow-based pipelined architecture, which runs on the Alveo U250 FPGA. Our GCN training accelerator achieves up to $16.74\\times$ lower energy consumption per epoch relative to our 16-core/32-thread CPU baseline, and upto $2.8\\times$ lower energy per epoch relative to the GPU baseline. Our GCN training accelerator outperforms our CPU baseline up to $1.6\\times$ in per-epoch running time.",
+     "authors": [
+      "Kevin Jude Concessao",
+      "Unnikrishnan Cheramangalath"
+     ],
+     "categories": [
+      "cs.AR",
+      "cs.LG"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.12701",
+     "pdf_url": "https://arxiv.org/pdf/2612.12701",
+     "published": "2026-12-09",
+     "summary": "The authors developed an energy-efficient multi-SLR FPGA-based accelerator for full-batch Graph Convolutional Network training using modular dataflow and memory subsystem techniques to mitigate memory bandwidth latencies.",
+     "announce_type": "cross"
+    }
+   ]
+  },
+  {
+   "key": "eess.SY",
+   "title": "eess.SY · Systems and Control",
+   "name": "Systems and Control",
+   "focus": "battery management systems: state-of-charge and state-of-health estimation, degradation modelling and remaining useful life prediction",
+   "lede": "",
+   "papers": []
+  }
+ ],
+ "sent": true
+}
