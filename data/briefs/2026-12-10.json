@@ -1,0 +1,297 @@
+{
+ "date": "2026-12-10",
+ "issued": "2026-12-10T21:59:48.743967+00:00",
+ "total": 793,
+ "sections": [
+  {
+   "key": "cs.CL",
+   "title": "cs.CL · Computation and Language",
+   "name": "Computation and Language",
+   "focus": "conversational AI, dialogue systems, LLM agents and retrieval-augmented generation",
+   "lede": "Recent research in conversational artificial intelligence addresses long-term memory, emergent language transfer, and multi-turn graph reasoning. These studies introduce novel architectures designed to improve agent efficiency, collaborative communication, and real-time task execution.",
+   "papers": [
+    {
+     "id": "2612.14626",
+     "title": "Multi-Granular Tree Memory: Preserving Temporal Locality for Long-Term Conversational Agents",
+     "abstract": "Long-term memory is essential for agents operating across extended interactions. Recent systems increasingly implement this capability through elaborate architectures, including graphs, hierarchies, operating-system abstractions, and multi-agent controllers. However, many still construct memory by extracting atomic records from individual turns or overlapping windows and reconnecting them afterward. This atomize-then-reconnect workflow creates two problems. First, reliable extraction often requires surrounding dialogue, so the same context is repeatedly supplied across generative writes, increasing construction cost. Second, separately writing facts extracted from the same local event within a complex memory architecture can scatter atomic evidence across different memories, discarding natural temporal locality without ensuring accurate reconnection. To jointly address both problems, we introduce Multi-Granular Tree Memory (MGTM), a simple two-level architecture built around temporal locality. MGTM partitions the interaction stream into disjoint adjacent write units. Each unit is processed once to produce a parent summary and its atomic child facts. At query time, a summary hit contributes all child facts to the candidate pool, while dense and BM25 retrieval supplies cross-unit evidence. This design reduces write cost while exploiting temporal locality. Across three benchmarks spanning textual and visual memory, MGTM achieves leading LLM-judge scores using at most 22.3% of the write-stage generative tokens of many comparably accurate memory baselines, showing that efficient long-term memory need not require complex global structures.",
+     "authors": [
+      "Qixuan Sun",
+      "Yue Que",
+      "Bowei He",
+      "Li Yifei",
+      "Wenchang Situ",
+      "Dihang Yang",
+      "Qinglong Yang",
+      "Jin Guo",
+      "Chen Ma"
+     ],
+     "categories": [
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.14626",
+     "pdf_url": "https://arxiv.org/pdf/2612.14626",
+     "published": "2026-12-10",
+     "summary": "The authors introduce Multi-Granular Tree Memory, a two-level architecture that preserves temporal locality to reduce write costs and achieve leading LLM-judge scores across textual and visual memory benchmarks.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.13755",
+     "title": "Dial2Lang: Distilling Linguistic Memory for Emergent Language and Zero-Shot Transfer with LLMs",
+     "abstract": "Enabling agents to develop and share emergent language is a key challenge for scalable multi-agent systems, particularly in the context of large language models (LLMs). Existing approaches either require predefined symbolic language specifications or rely on raw dialogue that lacks the abstraction needed for stable and transferable linguistic conventions. We present Dial2Lang, a novel memory-driven framework in which agents iteratively distill interaction histories into role-specific linguistic insights, without any parameter updates or prior language knowledge. Experiments on the referential game and SwarmBench demonstrate that Dial2Lang achieves at least a 16% improvement in task success rate over prior LLM-based emergent language methods, yields more compositional and consistent language, and enables language transfer using as little as 0.3% of the tokens required for relearning from scratch. Our results reveal that (i) rule-based prior knowledge can harm long-term language evolution by constraining linguistic exploration, and (ii) the speaker's insights are the dominant driver of language emergence. Dial2Lang provides a foundation for scalable, training-free cooperative communication among LLM agents.",
+     "authors": [
+      "Xinghai Wei",
+      "Tingting Yuan",
+      "Jie Yuan",
+      "Hwei-Ming Chung",
+      "Xiaoming Fu"
+     ],
+     "categories": [
+      "cs.CL",
+      "cs.AI"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.13755",
+     "pdf_url": "https://arxiv.org/pdf/2612.13755",
+     "published": "2026-12-10",
+     "summary": "The researchers present Dial2Lang, a training-free framework that distills interaction histories into linguistic insights, achieving higher task success rates and enabling efficient language transfer.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.14996",
+     "title": "CompassRAG: Navigating Multi-Turn GraphRAG with Dynamic Evidence Memory and Retrieval",
+     "abstract": "Graph Retrieval-Augmented Generation (GraphRAG) facilitates multi-hop reasoning by exploiting relational structures among entities and passages. Recent advances in agentic RAG highlight the benefits of iterative retrieval and reasoning, motivating the extension of GraphRAG to multi-turn settings. However, existing multi-turn GraphRAG methods face two limitations: evidence from earlier turns is often left implicit in the reasoning context, and graph retrieval adapts weakly to evolving evidence needs across turns. To address these limitations, we introduce CompassRAG, a multi-turn GraphRAG framework with dynamic evidence memory and retrieval. CompassRAG maintains a Dynamic Evidence Graph (DEG) that records answer-relevant facts as source-linked triples, providing an explicit and traceable working memory across turns. For retrieval, it constructs a query-aware relation graph over the corpus, conditioning edge weights on the current query and leveraging the DEG to guide subsequent evidence acquisition. Experiments on three multi-hop question answering benchmarks demonstrate that CompassRAG consistently outperforms existing baselines. Further analysis shows that dynamic evidence memory compresses retrieval history without compromising reasoning, while dynamic retrieval improves evidence acquisition.",
+     "authors": [
+      "Yucan Guo",
+      "Saiping Guan",
+      "Miao Su",
+      "Long Bai",
+      "Zhongni Hou",
+      "Yufei Zhang",
+      "Xiaolong Jin",
+      "Jiafeng Guo",
+      "Xueqi Cheng"
+     ],
+     "categories": [
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.14996",
+     "pdf_url": "https://arxiv.org/pdf/2612.14996",
+     "published": "2026-12-10",
+     "summary": "The authors propose CompassRAG, a multi-turn GraphRAG framework utilizing a Dynamic Evidence Graph to maintain traceable working memory and improve evidence acquisition across benchmarks.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.15369",
+     "title": "Learning to Share, Not to Reason: What Recursive Collective Intelligence Teaches LLM Agent Groups",
+     "abstract": "Recursive collective intelligence (RCI) is the collective counterpart of recursive self-improvement: a group of large language model (LLM) agents is trained on its own verified discussions, generation after generation, and its accuracy on tasks with distributed information rises without answer labels. We ask what such a multi-agent system learns. We rebuild the RCI chain of He et al. (2026) with a 4B model and low-rank adapters on one consumer GPU, run four generations in two independent lineages, and write group accuracy as a sum over the number of private facts available to an agent. The distribution of available facts measures sharing, accuracy at a given number of facts measures reasoning, and 7,326 runs let us measure both. (1) Sharing improves in every generation: the share of runs with every private fact stated rises from 0 to about 0.86, while accuracy reaches 0.80 after one generation and gains only 0.03 in the next three. (2) Reasoning does not move: on HiddenBench an agent with every fact available is right 0.84 to 0.89 of the time in every generation, and one curve per lineage reproduces the accuracy of all eight trained models within 0.03. With that curve fixed, accuracy under RCI is bounded by 0.86 to 0.87, below the 0.92 of one agent given every fact. (3) One generation of RCI is worth two extra copies of every fact, and a model of transmission and integration predicts accuracy at each level of redundancy: training makes facts arrive, and an arrived fact is used about four times in five. (4) Recursion needs the group's latest output: continuing on the untrained model's output loses sharing and costs 0.10 to 0.14 in accuracy at the third generation. On hidden-profile tasks, RCI removes a communication failure and leaves the reasoning of the members where it was: the recursion compounds the behaviour that its check rewards, and the base model's reasoning caps accuracy.",
+     "authors": [
+      "Di Zhu",
+      "Zihan Chen",
+      "Lei Nico Zheng"
+     ],
+     "categories": [
+      "cs.CL",
+      "cs.AI",
+      "cs.LG",
+      "cs.MA"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.15369",
+     "pdf_url": "https://arxiv.org/pdf/2612.15369",
+     "published": "2026-12-10",
+     "summary": "The researchers investigate recursive collective intelligence in LLM agent groups, finding that training improves information sharing while individual reasoning capabilities remain stable across generations.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.14829",
+     "title": "X-Live: Concurrent Speaking and Acting in Real-Time Voice Agents",
+     "abstract": "Real-time voice agents are evolving from pure conversation to performing tasks for users during interaction, making it essential to sustain natural dialogue while long-running tasks execute. Recent frontend-backend dual-agent architectures separate real-time conversation from backend execution, yet the frontend model still handles speaking and acting within a single generation stream, causing mutual interference. We present X-Live, a full-duplex voice agent system for real-time conversation and asynchronous background task execution. Its frontend model, X-Live Dual, uses an action-gated dual-branch architecture that generates natural dialogue and tool control concurrently across two parallel branches. Existing benchmarks, such as Full-Duplex-Bench v3, primarily focus on synchronous tool invocation and do not cover long-running asynchronous workflows. To bridge this gap, we introduce AsyncVoiceBench, a streaming speech benchmark for concurrent multi-task control and multi-turn dialogue. On Full-Duplex-Bench v3, X-Live leads open-source systems and matches or surpasses GPT-Realtime. On AsyncVoiceBench, it more than doubles the strongest external baseline's Pass@1 (0.470 vs. 0.230) and achieves substantial gains in response quality (0.471), naturalness (0.618), and follow-up answer rate (72.4%), demonstrating the effectiveness of dual-branch parallelism for speaking and acting. Code, models, dataset, and benchmark are available at https://hengtaowu.github.io/xlive.",
+     "authors": [
+      "Hengtao Wu",
+      "Zhanxun Liu",
+      "Ningkai Wu",
+      "Yifan Duan",
+      "Xie Chen"
+     ],
+     "categories": [
+      "cs.SD",
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.14829",
+     "pdf_url": "https://arxiv.org/pdf/2612.14829",
+     "published": "2026-12-10",
+     "summary": "The authors introduce X-Live, a full-duplex voice agent system featuring an action-gated dual-branch architecture that enables concurrent speaking and tool control to outperform existing baselines.",
+     "announce_type": "cross"
+    }
+   ]
+  },
+  {
+   "key": "cs.LG",
+   "title": "cs.LG · Machine Learning",
+   "name": "Machine Learning",
+   "focus": "energy-efficient and sustainable machine learning: lower compute, carbon and cost",
+   "lede": "Recent research addresses energy and resource efficiency across the machine learning lifecycle, from edge-cloud task scheduling to fault-tolerant quantization, decentralized spiking neural networks, closed-model energy estimation, and in-sensor visual localization. These studies introduce novel frameworks designed to curtail computational overheads, power consumption, and environmental impacts.",
+   "papers": [
+    {
+     "id": "2612.14582",
+     "title": "QUEST: Quantum-inspired Energy- and AoI-Aware Task Scheduling in Edge-Cloud Continuum",
+     "abstract": "The edge-cloud continuum has become the de facto substrate for data-intensive IoT applications, yet current schedulers struggle to balance energy efficiency, resource heterogeneity, and data freshness. We introduce QUEST, a quantum-inspired NSGA-III framework implemented on classical hardware (no quantum speedup is claimed) that incorporates superposition and entanglement into a decentralized search procedure and includes a Task-Oriented Dynamic Voltage and Frequency Scaling (TODVFS) module. QUEST jointly optimizes energy consumption by selecting the best CPU frequency that still meets each task's deadline, Age of Information (AoI), and resource utilization, and additionally reduces makespan as a secondary performance metric, while seamlessly handling heterogeneous edge and cloud resources. A distributed implementation with bounded per-round coordination (compact node-state reports and the final schedule) and a per-generation search cost that grows quasi-linearly with the number of tasks lets each node make local scheduling decisions. Extensive experiments covering up to 50 edge devices and realistic scientific as well as Alibaba-trace workloads show that QUEST (i) reduces energy consumption by 20-40%, (ii) reduces average AoI by up to 2 times, (iii) lowers deadline-violation rates by 4 percentage points, and (iv) shortens makespan by as much as 1.5 times compared with six state-of-the-art baselines. An ablation and a controlled comparison with classical NSGA-III isolate the contribution of the quantum-inspired operators, whereas the gains over the external baselines reflect the joint effect of the search operators, TODVFS, and distributed execution.",
+     "authors": [
+      "Abolfazl Younesi",
+      "Mehrab Toghani",
+      "Alberto Marchisio",
+      "Nouhaila Innan",
+      "Muhammad Shafique"
+     ],
+     "categories": [
+      "cs.DC",
+      "cs.ET",
+      "cs.NE",
+      "cs.NI"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.14582",
+     "pdf_url": "https://arxiv.org/pdf/2612.14582",
+     "published": "2026-12-10",
+     "summary": "The authors introduce QUEST, a quantum-inspired task scheduling framework for the edge-cloud continuum that jointly optimizes energy consumption, data freshness, and resource utilization while reducing energy by 20 to 40 percent.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.15379",
+     "title": "FR-FP4: Designing a Fault-Resilient FP4 Quantization for LLMs",
+     "abstract": "The rapid deployment of Large Language Models (LLMs) in safety-critical applications places stringent demands on memory efficiency, energy consumption, and reliability. Low-precision quantization, particularly 4-bit floating-point (FP4) formats, has emerged as an effective approach for reducing memory and computational costs while maintaining high model accuracy. However, the fault resilience of FP4-quantized LLMs remains largely unexplored. Existing mitigation techniques, such as Error-Correcting Codes (ECCs), incur substantial storage and energy overheads that diminish the benefits of FP4 quantization. In this work, we perform systematic bit-flip fault injection experiments on models quantized using different FP4 quantization schemes to characterize their fault sensitivity. Guided by these findings, we propose FR-FP4, a fault-tolerant FP4 quantization format that balances model accuracy, numerical fidelity, and fault resilience. Our results demonstrate that FR-FP4 effectively mitigates the impact of hardware faults without compromising the efficiency gains of low-precision quantization. Under faults affecting 3% of scale values, models quantized using FR-FP4 achieve up to a $1.39\\times$ lower $R_{ppl}$ than models quantized using FP4 with only E4M3 scales on LLaMA-3.1-8B. When faults affect 3% of the weights, FR-FP4 achieves a $3.96\\times$ lower $R_{ppl}$ than NVFP4 on LLaMA-3.1-8B.",
+     "authors": [
+      "Swastik Bhattacharya",
+      "Dipali Jain",
+      "Amisha Srivastava",
+      "Shamik Kundu",
+      "Sanjay Das",
+      "Samit Shahnawaz Miftah",
+      "Arnab Raha",
+      "Kanad Basu"
+     ],
+     "categories": [
+      "cs.LG",
+      "cs.AI",
+      "cs.AR"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.15379",
+     "pdf_url": "https://arxiv.org/pdf/2612.15379",
+     "published": "2026-12-10",
+     "summary": "The authors propose FR-FP4, a fault-tolerant 4-bit floating-point quantization format for large language models that mitigates hardware faults and improves perplexity ratios without compromising low-precision efficiency gains.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.14881",
+     "title": "Federated Learning with Locally Learned Spiking Neural Networks",
+     "abstract": "Federated learning (FL) enables collaborative model training across distributed clients while keeping local data decentralized, making it attractive for privacy-sensitive and resource-constrained applications. However, conventional FL approaches predominantly rely on backpropagation-based artificial neural networks, which can impose substantial computational requirements on edge devices. Spiking Neural Networks (SNNs) offer an energy-efficient alternative by processing information through sparse, event-driven neuronal activity. However, the use of non-backpropagation-based SNN learning algorithms does not typically result in models with high accuracy. On the other hand, employing SNNs trained using global backpropagation algorithms can incur substantial computational and operational costs. This paper presents a federated learning framework with layer-wise locally learned spiking neural networks, in which client-side model training is performed using local learning mechanisms without requiring conventional end-to-end backpropagation. Each participating client independently updates its local SNN using information available at the corresponding layers or neurons and periodically communicates the resulting model parameters or updates to a central server for aggregation. This approach combines the decentralized learning paradigm of FL with the event-driven and potentially energy-efficient computation of SNNs, while reducing the dependence on global gradient propagation. The proposed framework is evaluated on spiking benchmark datasets and the experimental results demonstrate the effectiveness of integrating local-learning-based SNNs into federated learning frameworks and underscore their potential for enabling computationally efficient decentralized learning on resource-constrained edge devices.",
+     "authors": [
+      "Mohammadnavid Ghader",
+      "Saeed Reza Kheradpisheh",
+      "Bahar Farahani",
+      "Mahmood Fazlali"
+     ],
+     "categories": [
+      "cs.AI"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.14881",
+     "pdf_url": "https://arxiv.org/pdf/2612.14881",
+     "published": "2026-12-10",
+     "summary": "The authors present a federated learning framework utilizing layer-wise locally learned spiking neural networks, combining decentralized training with event-driven computation to reduce reliance on global gradient propagation.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.15475",
+     "title": "CLEER-Text: An Empirical Framework for Estimating Closed-Model Inference Energy from Pruned Proxies",
+     "abstract": "As the usage of artificial intelligence (AI) models grows, it becomes crucial to quantify and track their ensuing environmental impacts. The CLEER (Closed-model Latent Energy Estimation Range) methodology aims to estimate the energy consumption of closed AI models, expressed as a mean and standard deviation, for both prefill and output tokens. It is based on the following four-stage process: 1) Testing active-parameter pruned open-weight models to gather ground truth regarding power draw and latency; 2) Mapping closed- and open-weight models to find the closest proxy architectures; 3) Projecting based on benchmarked power, throughput, and performance characteristics; and 4) Distributing the weighted proxies to estimate the range of energy per input and output unit. The goal of this approach is to more accurately estimate the energy demands of the most widely used AI models, enabling users and developers to make more informed decisions in their personal and professional AI use.",
+     "authors": [
+      "Nidhal Jegham",
+      "Chan Young Koh",
+      "Boris Gamazaychikov",
+      "Sasha Luccioni"
+     ],
+     "categories": [
+      "cs.AI"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.15475",
+     "pdf_url": "https://arxiv.org/pdf/2612.15475",
+     "published": "2026-12-10",
+     "summary": "The authors describe CLEER-Text, an empirical framework that estimates closed-model inference energy consumption for prefill and output tokens by mapping active-parameter pruned open-weight models to proxy architectures.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.14425",
+     "title": "SEAL: A Single-Event Architecture for In-Sensor Visual Localization",
+     "abstract": "Image sensors have low costs and broad applications, but the large data volume they generate can result in significant energy and latency overheads during data transfer, storage, and processing. This paper explores how shifting from traditional binary encoding to delay-based codes early on can address these inefficiencies, enabling keypoint detection and tracking within digital pixel sensors. The result is SEAL, a Single-Event Architecture for In-Sensor Localization. SEAL optimizes the entire pipeline between the pixel array and the sensor-processor interface by introducing a temporal processor co-designed with analog-to-time converters, followed by a custom heavily quantized frontend processor. Its implementation is fully digital, relying on off-the-shelf CMOS cells and EDA tools, and adheres to race logic's single-wire-per-variable and single-event-per-wire policies to maximize energy and area efficiency wherever possible. Our evaluation -- combining analog and digital simulations, FPGA prototyping, and an end-to-end system analysis incorporating a host processor for visual inertial odometry (VIO) backend tasks -- demonstrates a 16-61x reduction in the latency of keypoint detection and tracking compared to software baselines running on the host processor, and a 7x reduction in energy consumption compared to a standard digital pixel sensor without processing capabilities. Meanwhile, SEAL preserves robust tracking accuracy: on the EuRoC dataset, the average root mean square absolute trajectory error decreases by 1.0 cm for HybVIO and increases by just 0.3 cm for VINS-Mono compared to their original implementations.",
+     "authors": [
+      "Ryan Hou",
+      "Thomas Twomey",
+      "Vasileios Milionis",
+      "Evangelos Dikopoulos",
+      "Tianrui Ma",
+      "Yuhao Zhu",
+      "Georgios Tzimpragos"
+     ],
+     "categories": [
+      "cs.AR",
+      "cs.CV",
+      "cs.RO"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.14425",
+     "pdf_url": "https://arxiv.org/pdf/2612.14425",
+     "published": "2026-12-10",
+     "summary": "The authors develop SEAL, a single-event architecture for in-sensor visual localization that utilizes delay-based codes and a temporal processor, achieving a sevenfold reduction in energy consumption compared to standard digital pixel sensors.",
+     "announce_type": "cross"
+    }
+   ]
+  },
+  {
+   "key": "eess.SY",
+   "title": "eess.SY · Systems and Control",
+   "name": "Systems and Control",
+   "focus": "battery management systems: state-of-charge and state-of-health estimation, degradation modelling and remaining useful life prediction",
+   "lede": "Recent research examines the integration of technology nonlinearities into capacity expansion models and evaluates the performance drift of second-life lithium-ion batteries in stationary applications. These studies highlight the significant economic and operational impacts of accounting for realistic component constraints in energy systems.",
+   "papers": [
+    {
+     "id": "2612.15343",
+     "title": "The impact of technology nonlinearities on capacity expansion models and a tractable linear formulation",
+     "abstract": "Capacity expansion models (CEMs) typically use linear technology representations to remain computationally tractable, neglecting nonlinear operating characteristics. We quantify how this simplification affects planning and dispatch decisions, examine interactions between technology representations, and present methods for including nonlinear detail while keeping the model a linear program. Our findings inform when and how to include nonlinear detail. In a greenfield ERCOT case study using MacroEnergy.jl, we represent part-load heat rates for natural gas generators with and without carbon capture, load-dependent electrolyzer efficiency, state-of-charge-dependent power of thermal energy storage, degradation and charge stress of lithium-ion batteries, and head-dependent hydropower. We introduce these nonlinearities individually and in combination across emissions caps, using binary-free linear inequalities for certain relationships. Nonlinear details change how the system provides flexible supply. Natural gas assets vary their output less and prefer shutdowns over operating at partial load, so storage provides more flexibility. Batteries are better suited to this role than thermal storage due to state-of-charge power limits. These changes increase total system cost by at most 2.9% but they change investments substantially: battery capacity increases by up to 279% and thermal storage capacity decreases by up to 63%. The effect of a nonlinear detail depends on how other technologies are represented: battery energy capacity decreases by 21% with the lithium-ion nonlinearity alone, increases by 37% with the thermal storage nonlinearity alone, and increases by 28% with both. Linear models may also overstate grid adequacy. Re-dispatching the linear model capacity mix under nonlinear constraints increased costs by 27.5%.",
+     "authors": [
+      "Federica Iannucci",
+      "Ruaridh Macdonald"
+     ],
+     "categories": [
+      "eess.SY",
+      "cs.SY"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.15343",
+     "pdf_url": "https://arxiv.org/pdf/2612.15343",
+     "published": "2026-12-10",
+     "summary": "The authors quantify the effects of technology nonlinearities in capacity expansion models, finding that incorporating these details increases total system costs by up to 2.9 percent while substantially altering storage investments.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.13707",
+     "title": "Second-Life Batteries in Stationary Applications and Performance Drift Quantification",
+     "abstract": "This paper investigates five heterogeneous second-life lithium-ion cells operated in a series string for stationary energy-storage applications. A controlled 1C cycling experiment without active balancing was conducted over more than 1000 cycles. Performance drift was quantified by extracting the charging capacity captured while each cell traversed the fixed 3.5--4.1 V range. Between cycles 1--50 and 950--1000, mean captured capacity decreased by 13.1--18.4%, with imbalance behavior between the cells, with Cell 1 exhibiting the largest decline. A forecasting framework using the cycle index and the 10 most recent capacities was evaluated with chronological train--test splitting. Ridge regression predicted next-50 mean capacity with a 0.4005 Ah mean absolute error (MAE) and $R^2=0.7648$, whereas next-50 slope prediction was weak. Regime-specific analysis, therefore, considered the next 50 net capacity changes before and after cycle 600. The results demonstrate useful long-horizon capacity forecasting and show that later battery behavior is complex but has good potential for second-life usage.",
+     "authors": [
+      "Chunyang Zhao",
+      "Nathalie Hagenauer",
+      "Magnus Fich Rabjerg",
+      "Daniel-Ioan Stroe",
+      "Torben Damgaard",
+      "Chresten Tr{\\ae}holt"
+     ],
+     "categories": [
+      "physics.app-ph",
+      "cs.SY",
+      "eess.SY"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.13707",
+     "pdf_url": "https://arxiv.org/pdf/2612.13707",
+     "published": "2026-12-10",
+     "summary": "The authors investigate five heterogeneous second-life lithium-ion cells over more than 1,000 cycles, demonstrating that a ridge regression framework can effectively forecast long-horizon capacity.",
+     "announce_type": "new"
+    }
+   ]
+  }
+ ],
+ "sent": true
+}
