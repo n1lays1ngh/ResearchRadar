@@ -1,0 +1,207 @@
+{
+ "date": "2026-12-11",
+ "issued": "2026-12-11T22:55:50.460096+00:00",
+ "total": 751,
+ "sections": [
+  {
+   "key": "cs.CL",
+   "title": "cs.CL · Computation and Language",
+   "name": "Computation and Language",
+   "focus": "conversational AI, dialogue systems, LLM agents and retrieval-augmented generation",
+   "lede": "Recent research addresses efficiency, evaluation, and structural design in conversational AI and large language model agent systems. The studies examine memory overhead, fact-checking verification, task grouping, multilingual data synthesis, and workflow cost-accuracy frontiers.",
+   "papers": [
+    {
+     "id": "2612.15525",
+     "title": "SwiftMem: Towards Lightweight and Efficient Memory for LLM Agents",
+     "abstract": "Tool-based memory systems enable agents to autonomously manage long-term memories, but may introduce substantial token overhead through unnecessary retrieval and excessive memory returns. We propose SwiftMem, a lightweight and token-efficient memory system that uses plain text files and three simple memory tools. SwiftMem introduces memory probing to guide retrieval decisions, tag-based query enhancement to improve retrieval quality, and Adaptive Memory Subset Selection to balance retrieval utility and cost. Experiments on two benchmarks show that SwiftMem achieves superior memory performance while substantially reducing token consumption compared with existing tool-based memory systems (up to 1/2).",
+     "authors": [
+      "Yang Liu",
+      "Zefang Zong",
+      "Li Zhang",
+      "Fang Liu",
+      "Yang Li",
+      "Peng Chen"
+     ],
+     "categories": [
+      "cs.CL",
+      "cs.IR"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.15525",
+     "pdf_url": "https://arxiv.org/pdf/2612.15525",
+     "published": "2026-12-11",
+     "summary": "The authors propose SwiftMem, a lightweight memory system using plain text files and three tools, which achieves superior memory performance while reducing token consumption by up to half compared to existing tool-based systems.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.16303",
+     "title": "Scale or Scrutiny? Evaluating a Conversational Fact-Checking Assistant with LLM Simulators and Professional Fact-Checkers",
+     "abstract": "Conversational AI assistants can support professional fact-checkers by retrieving source-attributed evidence across multi-turn dialogues, but high-stakes use requires evaluation that is both thorough and scalable, which neither costly human studies nor single-turn automated tests provide alone. We present the first evaluation of a conversational fact-checking assistant that pairs multilingual LLM simulation (1,000 conversations in ten languages) with a study involving six professional fact-checkers. Credibility filtering and re-ranking of web evidence nearly eliminate claims grounded in disinformation sources while preserving credible groundedness, making it a practical safety intervention. Simulated fact-checkers asked longer, less targeted questions than experts (38.9 vs.\\ 15.7 words), and failure modes experts identified, such as contextual narrowness, conversation drift, and cross-turn inconsistency, did not emerge in simulation; as the settings also differ in claim source and database state, we treat this gap as indicative. Simulation suits scalable iteration, but expert review remains essential before deployment.",
+     "authors": [
+      "Ivan Vykopal",
+      "Michal Gregor",
+      "Mari\\'an \\v{S}imko"
+     ],
+     "categories": [
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.16303",
+     "pdf_url": "https://arxiv.org/pdf/2612.16303",
+     "published": "2026-12-11",
+     "summary": "Researchers evaluate a conversational fact-checking assistant by combining multilingual large language model simulation with professional expert studies, finding that credential filtering nearly eliminates disinformation sources while preserving credible groundedness.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.16239",
+     "title": "State-Grouped Task Memory and Repeated Reads in LLM Agents for Batch Verification",
+     "abstract": "When a language-model agent clears recent tool history, it may reread candidate pages it already scanned. We compare checklists with entries in ID order and state counts to checklists with the same facts under state headings. In 96 Claude Haiku 5.5 continuations on 12 synthetic invoice and ticket batches, we scripted shared scan prefixes and cleared history after two or four pages. Grouping reduced mean exact rereads of cleared pages over the next 20 tool calls from 10.21 to 4.73 per run (paired difference -5.48, descriptive 95% interval [-6.85,-4.06]). Almost all of the difference came after the first call. By call 160, 43/48 grouped and 30/48 count-augmented runs had finished cleanly. Most additional completions came from invoice batches.",
+     "authors": [
+      "Zehua Zhang",
+      "Han Zhang",
+      "Shiyuan Wang",
+      "Weilun Liu",
+      "Yifan Yang",
+      "Lanyu Li"
+     ],
+     "categories": [
+      "cs.AI",
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.16239",
+     "pdf_url": "https://arxiv.org/pdf/2612.16239",
+     "published": "2026-12-11",
+     "summary": "The authors examine state-grouped task memory in large language model agents and find that using state headings instead of ID-ordered checklists reduces mean exact rereads of cleared pages during batch verification.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.16525",
+     "title": "M-Claw: Synthesizing High-Quality Multilingual Instruction Data through Expert-Guided Multi-Agent Collaboration",
+     "abstract": "Multilingual instruction tuning teaches large language models (LLMs) to follow requests in different languages. Because expert curation is costly, existing methods synthesize instruction data by machine-translating examples or generating new ones with an LLM. However, synthesis poses two quality challenges. (1) Each instruction must make sense in the target language, and its answer must be correct and appropriate to the local context. (2) A dataset must cover a broad range of tasks and domains, yet generation can repeat the same task across languages. A single LLM can struggle to simultaneously inspect individual answers and tracking what the dataset still needs, while in a fixed data cleaning pipeline, findings from later stages cannot guide another edit or a new round of task generation. To address these challenges, we propose M-Claw, a four-agent framework that follows the workflow of language experts to synthesize high-quality multilingual instruction data from seed instructions. For sample-level quality, a Quality Controller flags defects, including localization errors, and an Optimizer revises the generated draft for reinspection. For dataset-level coverage, a Planner identifies missing tasks in each language and a Generalizer writes new examples. The four-roles collaborate with each other with feedback loops. In a blind evaluation by ten language experts, M-Claw's mean data quality score was up to 8.0% higher than those of representative human-curated and LLM-synthesized instruction datasets. The resulting dataset of 27,000 examples in nine languages achieves a domain comprehensiveness score of 89.79%, compared with 58.30% for direct generation. Furthermore, the model trained on M-Claw data achieves the best overall scores for multilingual instruction following, dialogue and cultural understanding.",
+     "authors": [
+      "Yilun Liu",
+      "Lingqi Miao",
+      "Shimin Tao",
+      "Li Zhang",
+      "Chenxin Liu",
+      "Haofeng Li",
+      "Yuanze Gong",
+      "Miao Zhang",
+      "Chen Liu",
+      "Xiaojun Meng",
+      "Liqun Deng",
+      "Daimeng Wei"
+     ],
+     "categories": [
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.16525",
+     "pdf_url": "https://arxiv.org/pdf/2612.16525",
+     "published": "2026-12-11",
+     "summary": "Researchers propose M-Claw, a four-agent framework that collaborates using feedback loops to synthesize high-quality multilingual instruction data, achieving mean data quality scores up to 8.0 percent higher than representative human-curated and synthetic datasets.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.15580",
+     "title": "Sampling or Coordination? Cost-Accuracy Frontiers for Homogeneous Small-Model LLM Agent Workflows",
+     "abstract": "Multi-agent workflows such as debate often beat a single LLM call but spend several times the tokens. At the same budget, does coordinating calls beat sampling repeatedly with a majority vote (self-consistency, SC)? For a small language model (Qwen2.5-3B-Instruct, 4-bit, run locally) on GSM8K, MATH, MMLU, MMLU-Pro engineering and HumanEval, it did not: at equal or lower total-token cost, no debate, generator-evaluator or planner-executor workflow was detectably more accurate than the best SC or single-call configuration on any task, and on GSM8K and MATH debate used 3.1 times the tokens of the cheapest SC configuration at least as accurate. On the hardest MATH problems (levels 4 and 5), under a protocol fixed before any SC or coordination accuracy was computed, every workflow scored 5 to 8 points below SC of no greater cost. Four more models on GSM8K and MATH (two Qwen3 thinking models, Phi-4-mini, and Qwen2.5-3B unquantized) gave the same verdict under total and output tokens; the thinking models' long private reasoning made debate cheaper than eight SC samples, though four stayed cheaper. A generated token used 29 to 39 times the measured GPU energy of a prompt token (code, GSM8K), so token totals overstate the energy of workflows that resend transcripts. We release a cost-matched dominance test for any cost unit, give the price ratio at which SC stops being cheaper than debate, and show that identical reruns can move beyond their within-run intervals. Code and logs: https://github.com/Abelo9996/sampling-or-coordination.",
+     "authors": [
+      "Abel Yagubyan"
+     ],
+     "categories": [
+      "cs.DC",
+      "cs.CL",
+      "cs.LG"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.15580",
+     "pdf_url": "https://arxiv.org/pdf/2612.15580",
+     "published": "2026-12-11",
+     "summary": "The authors evaluate cost-accuracy frontiers for homogeneous small-model agent workflows and find that coordinating calls does not outperform self-consistency or single-call configurations at equal or lower token costs across tested tasks.",
+     "announce_type": "new"
+    }
+   ]
+  },
+  {
+   "key": "cs.LG",
+   "title": "cs.LG · Machine Learning",
+   "name": "Machine Learning",
+   "focus": "energy-efficient and sustainable machine learning: lower compute, carbon and cost",
+   "lede": "Recent research addresses energy and resource efficiency in machine learning by introducing hardware accelerators and optimization algorithms. These studies demonstrate significant performance gains and energy reductions in hyperdimensional computing and collaborative large language model inference.",
+   "papers": [
+    {
+     "id": "2612.15743",
+     "title": "HELIOS: An HBM-Based Architecture for End-to-End Hyperdimensional Computing",
+     "abstract": "Hyperdimensional computing (HDC) represents information in a high-dimensional space, offering advantages over deep neural networks (DNNs) such as compact models, robustness to soft errors, and the ability to perform one/few-shot learning without significant accuracy loss. Despite its potential, encoding data into hyperdimensional representations is bottlenecked by data movement between processors and memory in conventional systems. Processing-in-memory (PIM) mitigates this by embedding computation near or within memory, reducing latency and energy consumption. High-Bandwidth Memory (HBM) is a 3D-stacked DRAM technology that provides high internal bandwidth and bank-level parallelism, making it well suited for data-intensive workloads. In this work, we present HELIOS, the first hyperdimensional in-HBM system for fast and energy-efficient classification. By performing encoding, training, and inference near memory, HELIOS eliminates off-chip data movement and fully exploits bank-level parallelism, achieving up to 39.5x training speedup over a CPU and up to 3.2x over a GPU. For inference, near-memory parallelism delivers even larger gains, reaching up to 1247.6x over the CPU and up to 100.0x over the GPU. These performance improvements come with energy reductions of over three orders of magnitude, while maintaining minimal impact on memory capacity, demonstrating HELIOS's hardware and energy-efficient performance on datasets such as MNIST, ISOLET, UCIHAR, and LANG.",
+     "authors": [
+      "Ahmed Mamdouh",
+      "Sabrina Hassan Moon",
+      "John Taylor Maurer",
+      "Dayane Reis"
+     ],
+     "categories": [
+      "cs.AR",
+      "cs.AI"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.15743",
+     "pdf_url": "https://arxiv.org/pdf/2612.15743",
+     "published": "2026-12-11",
+     "summary": "The authors introduce HELIOS, an in-HBM hyperdimensional computing system that eliminates off-chip data movement, achieving up to 39.5x training speedups over CPUs and energy reductions of over three orders of magnitude.",
+     "announce_type": "cross"
+    },
+    {
+     "id": "2612.16402",
+     "title": "Joint KV Cache Scheduling and Resource Allocation for Collaborative LLM Inference in Wireless Edge Networks",
+     "abstract": "Key-value (KV) cache sharing enables on-device large language models (LLMs) to improve inference accuracy by reusing latent representations from a more capable LLM at a base station. However, serving diverse request from multiple clients incurs heterogeneous communication and computation costs with different accuracy gains, while purely efficiency-oriented scheduling may repeatedly overlook disadvantaged clients. This paper investigates multi-client KV-cache-based collaborative inference over wireless edge networks. We formulate a QoS-aware optimization problem that jointly determines collaboration decisions, transmission powers, bandwidths, and computing rates, balancing accuracy improvement, service-age coverage, latency, and energy consumption. We then develop a QoS-aware greedy alternating optimization (QGAO) algorithm that greedily admits clients according to their estimated net utilities and alternately optimizes the continuous resources. Experimental results show that QGAO enables efficient and QoS-aware KV-cache-based collaborative inference, consistently outperforming low-complexity baselines and matching exhaustive enumeration with substantially lower computational cost.",
+     "authors": [
+      "Zeshen Li",
+      "Fangming Zhao",
+      "Zihan Chen",
+      "Yanli Yuan",
+      "Chao Xu",
+      "Jihong Park",
+      "Tony Q. S. Quek",
+      "Howard H. Yang"
+     ],
+     "categories": [
+      "cs.LG"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.16402",
+     "pdf_url": "https://arxiv.org/pdf/2612.16402",
+     "published": "2026-12-11",
+     "summary": "The authors investigate multi-client KV-cache-based collaborative inference over wireless edge networks and develop a QoS-aware greedy alternating optimization algorithm that balances accuracy, latency, and energy consumption efficiently.",
+     "announce_type": "new"
+    }
+   ]
+  },
+  {
+   "key": "eess.SY",
+   "title": "eess.SY · Systems and Control",
+   "name": "Systems and Control",
+   "focus": "battery management systems: state-of-charge and state-of-health estimation, degradation modelling and remaining useful life prediction",
+   "lede": "Recent research in battery management systems introduces a novel network architecture designed to improve the accuracy and reliability of state-of-health estimation for lithium-ion batteries. This approach integrates uncertainty awareness and efficient inference capabilities suited for cloud-side and gateway applications.",
+   "papers": [
+    {
+     "id": "2612.17076",
+     "title": "Accurate Battery Health Estimation with Uncertainty Awareness",
+     "abstract": "Lithium-ion batteries are central to the electrification of transportation, making reliable State-of-Health (SOH) monitoring an economic and safety imperative for electric-vehicle Battery Management Systems (BMS). However, SOH estimation remains challenging due to limited validation on heterogeneous data, difficulty capturing both local patterns and long-term degradation dependencies, and the lack of reliable uncertainty estimates. We propose BEM-SOH, a bidirectional evidential Mamba network that combines multi-scale convolutions, a bidirectional Mamba encoder, attention pooling, and an evidential regression head to estimate SOH together with aleatoric and epistemic uncertainty. Post-hoc isotonic calibration improves the reliability of the resulting prediction intervals. On the MIT- Stanford dataset, BEM-SOH achieves 0.0917% MAE and an R-squared of 0.9986, while calibration reduces interval width by 77% at 0.9109 PICP. With 1.12M parameters and millisecond batched inference, BEM-SOH provides an accurate, efficient, and uncertainty-aware solution for cloud-side and BMS-gateway applications.",
+     "authors": [
+      "Amira Bellali",
+      "Mamadou Keita",
+      "Abdessamad AitElCadi",
+      "Mohamed Amine Boudia",
+      "Smail Niar",
+      "Hamza Ouarnoughi"
+     ],
+     "categories": [
+      "cs.AI",
+      "eess.SP"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.17076",
+     "pdf_url": "https://arxiv.org/pdf/2612.17076",
+     "published": "2026-12-11",
+     "summary": "The authors propose BEM-SOH, a bidirectional evidential Mamba network that estimates lithium-ion battery state-of-health alongside uncertainty metrics, achieving a 0.0917 percent mean absolute error and an R-squared of 0.9986 on the MIT-Stanford dataset while supporting millisecond batched inference.",
+     "announce_type": "new"
+    }
+   ]
+  }
+ ],
+ "sent": true
+}
