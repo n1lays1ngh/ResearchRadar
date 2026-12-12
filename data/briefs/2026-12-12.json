@@ -1,0 +1,327 @@
+{
+ "date": "2026-12-12",
+ "issued": "2026-12-12T21:38:39.703437+00:00",
+ "total": 4734,
+ "kind": "review",
+ "covered": [
+  "2026-12-07",
+  "2026-12-08",
+  "2026-12-09",
+  "2026-12-10",
+  "2026-12-11"
+ ],
+ "sections": [
+  {
+   "key": "cs.CL",
+   "title": "cs.CL · Computation and Language",
+   "name": "Computation and Language",
+   "focus": "conversational AI, dialogue systems, LLM agents and retrieval-augmented generation",
+   "lede": "Recent research highlights advancements in conversational AI and LLM agents, introducing novel memory frameworks to improve long-horizon reasoning, efficiency, and cross-task adaptability. These studies explore innovative approaches ranging from co-designed agent memory to adaptive routing and phenomenological interviewing.",
+   "papers": [
+    {
+     "id": "2612.11982",
+     "title": "FlashMEM: Bridging Agent Memory and Efficient LLM Inference",
+     "abstract": "LLM agents increasingly face long-horizon tasks requiring sustained reasoning over extended interaction histories. What agents need to remember depends on what they will be asked, yet memory must be constructed well in advance. To accommodate diverse future queries, existing systems tend to preserve increasingly rich memories, driving up both construction and inference costs. However, preserving access to historical information does not require retaining all of it in constructed memory. Building on this insight, we introduce FlashMem, a framework that co-designs agent memory and LLM serving. Its memory organization provides readily usable context while guiding on-demand access to original evidence. At the serving level, we observe that memory workloads repeatedly process the same text segments under varying prompt compositions, exposing substantial opportunities for computation reuse beyond shared prefixes. The serving engine exploits this property through efficient KV reuse, accelerating both the proposed and existing memory pipelines. Across LoCoMo, LME-S, and HaluMem, FlashMem achieves performance improvements of 10.9%, 33.1%, and 62.3%, respectively, while reducing inference costs by 93.4%, 91.1%, and 83.2%. Compared with state-of-the-art PIC methods, FlashMem reduces time to first token (TTFT) by 30.2%, while requiring 84.6% less persistent KV storage than RAG with PIC. Our full code and results will be released at https://github.com/kvcache-ai/FlashMEM.",
+     "authors": [
+      "Huanming Shen",
+      "Mengyao Xu",
+      "Jiahao Wang",
+      "Yifan Zhang",
+      "Hongtao Chen",
+      "Chen Lin",
+      "Peilin LI",
+      "Ziwei Yuan",
+      "Yongwei Wu",
+      "Mingxing Zhang"
+     ],
+     "categories": [
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.11982",
+     "pdf_url": "https://arxiv.org/pdf/2612.11982",
+     "published": "2026-12-09",
+     "summary": "The authors introduce FlashMem, a framework co-designing agent memory and LLM serving that improves performance across LoCoMo, LME-S, and HaluMem by 10.9%, 33.1%, and 62.3% respectively, while substantially reducing inference costs and time to first token.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.14626",
+     "title": "Multi-Granular Tree Memory: Preserving Temporal Locality for Long-Term Conversational Agents",
+     "abstract": "Long-term memory is essential for agents operating across extended interactions. Recent systems increasingly implement this capability through elaborate architectures, including graphs, hierarchies, operating-system abstractions, and multi-agent controllers. However, many still construct memory by extracting atomic records from individual turns or overlapping windows and reconnecting them afterward. This atomize-then-reconnect workflow creates two problems. First, reliable extraction often requires surrounding dialogue, so the same context is repeatedly supplied across generative writes, increasing construction cost. Second, separately writing facts extracted from the same local event within a complex memory architecture can scatter atomic evidence across different memories, discarding natural temporal locality without ensuring accurate reconnection. To jointly address both problems, we introduce Multi-Granular Tree Memory (MGTM), a simple two-level architecture built around temporal locality. MGTM partitions the interaction stream into disjoint adjacent write units. Each unit is processed once to produce a parent summary and its atomic child facts. At query time, a summary hit contributes all child facts to the candidate pool, while dense and BM25 retrieval supplies cross-unit evidence. This design reduces write cost while exploiting temporal locality. Across three benchmarks spanning textual and visual memory, MGTM achieves leading LLM-judge scores using at most 22.3% of the write-stage generative tokens of many comparably accurate memory baselines, showing that efficient long-term memory need not require complex global structures.",
+     "authors": [
+      "Qixuan Sun",
+      "Yue Que",
+      "Bowei He",
+      "Li Yifei",
+      "Wenchang Situ",
+      "Dihang Yang",
+      "Qinglong Yang",
+      "Jin Guo",
+      "Chen Ma"
+     ],
+     "categories": [
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.14626",
+     "pdf_url": "https://arxiv.org/pdf/2612.14626",
+     "published": "2026-12-10",
+     "summary": "The authors introduce Multi-Granular Tree Memory, a two-level architecture that preserves temporal locality to reduce write costs and achieve leading LLM-judge scores across textual and visual memory benchmarks.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.09258",
+     "title": "Capturing and Assessing Experimentally Altered States of Consciousness With Conversational Agents in Cognitive Neuroscience",
+     "abstract": "Large language models (LLMs) are increasingly used for psychological text analysis and as conversational agents in mental health settings. While LLM-powered agents have recently been deployed as automated interviewers in survey, clinical, and forensic settings, their use for capturing phenomenological reports in controlled experiments remains underexplored. We present the first application of an LLM-powered conversational agent for semi-structured phenomenological interviews in a within-subject cognitive neuroscience experiment, and propose a hierarchical Question-Interaction-Exchange-Trigger (QuIET) model combining experimenter-defined structure with LLM-generated adaptive probing. Twenty-eight healthy participants were interviewed after synchronous and asynchronous conditions of a robotic somatomotor task, the latter inducing presence hallucinations (PHs), the sensation of a nearby presence when nobody is there. Agent-collected Likert ratings replicated established findings, with asynchronous stimulation producing stronger PHs (p = .017), more passivity experiences (p < .001), and lower illusory self-touch (p = .037). In exploratory analyses of LLM coding, two of four planned individual-level Likert-code correlations survived false-discovery-rate correction, the strongest for presence ($\\rho_s$ = .65, q < .001). Mixed-methods transcript analyses revealed that participants used more negative language after asynchronous stimulation (p < .001) and, early in each interview, framed the touch as self-produced more often after synchronous stimulation. Only 14 of 1,266 follow-up questions (1.1%) introduced the timing manipulation by prohibited keyword, so the agent rarely led participants toward it. This case study suggests that LLM-powered conversational agents can serve as valid, scalable, and reproducible tools for acquiring rich phenomenological data across experimental conditions.",
+     "authors": [
+      "Juan Carlos Farah",
+      "Louis Albert",
+      "Fosco Bernasconi",
+      "Unnat Antani",
+      "Lucas Burget",
+      "\\'Elise Collet",
+      "Grace Hamilton",
+      "Angelina Matthey-Junod",
+      "Bruno Herbelin",
+      "Jevita Potheegadoo",
+      "Olaf Blanke"
+     ],
+     "categories": [
+      "q-bio.NC",
+      "cs.CL",
+      "cs.HC"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.09258",
+     "pdf_url": "https://arxiv.org/pdf/2612.09258",
+     "published": "2026-12-08",
+     "summary": "Researchers demonstrate the first use of an LLM-powered conversational agent for semi-structured phenomenological interviews in a cognitive neuroscience experiment, finding that agent-collected ratings successfully replicate established psychological findings regarding presence hallucinations.",
+     "announce_type": "cross"
+    },
+    {
+     "id": "2612.13755",
+     "title": "Dial2Lang: Distilling Linguistic Memory for Emergent Language and Zero-Shot Transfer with LLMs",
+     "abstract": "Enabling agents to develop and share emergent language is a key challenge for scalable multi-agent systems, particularly in the context of large language models (LLMs). Existing approaches either require predefined symbolic language specifications or rely on raw dialogue that lacks the abstraction needed for stable and transferable linguistic conventions. We present Dial2Lang, a novel memory-driven framework in which agents iteratively distill interaction histories into role-specific linguistic insights, without any parameter updates or prior language knowledge. Experiments on the referential game and SwarmBench demonstrate that Dial2Lang achieves at least a 16% improvement in task success rate over prior LLM-based emergent language methods, yields more compositional and consistent language, and enables language transfer using as little as 0.3% of the tokens required for relearning from scratch. Our results reveal that (i) rule-based prior knowledge can harm long-term language evolution by constraining linguistic exploration, and (ii) the speaker's insights are the dominant driver of language emergence. Dial2Lang provides a foundation for scalable, training-free cooperative communication among LLM agents.",
+     "authors": [
+      "Xinghai Wei",
+      "Tingting Yuan",
+      "Jie Yuan",
+      "Hwei-Ming Chung",
+      "Xiaoming Fu"
+     ],
+     "categories": [
+      "cs.CL",
+      "cs.AI"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.13755",
+     "pdf_url": "https://arxiv.org/pdf/2612.13755",
+     "published": "2026-12-10",
+     "summary": "The researchers present Dial2Lang, a training-free framework that distills interaction histories into linguistic insights, achieving higher task success rates and enabling efficient language transfer.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.10320",
+     "title": "Different Strokes for Different Folks: Memory Transformation Routing for LLM Agents",
+     "abstract": "Long-term memory enables language agents to retain information beyond a bounded context window. Existing systems typically transform interaction histories through consolidation, augmentation, or relational structuring, applying a fixed transformation across queries. We show that these transformations offer complementary benefits: each improves some queries while degrading others, and no single transformation consistently dominates. This finding motivates MemRx, a memory-aware router that selects among raw and transformed memory views for each query. However, routing based solely on the query and answer-level supervision is insufficient: the query does not reveal how relevant evidence is organized in memory, while answer scores overlook evidence quality and can be sensitive to wording. MemRx addresses these limitations through two components. Probe-Conditioned Routing (PCR) combines query representations with memory-state signals extracted from a lightweight retrieval probe to estimate each view's utility. Dual-Level Utility Supervision (DUS) integrates LLM judgments of evidence sufficiency and answer correctness with gold-answer F1, giving greater weight to judge signals when F1 poorly distinguishes candidate views. At inference time, MemRx executes only on the selected view and requires a single LLM call. Experiments on LoCoMo and PerLTQA demonstrate the benefits of adaptive transformation selection, with gains of up to 2.05 average F1 points over the strongest fixed transformation on LoCoMo.",
+     "authors": [
+      "Zhenyu Lei",
+      "Jundong Li"
+     ],
+     "categories": [
+      "cs.CL",
+      "cs.AI",
+      "cs.IR",
+      "cs.LG"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.10320",
+     "pdf_url": "https://arxiv.org/pdf/2612.10320",
+     "published": "2026-12-08",
+     "summary": "The authors introduce MemRx, a memory-aware router that selects among raw and transformed memory views for each query using probe-conditioned routing and dual-level utility supervision, achieving performance gains over fixed transformations on benchmark tasks.",
+     "announce_type": "new"
+    }
+   ]
+  },
+  {
+   "key": "cs.LG",
+   "title": "cs.LG · Machine Learning",
+   "name": "Machine Learning",
+   "focus": "energy-efficient and sustainable machine learning: lower compute, carbon and cost",
+   "lede": "Recent research in sustainable computing explores energy-optimal hardware settings, adaptive expert routing, and quantum-inspired task scheduling. These studies collectively advance efficiency across diverse architectures, from edge-cloud systems to specialized accelerators.",
+   "papers": [
+    {
+     "id": "2612.10019",
+     "title": "Where Do My Picojoules Go? Characterizing and Modeling Energy-Optimal SM Settings for Transformer Workloads",
+     "abstract": "Finding energy-efficient operating points for DVFS-enabled accelerators such as GPUs is challenging. Race-to-completion, which maximizes clock frequency to minimize runtime before transitioning to a low-power state, is a widely used energy-management strategy. While effective for unpredictable workloads, deep learning workloads are highly regular and predictable. We investigate the energy optimality of race-to-completion for common transformer layers on an Ampere-class NVIDIA GPU. We characterize the time-energy trade-off and show that maximum frequency minimizes runtime but not energy consumption. Across evaluated configurations, the minimum-energy Pareto point reduces energy by a median of approximately 16%, at the cost of a median 16% runtime increase, with substantial variation across layer shapes and sequence lengths. Furthermore, a lightweight random-forest model predicts runtime, average power, and energy with below 4.2% MAPE, enabling efficient offline exploration of DVFS settings.",
+     "authors": [
+      "Daniel Barley",
+      "Holger Fr\\\"oning"
+     ],
+     "categories": [
+      "cs.AI"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.10019",
+     "pdf_url": "https://arxiv.org/pdf/2612.10019",
+     "published": "2026-12-08",
+     "summary": "The authors investigate energy-efficient operating points for transformer layers on an Ampere-class NVIDIA GPU, finding that a minimum-energy Pareto point reduces energy by a median of approximately 16% at the cost of a median 16% runtime increase.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.06719",
+     "title": "KANRoute: Learned Adaptive Expert Routing for Energy-Efficient Mixture-of-Experts Language Models",
+     "abstract": "Mixture-of-Experts language models run a fixed number of experts for every token, although many tokens need fewer. We present KANRoute, a retrofit that adds a small Kolmogorov-Arnold Network layer to the frozen router of a pretrained model. The layer learns a correction to the router scores so that top-p routing stops earlier on easy tokens, while the selected experts keep their original weights and a single threshold sets the quality and computation trade-off at inference time. On Qwen3-30B-A3B, interpolated to a matched five percent perplexity increase, KANRoute runs 6.15 of 8 experts per token, against 7.24 for the best training-free baseline, and it saves the most decoding energy of all methods tested. On an NVIDIA Jetson AGX Orin embedded platform, at about a two percent perplexity increase, it saves 12.0% and 11.3% of the energy per token on Qwen1.5-MoE-A2.7B and OLMoE-1B-7B at batch size 1, and 23.1% and 13.4% at batch size 8, more than every baseline. On an NVIDIA A100 GPU, it removes up to 23%, 36% and 50% of the experts on Qwen3-30B-A3B, Gemma-4-26B-A4B and ERNIE-4.5-21B-A3B at a five percent perplexity increase, and saves up to 13.6%, 19.6% and 32.0% of the decoding energy per token.",
+     "authors": [
+      "Walaa Amer",
+      "Fadi Kurdahi"
+     ],
+     "categories": [
+      "cs.LG",
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.06719",
+     "pdf_url": "https://arxiv.org/pdf/2612.06719",
+     "published": "2026-12-07",
+     "summary": "The authors present KANRoute, a method that integrates a Kolmogorov-Arnold Network layer into pretrained mixture-of-experts language models to enable early-exit routing, successfully reducing active experts and decoding energy across various hardware platforms while controlling perplexity increases.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.14582",
+     "title": "QUEST: Quantum-inspired Energy- and AoI-Aware Task Scheduling in Edge-Cloud Continuum",
+     "abstract": "The edge-cloud continuum has become the de facto substrate for data-intensive IoT applications, yet current schedulers struggle to balance energy efficiency, resource heterogeneity, and data freshness. We introduce QUEST, a quantum-inspired NSGA-III framework implemented on classical hardware (no quantum speedup is claimed) that incorporates superposition and entanglement into a decentralized search procedure and includes a Task-Oriented Dynamic Voltage and Frequency Scaling (TODVFS) module. QUEST jointly optimizes energy consumption by selecting the best CPU frequency that still meets each task's deadline, Age of Information (AoI), and resource utilization, and additionally reduces makespan as a secondary performance metric, while seamlessly handling heterogeneous edge and cloud resources. A distributed implementation with bounded per-round coordination (compact node-state reports and the final schedule) and a per-generation search cost that grows quasi-linearly with the number of tasks lets each node make local scheduling decisions. Extensive experiments covering up to 50 edge devices and realistic scientific as well as Alibaba-trace workloads show that QUEST (i) reduces energy consumption by 20-40%, (ii) reduces average AoI by up to 2 times, (iii) lowers deadline-violation rates by 4 percentage points, and (iv) shortens makespan by as much as 1.5 times compared with six state-of-the-art baselines. An ablation and a controlled comparison with classical NSGA-III isolate the contribution of the quantum-inspired operators, whereas the gains over the external baselines reflect the joint effect of the search operators, TODVFS, and distributed execution.",
+     "authors": [
+      "Abolfazl Younesi",
+      "Mehrab Toghani",
+      "Alberto Marchisio",
+      "Nouhaila Innan",
+      "Muhammad Shafique"
+     ],
+     "categories": [
+      "cs.DC",
+      "cs.ET",
+      "cs.NE",
+      "cs.NI"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.14582",
+     "pdf_url": "https://arxiv.org/pdf/2612.14582",
+     "published": "2026-12-10",
+     "summary": "The authors introduce QUEST, a quantum-inspired task scheduling framework for the edge-cloud continuum that jointly optimizes energy consumption, data freshness, and resource utilization while reducing energy by 20 to 40 percent.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.15379",
+     "title": "FR-FP4: Designing a Fault-Resilient FP4 Quantization for LLMs",
+     "abstract": "The rapid deployment of Large Language Models (LLMs) in safety-critical applications places stringent demands on memory efficiency, energy consumption, and reliability. Low-precision quantization, particularly 4-bit floating-point (FP4) formats, has emerged as an effective approach for reducing memory and computational costs while maintaining high model accuracy. However, the fault resilience of FP4-quantized LLMs remains largely unexplored. Existing mitigation techniques, such as Error-Correcting Codes (ECCs), incur substantial storage and energy overheads that diminish the benefits of FP4 quantization. In this work, we perform systematic bit-flip fault injection experiments on models quantized using different FP4 quantization schemes to characterize their fault sensitivity. Guided by these findings, we propose FR-FP4, a fault-tolerant FP4 quantization format that balances model accuracy, numerical fidelity, and fault resilience. Our results demonstrate that FR-FP4 effectively mitigates the impact of hardware faults without compromising the efficiency gains of low-precision quantization. Under faults affecting 3% of scale values, models quantized using FR-FP4 achieve up to a $1.39\\times$ lower $R_{ppl}$ than models quantized using FP4 with only E4M3 scales on LLaMA-3.1-8B. When faults affect 3% of the weights, FR-FP4 achieves a $3.96\\times$ lower $R_{ppl}$ than NVFP4 on LLaMA-3.1-8B.",
+     "authors": [
+      "Swastik Bhattacharya",
+      "Dipali Jain",
+      "Amisha Srivastava",
+      "Shamik Kundu",
+      "Sanjay Das",
+      "Samit Shahnawaz Miftah",
+      "Arnab Raha",
+      "Kanad Basu"
+     ],
+     "categories": [
+      "cs.LG",
+      "cs.AI",
+      "cs.AR"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.15379",
+     "pdf_url": "https://arxiv.org/pdf/2612.15379",
+     "published": "2026-12-10",
+     "summary": "The authors propose FR-FP4, a fault-tolerant 4-bit floating-point quantization format for large language models that mitigates hardware faults and improves perplexity ratios without compromising low-precision efficiency gains.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.15743",
+     "title": "HELIOS: An HBM-Based Architecture for End-to-End Hyperdimensional Computing",
+     "abstract": "Hyperdimensional computing (HDC) represents information in a high-dimensional space, offering advantages over deep neural networks (DNNs) such as compact models, robustness to soft errors, and the ability to perform one/few-shot learning without significant accuracy loss. Despite its potential, encoding data into hyperdimensional representations is bottlenecked by data movement between processors and memory in conventional systems. Processing-in-memory (PIM) mitigates this by embedding computation near or within memory, reducing latency and energy consumption. High-Bandwidth Memory (HBM) is a 3D-stacked DRAM technology that provides high internal bandwidth and bank-level parallelism, making it well suited for data-intensive workloads. In this work, we present HELIOS, the first hyperdimensional in-HBM system for fast and energy-efficient classification. By performing encoding, training, and inference near memory, HELIOS eliminates off-chip data movement and fully exploits bank-level parallelism, achieving up to 39.5x training speedup over a CPU and up to 3.2x over a GPU. For inference, near-memory parallelism delivers even larger gains, reaching up to 1247.6x over the CPU and up to 100.0x over the GPU. These performance improvements come with energy reductions of over three orders of magnitude, while maintaining minimal impact on memory capacity, demonstrating HELIOS's hardware and energy-efficient performance on datasets such as MNIST, ISOLET, UCIHAR, and LANG.",
+     "authors": [
+      "Ahmed Mamdouh",
+      "Sabrina Hassan Moon",
+      "John Taylor Maurer",
+      "Dayane Reis"
+     ],
+     "categories": [
+      "cs.AR",
+      "cs.AI"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.15743",
+     "pdf_url": "https://arxiv.org/pdf/2612.15743",
+     "published": "2026-12-11",
+     "summary": "The authors introduce HELIOS, an in-HBM hyperdimensional computing system that eliminates off-chip data movement, achieving up to 39.5x training speedups over CPUs and energy reductions of over three orders of magnitude.",
+     "announce_type": "cross"
+    }
+   ]
+  },
+  {
+   "key": "eess.SY",
+   "title": "eess.SY · Systems and Control",
+   "name": "Systems and Control",
+   "focus": "battery management systems: state-of-charge and state-of-health estimation, degradation modelling and remaining useful life prediction",
+   "lede": "Recent research addresses critical challenges in battery management systems by introducing uncertainty-aware health estimation frameworks and quantifying performance drift in second-life stationary storage. Furthermore, studies on capacity expansion models reveal that incorporating battery nonlinearities substantially alters optimal energy storage deployment.",
+   "papers": [
+    {
+     "id": "2612.15343",
+     "title": "The impact of technology nonlinearities on capacity expansion models and a tractable linear formulation",
+     "abstract": "Capacity expansion models (CEMs) typically use linear technology representations to remain computationally tractable, neglecting nonlinear operating characteristics. We quantify how this simplification affects planning and dispatch decisions, examine interactions between technology representations, and present methods for including nonlinear detail while keeping the model a linear program. Our findings inform when and how to include nonlinear detail. In a greenfield ERCOT case study using MacroEnergy.jl, we represent part-load heat rates for natural gas generators with and without carbon capture, load-dependent electrolyzer efficiency, state-of-charge-dependent power of thermal energy storage, degradation and charge stress of lithium-ion batteries, and head-dependent hydropower. We introduce these nonlinearities individually and in combination across emissions caps, using binary-free linear inequalities for certain relationships. Nonlinear details change how the system provides flexible supply. Natural gas assets vary their output less and prefer shutdowns over operating at partial load, so storage provides more flexibility. Batteries are better suited to this role than thermal storage due to state-of-charge power limits. These changes increase total system cost by at most 2.9% but they change investments substantially: battery capacity increases by up to 279% and thermal storage capacity decreases by up to 63%. The effect of a nonlinear detail depends on how other technologies are represented: battery energy capacity decreases by 21% with the lithium-ion nonlinearity alone, increases by 37% with the thermal storage nonlinearity alone, and increases by 28% with both. Linear models may also overstate grid adequacy. Re-dispatching the linear model capacity mix under nonlinear constraints increased costs by 27.5%.",
+     "authors": [
+      "Federica Iannucci",
+      "Ruaridh Macdonald"
+     ],
+     "categories": [
+      "eess.SY",
+      "cs.SY"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.15343",
+     "pdf_url": "https://arxiv.org/pdf/2612.15343",
+     "published": "2026-12-10",
+     "summary": "The authors quantify the effects of technology nonlinearities in capacity expansion models, finding that incorporating these details increases total system costs by up to 2.9 percent while substantially altering storage investments.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.17076",
+     "title": "Accurate Battery Health Estimation with Uncertainty Awareness",
+     "abstract": "Lithium-ion batteries are central to the electrification of transportation, making reliable State-of-Health (SOH) monitoring an economic and safety imperative for electric-vehicle Battery Management Systems (BMS). However, SOH estimation remains challenging due to limited validation on heterogeneous data, difficulty capturing both local patterns and long-term degradation dependencies, and the lack of reliable uncertainty estimates. We propose BEM-SOH, a bidirectional evidential Mamba network that combines multi-scale convolutions, a bidirectional Mamba encoder, attention pooling, and an evidential regression head to estimate SOH together with aleatoric and epistemic uncertainty. Post-hoc isotonic calibration improves the reliability of the resulting prediction intervals. On the MIT- Stanford dataset, BEM-SOH achieves 0.0917% MAE and an R-squared of 0.9986, while calibration reduces interval width by 77% at 0.9109 PICP. With 1.12M parameters and millisecond batched inference, BEM-SOH provides an accurate, efficient, and uncertainty-aware solution for cloud-side and BMS-gateway applications.",
+     "authors": [
+      "Amira Bellali",
+      "Mamadou Keita",
+      "Abdessamad AitElCadi",
+      "Mohamed Amine Boudia",
+      "Smail Niar",
+      "Hamza Ouarnoughi"
+     ],
+     "categories": [
+      "cs.AI",
+      "eess.SP"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.17076",
+     "pdf_url": "https://arxiv.org/pdf/2612.17076",
+     "published": "2026-12-11",
+     "summary": "The authors propose BEM-SOH, a bidirectional evidential Mamba network that estimates lithium-ion battery state-of-health alongside uncertainty metrics, achieving a 0.0917 percent mean absolute error and an R-squared of 0.9986 on the MIT-Stanford dataset while supporting millisecond batched inference.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.13707",
+     "title": "Second-Life Batteries in Stationary Applications and Performance Drift Quantification",
+     "abstract": "This paper investigates five heterogeneous second-life lithium-ion cells operated in a series string for stationary energy-storage applications. A controlled 1C cycling experiment without active balancing was conducted over more than 1000 cycles. Performance drift was quantified by extracting the charging capacity captured while each cell traversed the fixed 3.5--4.1 V range. Between cycles 1--50 and 950--1000, mean captured capacity decreased by 13.1--18.4%, with imbalance behavior between the cells, with Cell 1 exhibiting the largest decline. A forecasting framework using the cycle index and the 10 most recent capacities was evaluated with chronological train--test splitting. Ridge regression predicted next-50 mean capacity with a 0.4005 Ah mean absolute error (MAE) and $R^2=0.7648$, whereas next-50 slope prediction was weak. Regime-specific analysis, therefore, considered the next 50 net capacity changes before and after cycle 600. The results demonstrate useful long-horizon capacity forecasting and show that later battery behavior is complex but has good potential for second-life usage.",
+     "authors": [
+      "Chunyang Zhao",
+      "Nathalie Hagenauer",
+      "Magnus Fich Rabjerg",
+      "Daniel-Ioan Stroe",
+      "Torben Damgaard",
+      "Chresten Tr{\\ae}holt"
+     ],
+     "categories": [
+      "physics.app-ph",
+      "cs.SY",
+      "eess.SY"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.13707",
+     "pdf_url": "https://arxiv.org/pdf/2612.13707",
+     "published": "2026-12-10",
+     "summary": "The authors investigate five heterogeneous second-life lithium-ion cells over more than 1,000 cycles, demonstrating that a ridge regression framework can effectively forecast long-horizon capacity.",
+     "announce_type": "new"
+    }
+   ]
+  }
+ ],
+ "sent": true
+}
