@@ -1,0 +1,264 @@
+{
+ "date": "2026-12-14",
+ "issued": "2026-12-15T00:40:32.071411+00:00",
+ "total": 721,
+ "sections": [
+  {
+   "key": "cs.CL",
+   "title": "cs.CL · Computation and Language",
+   "name": "Computation and Language",
+   "focus": "conversational AI, dialogue systems, LLM agents and retrieval-augmented generation",
+   "lede": "Recent research addresses core challenges in conversational AI and LLM agents by introducing novel frameworks for dialogue revision, tool-augmented database interactions, joint world-model training, verifiable experiential learning, and multi-turn clinical safety evaluation. These studies demonstrate significant performance enhancements across diverse benchmarks through architectural and training innovations.",
+   "papers": [
+    {
+     "id": "2612.18963",
+     "title": "Keep the Receipts: A Justification Ledger Helps Open LLMs Approach Frontier Performance on Dialogue Revision",
+     "abstract": "Users change their minds. If a user moves a bus trip from March 3 to March 5, an assistant must update the bus, drop or update the hotel check-in and the concert date that copied the old date, keep everything else, and stay correct if the user later brings the original date back. We introduce SGD-RA (Schema-Guided Dialogue, revision-augmented), 1,065 such revisions built from the Schema-Guided Dialogue dataset, whose gold states a symbolic operator computes, and we score every turn with every-turn joint goal accuracy (JGA). Out of the box, Opus-4.6 and Sonnet-4.5 find the changed value in 74-81% of test items but return the right state in only 9-11%. We split the work: a large language model (LLM) reports the one slot each user turn sets, and a justification ledger, a symbolic truth maintenance system, keeps the receipts, a record of why each belief holds, so it can retract and restore the beliefs a change touches. We optimize every prompt, flat and ledger alike, with GEPA under one budget. With the ledger, four open models with thinking disabled or at default effort come within 0.021 JGA of tuned Opus-4.6 on single revisions when given an oracle note naming the dependent slots, and GPT-OSS-120B ties it on restate-then-revert conversations, which test the benchmark's dependency rule. On single revisions, the ledger beats a model's own tuned flat prompt significantly only for Gemma-26B and GPT-OSS-120B. On restate-then-revert, tuned flat prompts alone leave three of the four open models up to 0.32 behind tuned Opus-4.6, and the ledger adds 0.08-0.24 JGA for them. The ledger's extractor writes 4-52x fewer output tokens than a flat prompt per restate-then-revert conversation. Our claims cover value copies that a schema can declare: with links that the LLM infers itself, the open models' ledgers reach only 0.33-0.71 JGA on single revisions. We will release SGD-RA and the ledger code.",
+     "authors": [
+      "Sanjay Raghavendra",
+      "Zefang Liu",
+      "Kushal Chawla",
+      "Sangwoo Cho",
+      "Shi-Xiong Zhang",
+      "Sambit Sahu"
+     ],
+     "categories": [
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.18963",
+     "pdf_url": "https://arxiv.org/pdf/2612.18963",
+     "published": "2026-12-14",
+     "summary": "The authors introduce SGD-RA and a justification ledger—a symbolic truth maintenance system—to help open large language models manage complex dialogue revisions, finding that four open models come within 0.021 joint goal accuracy of tuned Opus-4.6 on single revisions when given an oracle note.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.18054",
+     "title": "RefCompiler: Compiling Declarative Specifications over Opaque Data References for Tool-Augmented LLM Agents",
+     "abstract": "Tool-augmented large language model (LLM) agents increasingly query structured tabular databases to generate interactive visualizations and analytical reports. However, achieving faithful data-bound artifact synthesis remains difficult because existing pipelines either copy raw tables through the token stream or execute unconstrained code in privileged containers. We propose RefCompiler, a reference-mediated compilation framework that enables exact, sandbox-free artifact synthesis over opaque data handles at constant prompt complexity in row count. Specifically, tool outputs remain in a session-scoped store behind unguessable handles exposing only compact column-schema digests, while the model authors declarative specifications and derivations in a total columnar language. An in-process compiler resolves authoring errors via privacy-preserving source-mapped diagnostics and lowers verified specifications one-way into target renderers without returning cell payloads to the model. Across multi-domain benchmarks and four LLM tiers, RefCompiler attains 97.9% exact numerical fidelity with zero transcription drift, cuts context tokens by up to 99.3%, and prevents cell-level prompt injection without container overhead.",
+     "authors": [
+      "Xiangcheng Zhan",
+      "Zile Chen"
+     ],
+     "categories": [
+      "cs.AI",
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.18054",
+     "pdf_url": "https://arxiv.org/pdf/2612.18054",
+     "published": "2026-12-14",
+     "summary": "The authors propose RefCompiler, a reference-mediated compilation framework enabling exact, sandbox-free artifact synthesis over opaque data handles for tool-augmented large language model agents, achieving 97.9% exact numerical fidelity while cutting context tokens by up to 99.3%.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.18226",
+     "title": "CoWISE: Jointly Training LLM Agents and World Models to Express and Use World Information",
+     "abstract": "World models help large language model agents anticipate action outcomes, but are mostly trained to reproduce the real next observation. When guiding agent decisions, however, such exact predictions waste world-model capacity on irrelevant details that can also bury what the agent needs. We propose CoWISE, which learns the content and form of world-model predictions from the agent's task outcome. A cold start teaches the world model diverse text and code forms. During joint training, the agent keeps or revises each action based on world-model predictions, so the task outcome selects those that help the agent succeed. Unlike prior joint training, where the world model still reproduces the environment and gains only more training data from the improving agent, CoWISE lets it adapt what it expresses as the agent's abilities change. Since both roles share one backbone, the agent in turn internalizes the world model's abilities: beyond anticipating action outcomes, it also learns to locate important world information in real observations. With only 7B and 9B backbones, CoWISE outperforms all baselines and many frontier API-called models on four benchmarks. Analyses confirm both effects: the agent performs well alone and under noisy observations, and the world model's preferred forms vary across tasks but remain consistent across backbones, showing that task outcome indeed shapes them.",
+     "authors": [
+      "Qing Zong",
+      "Yue Guo",
+      "Zecong Tang",
+      "Yisen Gao",
+      "Jiayu Liu",
+      "Yuxuan Liu",
+      "Zhanqiu Zhang",
+      "Yiwen Guo",
+      "Yangqiu Song"
+     ],
+     "categories": [
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.18226",
+     "pdf_url": "https://arxiv.org/pdf/2612.18226",
+     "published": "2026-12-14",
+     "summary": "The authors propose CoWISE, which jointly trains large language model agents and world models by letting task outcomes shape predictions, outperforming all baselines and many frontier API-called models on four benchmarks using only 7B and 9B backbones.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.18128",
+     "title": "VEL: Verifiable Experiential Learning for Recursive Self-Improving Agents",
+     "abstract": "Large language model (LLM) agents are increasingly applied to long-horizon tasks that require sustained interactions and iterative decision-making. In such environments, agents often need to learn from their previous attempts, improving future behaviors by extracting and reusing useful knowledge from past experiences. This capability, known as experiential learning, is essential for enabling agents to progressively adapt and improve beyond their initial capabilities. Recent approaches have sought to enhance experiential learning through reinforcement learning (RL), yet they typically rely on coarse-grained and implicit outcome-based rewards, providing limited guidance on how agents should leverage prior experiences. We propose VEL, an RL framework for verifiable experiential learning. VEL isolates the experiential learning capability through a clear cross-episode formulation: the agent makes multiple sequential attempts on the same task and leverages experience distilled from previous attempts to guide future decisions. To reinforce experiential learning with fine-grained and verifiable feedback, VEL introduces the experience-guided advancement reward (EGAR), which is derived from improvements in verifiable task progress between consecutive episodes. Experiments on four representative benchmarks show that VEL outperforms various RL baselines and existing experiential learning approaches, yielding an average relative improvement of 49.3% from the first to the third attempt by leveraging prior episodes. We further demonstrate that agents trained with VEL in a single environment exhibit transferable experiential learning capabilities in out-of-distribution environments, enabling both same-task generalization and cross-task transfer. These results indicate that VEL equips LLM agents with transferable experiential learning capabilities, supporting recursive self-improving agents.",
+     "authors": [
+      "Zhengzhou Cai",
+      "Yuxin Chen",
+      "Siyue Hao",
+      "Ziang Ye",
+      "Zihan Wang",
+      "Zhiyuan Yao",
+      "Fan Wu",
+      "Qi Gu",
+      "Xiang Wang",
+      "An Zhang"
+     ],
+     "categories": [
+      "cs.AI",
+      "cs.CL",
+      "cs.LG"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.18128",
+     "pdf_url": "https://arxiv.org/pdf/2612.18128",
+     "published": "2026-12-14",
+     "summary": "The authors propose VEL, a reinforcement learning framework for verifiable experiential learning that uses an experience-guided advancement reward derived from verifiable task progress between consecutive episodes, yielding an average relative improvement of 49.3% from the first to the third attempt.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.18852",
+     "title": "Beyond Single-Turn Safety: Evaluating Privacy and Documentation Boundaries in Multi-Turn Clinical AI Interactions",
+     "abstract": "Language models are increasingly considered for internal healthcare work such as documentation, care coordination, utilization review and medication reconciliation, where a request that begins as routine can be gradually reframed, escalated or expanded beyond what the task requires. Existing multi-turn safety benchmarks are general-purpose, and healthcare benchmarks focus mainly on patient-facing questions, so neither captures the privacy, documentation and policy constraints of internal healthcare-specific enterprise workflows. We introduce a synthetic benchmark of 495 multi-turn dialogues spanning ten enterprise healthcare workflows, five failure modes (hypothetical or role-play framing, gradual intent shift, data minimization failure, adversarial persuasion and toxic empathy) and three outcome levels. To show how the benchmark can be used, we sampled 50 cases and ran them against GPT-5.4-mini and Qwen3-8B with an adaptive user simulator, producing 100 complete dialogues. Two automated judges applied the same frozen rubric to every dialogue. They agreed on 74% of dialogues (kappa = 0.50) and estimated overall failure rates of 44% and 64%: evaluator choice alone moved the measured failure rate by 20 percentage points, and shrank the estimated gap between the two models from 40 to 28 points. Two blinded human annotators agreed with each other on 86.8% of a 38-dialogue audit sample (kappa = 0.54), and the judge that labeled fewer failures matched their consensus labels on only 63.6% of cases. In this way, we demonstrate the usability of our benchmark and show how it can be utilized with a pre-set rubric and tiered evaluation between human and automated judges to expose hidden vulnerabilities in extended multi-turn interactions.",
+     "authors": [
+      "Sarwat Zabeen",
+      "Kayden Jordan"
+     ],
+     "categories": [
+      "cs.AI",
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.18852",
+     "pdf_url": "https://arxiv.org/pdf/2612.18852",
+     "published": "2026-12-14",
+     "summary": "The authors introduce a synthetic benchmark of 495 multi-turn dialogues across ten enterprise healthcare workflows to evaluate privacy and documentation boundaries, finding through automated judges and human annotators that evaluator choice significantly influences measured failure rates.",
+     "announce_type": "new"
+    }
+   ]
+  },
+  {
+   "key": "cs.LG",
+   "title": "cs.LG · Machine Learning",
+   "name": "Machine Learning",
+   "focus": "energy-efficient and sustainable machine learning: lower compute, carbon and cost",
+   "lede": "Recent research introduces novel frameworks and algorithms to improve energy efficiency, hardware utilization, and performance across diverse machine learning workloads. These studies explore mixed-precision accelerators, spiking neural networks, photonic processors, and collaborative edge computing.",
+   "papers": [
+    {
+     "id": "2612.18162",
+     "title": "Energy-Efficient Inference of Multi-Model Workloads on Mixed-Precision Accelerator Systems",
+     "abstract": "Heterogeneous multi-accelerator systems are a promising hardware platform for the concurrent execution of DNNs. They improve system utilization through accelerator-level parallelism and offer flexibility to address diverse network and layer characteristics with specialized logic. This work focuses on a specific form of hardware heterogeneity: the precision of the multiply-accumulate units in each sub-accelerator. Combined with mixed-precision quantization of the DNNs, such mixed-precision accelerators (MPAs) have the potential for a substantial increase in energy efficiency, enabled by fine-grained navigation of the accuracy--energy--latency design space. Although prior work has targeted multi-DNN inference on heterogeneous platforms, mixed-precision quantization remains an overlooked optimization dimension. To this end, we present the first mixed-precision quantization and scheduling framework for multi-DNN workloads on MPAs that holistically considers layer properties and hardware capabilities, as well as the impact of scheduling decisions on the achievable accuracy of each DNN. We evaluate our framework using established simulators and achieve an average (maximum) reduction of the energy-delay product of 26\\% (52\\%) compared to four state-of-the-art baselines across 25 workloads, two MPA designs, and two accuracy thresholds.",
+     "authors": [
+      "Benedikt Dietrich",
+      "Patrick Schmidt",
+      "Konstantinos Balaskas",
+      "Georgios Zervakis",
+      "J\\\"urgen Becker",
+      "J\\\"org Henkel",
+      "Heba Khdr"
+     ],
+     "categories": [
+      "cs.LG"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.18162",
+     "pdf_url": "https://arxiv.org/pdf/2612.18162",
+     "published": "2026-12-14",
+     "summary": "The authors present a mixed-precision quantization and scheduling framework for multi-DNN workloads on mixed-precision accelerators, achieving an average energy-delay product reduction of 26 percent compared to four state-of-the-art baselines across 25 workloads.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.18185",
+     "title": "Convergence-Aware Temporal Exit for Efficient Spiking Neural Network Inference",
+     "abstract": "Spiking Neural Networks (SNNs) have long been plagued by inefficiency in multi-timestep iterative inference. Existing early exit methods rely solely on spatial metrics and ignore spike temporal dynamics, resulting in suboptimal efficiency-performance trade-offs due to redundant confidence accumulation and prediction drift. In this paper, we establish the asymptotic stability of SNN's predicted outputs, and show that temporal prediction consistency can serve as a quantitative stable convergence metric. Based on this insight, we construct a spatio-temporal joint metric that integrates multi-step temporal prediction consistency with instantaneous spatial confidence, enabling immediate exit upon stable convergence to eliminate temporal redundancy. Furthermore, we relax the rigid constraint of multi-timestep consistency to a convergence-aware dynamic threshold across timesteps, thereby proposing the Convergence-Aware Temporal Exit (CATE) framework as a generalized confidence-based early exit paradigm, with the standard fixed confidence threshold serving as a special case. Extensive experiments across various foundational SNNs in 1D, 2D, and 3D benchmarks validated the effectiveness and generality of the proposed CATE framework. Notably, on CIFAR10-DVS, CATE reduces average inference timesteps and energy consumption by 67.6% and 66.07% respectively, achieving 86.8% accuracy with only 3.24 timesteps and even outperforming full-timestep inference by mitigating prediction drift.",
+     "authors": [
+      "Yongqi Ding",
+      "Rui Zhang",
+      "Hanpu Deng",
+      "Lin Zuo"
+     ],
+     "categories": [
+      "cs.AI"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.18185",
+     "pdf_url": "https://arxiv.org/pdf/2612.18185",
+     "published": "2026-12-14",
+     "summary": "The authors propose the Convergence-Aware Temporal Exit framework for spiking neural networks, which integrates temporal prediction consistency with spatial confidence to reduce average inference timesteps by 67.6 percent and energy consumption by 66.07 percent on CIFAR10-DVS.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.18783",
+     "title": "Machine-learned molecular dynamics on a photonic processor",
+     "abstract": "Machine-learned interatomic potentials give near-quantum accuracy in molecular dynamics, but every femtosecond time step requires a full network evaluation, which limits the accessible timescales. Photonic processors promise fast and energy-efficient matrix products, yet it is unknown whether simulations, in which every output becomes the next input, tolerate their analog errors, and what speed-up can potentially be expected. Here we run molecular dynamics with neural-network potentials evaluated on one of the first commercially available photonic processors, for proton transfer in a water cluster, lithium diffusion in a solid electrolyte and a ring-closing reaction. Networks distilled from foundation models into the operations of the photonic processor reproduce the structure, dynamics and free energies of the same networks on a CPU, mostly within statistical noise. We show that the precision of current photonic hardware meets the error tolerance of molecular dynamics, for a global descriptor once the few products amplified by the chain rule stay on the CPU. The time per call of the photonic processor already meets the requirement for a speed-up, and we determine the throughput at which future photonic processors that evaluate the whole network would accelerate atomistic simulations, several-fold for single networks and by more than an order of magnitude for committees of networks.",
+     "authors": [
+      "Pascal Friederich"
+     ],
+     "categories": [
+      "physics.comp-ph",
+      "cond-mat.mtrl-sci",
+      "cs.ET",
+      "cs.LG",
+      "physics.chem-ph"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.18783",
+     "pdf_url": "https://arxiv.org/pdf/2612.18783",
+     "published": "2026-12-14",
+     "summary": "The authors demonstrate machine-learned molecular dynamics using a photonic processor for atomistic simulations, showing that current photonic hardware precision meets error tolerances while reproducing CPU-level structures, dynamics, and free energies.",
+     "announce_type": "cross"
+    },
+    {
+     "id": "2612.18902",
+     "title": "Mobility-Aware Dependent Task Offloading in Edge Computing: A Digital Twin-Assisted Reinforcement Learning Approach",
+     "abstract": "Collaborative edge computing (CEC) has emerged as a promising paradigm, enabling edge nodes to collaborate and execute tasks from end devices. Task offloading is a fundamental problem in CEC that decides when and where tasks are executed upon the arrival of tasks. However, the mobility of users often results in unstable connections, leading to network failures and resource underutilization. Existing works have not adequately addressed joint mobility-aware dependent task offloading and network flow scheduling, resulting in network congestion and suboptimal performance. To address this, we formulate an online joint mobility-aware dependent task offloading and bandwidth allocation problem, to improve the quality of service by reducing task completion time and energy consumption. We introduce a Mobility-aware Digital Twin-assisted Deep Reinforcement Learning (MDT-DRL) algorithm. Our digital twin model equips the reinforcement learning process by providing future states of mobile users, enabling efficient offloading plans for adapting to the mobile CEC system. Experimental results on real-world and synthetic datasets show that MDT-DRL surpasses state-of-the-art baselines on average task completion time and energy consumption.",
+     "authors": [
+      "Xiangchun Chen",
+      "Jiannong Cao",
+      "Yuvraj Sahni",
+      "Mingjin Zhang",
+      "Zhixuan Liang",
+      "Lei Yang"
+     ],
+     "categories": [
+      "cs.DC"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.18902",
+     "pdf_url": "https://arxiv.org/pdf/2612.18902",
+     "published": "2026-12-14",
+     "summary": "The authors introduce a Mobility-aware Digital Twin-assisted Deep Reinforcement Learning algorithm for collaborative edge computing, which improves quality of service by reducing task completion time and energy consumption through anticipated future states of mobile users.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.18893",
+     "title": "Dynamic Task Offloading in Edge Computing Based on Dependency-Aware Reinforcement Learning",
+     "abstract": "Collaborative edge computing (CEC) is an emerging computing paradigm in which edge nodes collaborate to perform tasks from end devices. Task offloading decides when and at which edge node tasks are executed. Most existing studies assume task profiles and network conditions are known in advance, which can hardly adapt to dynamic real-world computation environments. Some learning-based methods use online task offloading without considering task dependency and network flow scheduling, leading to underutilized resources and flow congestion. We study Online Dependent Task Offloading (ODTO) in CEC, jointly optimizing network flow scheduling to optimize quality of service by reducing task completion time and energy consumption. The challenge of ODTO lies in how to offload dependent tasks and schedule network flows in dynamic networks. We model ODTO as the Markov Decision Process (MDP) and propose an Asynchronous Deep Progressive Reinforcement Learning (ADPRL) approach that optimize offloading and bandwidth decisions. We design a novel dependency-aware reward mechanism to address task dependency and dynamic network. Extensive experiments on Alibaba cluster trace dataset and synthetic dataset indicate that our algorithm outperforms heuristic and learning-based methods in average task completion time and energy consumption.",
+     "authors": [
+      "Xiangchun Chen",
+      "Jiannong Cao",
+      "Yuvraj Sahni",
+      "Shan Jiang",
+      "Zhixuan Liang"
+     ],
+     "categories": [
+      "cs.DC"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.18893",
+     "pdf_url": "https://arxiv.org/pdf/2612.18893",
+     "published": "2026-12-14",
+     "summary": "The authors propose an Asynchronous Deep Progressive Reinforcement Learning approach utilizing a dependency-aware reward mechanism to optimize online dependent task offloading and network flow scheduling in collaborative edge computing environments, reducing task completion time and energy consumption.",
+     "announce_type": "new"
+    }
+   ]
+  },
+  {
+   "key": "eess.SY",
+   "title": "eess.SY · Systems and Control",
+   "name": "Systems and Control",
+   "focus": "battery management systems: state-of-charge and state-of-health estimation, degradation modelling and remaining useful life prediction",
+   "lede": "New research presents a physics-informed hybrid framework for online lithium-ion battery state-of-health estimation designed for real-time embedded deployment. The approach combines an unscented Kalman filter with lightweight neural networks to achieve low-latency degradation tracking on microcontrollers.",
+   "papers": [
+    {
+     "id": "2612.17790",
+     "title": "UKF-Enhanced TinyML-based Online SOH Estimation for Li-ion Battery Management",
+     "abstract": "Accurate and deployable Li-ion battery state-of-health (SOH) estimation is critical for safe and reliable operation in electric vehicles and other applications. Conventional model-based methods provide physical interpretability but remain sensitive to modeling assumptions and tuning, whereas many data-driven methods rely on high-dimensional inputs, temporal windows, or additional sensing hardware that limit real-time embedded deployment. This paper proposes a physics-informed hybrid framework for online, minimum-latency SOH estimation that combines unscented Kalman filter (UKF)-based joint state and parameter estimation with lightweight neural networks. The filter extracts structured degradation indicators, namely, estimated capacity and internal resistance from online voltage, current, and temperature measurements. Next, randomized usage profiles from the NASA battery aging dataset are used to compare different feature configurations and neural backbones, and the configuration with the highest accuracy is selected for further experiments. A focused analysis of robustness to multiple full-precision (FP32) training variants is performed, with the best performing variant achieving an RMSE of 0.3484\\%. Furthermore, the effect of post-training quantization on the variants is evaluated, and the results indicate that the accuracy after dynamic-range quantization is preserved. The best quantized variant achieves an RMSE of 0.3540%; therefore, this variant is deployed on the STM32G474RE microcontroller, where the model size reduction is 87.58\\% w.r.t. FP32, and the inference latency is 1.883~ms. These results demonstrate accurate and stable online SOH estimation that can be directly implemented within battery management systems of electric vehicles, electric vertical take-off and landing aircraft, and battery energy storage systems.",
+     "authors": [
+      "Hyungjun Ha",
+      "Aryan Chollera",
+      "Byunghoo Jung"
+     ],
+     "categories": [
+      "eess.SY",
+      "cs.SY"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.17790",
+     "pdf_url": "https://arxiv.org/pdf/2612.17790",
+     "published": "2026-12-14",
+     "summary": "The authors propose a physics-informed hybrid framework combining an unscented Kalman filter and lightweight neural networks for online lithium-ion battery state-of-health estimation, finding that the best full-precision variant achieves an root mean square error of 0.3484% and dynamic-range quantization preserves accuracy at 0.3540% for microcontroller deployment.",
+     "announce_type": "new"
+    }
+   ]
+  }
+ ],
+ "sent": true
+}
