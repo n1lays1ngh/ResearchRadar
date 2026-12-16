@@ -1,0 +1,243 @@
+{
+ "date": "2026-12-16",
+ "issued": "2026-12-16T16:44:58.370927+00:00",
+ "total": 829,
+ "sections": [
+  {
+   "key": "cs.CL",
+   "title": "cs.CL · Computation and Language",
+   "name": "Computation and Language",
+   "focus": "conversational AI, dialogue systems, LLM agents and retrieval-augmented generation",
+   "lede": "Recent research addresses core challenges in conversational AI, dialogue systems, and language model agents by introducing novel frameworks for memory foraging, self-evolving counseling agents, stateful analytics environments, grounded entity memory, and continual agentic self-distillation. These studies demonstrate significant performance and efficiency gains across long-horizon dialogues, financial alpha mining, and speech recognition tasks.",
+   "papers": [
+    {
+     "id": "2612.23512",
+     "title": "MemForage: Learning to Forage in Structured Memory via Reinforcement Learning",
+     "abstract": "Question answering over long-horizon dialogues is inherently challenging, as it demands tracking information accumulated across thousands of conversational turns. External memory architectures have emerged as the predominant approach to augmenting LLMs, yet they face critical limitations: compression-based memory discards retrieval-critical context, fixed single-turn access policies cannot adapt to question complexity, and sparse terminal rewards provide no per-step feedback to distinguish productive retrieval actions from redundant ones. We observe that the fundamental abstraction for long-horizon memory utilization is not a fixed retrieval workflow driven by LLMs, but an adaptive exploration process in which an autonomous agent iteratively queries memory and decides when gathered evidence is sufficient. We propose MemForage, an end-to-end agent for long-horizon dialogue QA trained through reinforcement learning to learn adaptive multi-turn foraging strategies over structured memory. MemForage couples a hierarchical episodic memory that preserves conversations without destructive compression, a multi-turn adaptive foraging agent whose search depth adjusts to question complexity, and a reward shaping mechanism comprising an abstention penalty, a redundancy penalty, and a consolidation bonus that provides fine-grained credit assignment. Our 7B-parameter MemForage achieves state-of-the-art performance on the LoCoMo benchmark, improving 4.84 F1 and 2.76 accuracy points over the strongest baseline, with the learned strategies transferring zero-shot to LongMemEval. Our work establishes a new paradigm for adaptive memory utilization in long-horizon dialogues.",
+     "authors": [
+      "Naen Xu",
+      "Wanqing Cui",
+      "Yibo Hu",
+      "Shixin Hong",
+      "Hengyu An",
+      "Meiguang Jin",
+      "Junfeng Ma",
+      "Chunyi Zhou",
+      "Yuyuan Li",
+      "Tianyu Du"
+     ],
+     "categories": [
+      "cs.CL",
+      "cs.AI"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.23512",
+     "pdf_url": "https://arxiv.org/pdf/2612.23512",
+     "published": "2026-12-16",
+     "summary": "The authors introduce MemForage, an end-to-end reinforcement learning agent for long-horizon dialogue question answering that uses hierarchical episodic memory and adaptive foraging strategies, achieving state-of-the-art results on the LoCoMo benchmark with improvements of 4.84 F1 and 2.76 accuracy points.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.23032",
+     "title": "Self-Evolving LLM Counseling Agents with Auditable Human-in-the-Loop Control",
+     "abstract": "Large language model (LLM) agents in client-facing services should improve without regressing on what already works, yet frequent revisions and shifting evaluation criteria make changes hard to trace. This paper presents a controlled self-evolution loop for LLM counseling agents and applies it to five employment counselors of a Korean artificial intelligence (AI) service. In each cycle, an AI coding assistant drafts revised counselor instructions; simulated clients converse with baseline and revised versions; a blind LLM judge, supplemented by code checks in later runs, scores the dialogues; and the revision is promoted automatically only if it passes decision rules stated before each run. Changes were tested singly, combined, then bundled into redesigns. Human reviewers set the direction of revisions and read the dialogues, and release is reserved for management. Forty-two runs, with the main comparisons re-judged under one rubric by judges from two vendors, address four research questions. (1) Instruction form mattered: situational rule sentences reduced the failures they targeted, the same knowledge given as lists did not measurably change them, and restructuring mainly reduced input length. (2) Narrow rules removed or reduced specific risky behaviors, most clearly unanswered eligibility questions. (3) Human reading revealed an echo habit that the rubric itself had rewarded. (4) Within the loop, the gains depended on how rules were combined and on the judge. On ten held-out scenarios with a protocol fixed in advance, loop-selected versions outscored production versions in all three counselor-model and judge conditions. The results suggest that counseling agents can evolve largely automatically while remaining auditable and under human control, provided that promotions are required to hold across judges.",
+     "authors": [
+      "Joongho Ahn",
+      "Moonsoo Kim"
+     ],
+     "categories": [
+      "cs.HC",
+      "cs.CL",
+      "cs.CY"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.23032",
+     "pdf_url": "https://arxiv.org/pdf/2612.23032",
+     "published": "2026-12-16",
+     "summary": "The authors present a controlled self-evolution loop for LLM counseling agents evaluated across forty-two runs on five employment counselors, finding that instruction forms, narrow rules, and human-in-the-loop oversight significantly impact agent behavior and target specific failures.",
+     "announce_type": "cross"
+    },
+    {
+     "id": "2612.24641",
+     "title": "SEA: Stateful Execution Environment for Conversational Big Data Analytics",
+     "abstract": "Large language model (LLM) agents are increasingly applied to data analytics, but existing systems often treat each user request independently, leading to inefficiency and fragmented multi-turn interactions. We argue that effective agents must operate within environments that encode the inherent structure of the domain. In the case of conversational big data analytics, this structure follows a predictable workflow - from data discovery to subsetting, analysis, and presentation. This reframes the agent's role from complex, open-ended planning to a more tractable task: strategically selecting where to resume a structured process to maximize state reuse. To this end, we introduce the Stateful Execution Environment (SEA), a framework that models this workflow as a directed acyclic graph and separates high-latency data subsetting from low-latency insight generation. A dual-representation state model enables the LLM-based planner to reason over lightweight symbolic summaries while execution operates over full computational artifacts. On the new GloboMart benchmark for conversational analytics, SEA achieves over 95% planner accuracy, 84% end-to-end correctness, and a 36% reduction in latency for follow-up queries. Our results highlight a general design principle: structuring environments with workflow priors can make LLM agents more efficient, reliable, and transparent. Code: https://github.com/ajayanilkumar/SEA-Stateful-Execution-Environment-for-Conversational-Big-Data-Analytics . Data: https://huggingface.co/datasets/ajay-anil-kumar/Globo-Mart",
+     "authors": [
+      "Rohit Kumar",
+      "Ajay Anil Kumar"
+     ],
+     "categories": [
+      "cs.AI",
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.24641",
+     "pdf_url": "https://arxiv.org/pdf/2612.24641",
+     "published": "2026-12-16",
+     "summary": "The authors introduce the Stateful Execution Environment framework, which models conversational big data analytics workflows as directed acyclic graphs using a dual-representation state model, achieving over 95 percent planner accuracy, 84 percent end-to-end correctness, and a 36 percent reduction in follow-up query latency on the GloboMart benchmark.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.23471",
+     "title": "Note to Self: Grounded Entity Memory for Conversational ASR",
+     "abstract": "Human listeners adapt to a conversation's recurring vocabulary as a call unfolds; ASR systems do not. Conversational ASR is open-world: useful entities are unknown in advance and new ones emerge mid-call. Existing text biasing assumes a pre-specified vocabulary or trusted history within a bounded window, while feeding back a recognizer's own transcripts propagates errors and degrades recognition. We introduce open-vocabulary hypothesis-written memory (HWM), a grounded entity store in the shared text-audio embedding space of a frozen speech-LLM recognizer. HWM writes entities from its own ASR hypotheses as soft tokens; a lightweight retrieval head queries the store with projected audio and injects matching entries to guide decoding. No preknown vocabulary or ground truth is needed, and one mechanism serves both batch and chunk-streaming inference. Because retrieval is keyed by sound, memory adapts the frozen recognizer to the call's vocabulary, with acoustic queries offering suggestive tolerance to spoken variation. On TRADE, HWM achieves lower WER point estimates than the no-context floor in every evaluated cell (p < 0.001 under conversation- or recording-level paired bootstrap across Fisher, AgentCalls, and 15 unseen TEDLIUM talks), yielding 13.1-14.6% relative WER reduction (WERR) in batch and 27.0-29.0% WERR over the streaming floor (recovering 76-84% of the chunking penalty vs. the offline floor) on Fisher, 4.3-6.0% WERR on AgentCalls, and 12.7% batch / 14.6% streaming WERR on clean TEDLIUM. On public frozen Canary-Qwen-2.5B, HWM achieves lower point-estimate WER in all eight evaluated cells (significant in six), retaining roughly half of the read gain on AgentCalls. When one side of a conversation is known, as with a voice agent's turns, a co-trained text adaptor adds further gains.",
+     "authors": [
+      "Shanil Puri",
+      "Woojeong Jin",
+      "Yashish M. Siriwardena",
+      "Cindy Tseng",
+      "Jayadev Billa",
+      "Tanmay Laud",
+      "Mufan Sang",
+      "Shinji Watanabe",
+      "Subhabrata Mukherjee"
+     ],
+     "categories": [
+      "cs.CL",
+      "cs.SD"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.23471",
+     "pdf_url": "https://arxiv.org/pdf/2612.23471",
+     "published": "2026-12-16",
+     "summary": "The authors introduce open-vocabulary hypothesis-written memory for conversational automatic speech recognition, utilizing a grounded entity store in a shared text-audio embedding space that yields relative word error rate reductions ranging between 12.7 and 29.0 percent across evaluated datasets.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.23219",
+     "title": "CoCo-Alpha: Continual Co-Evolving Long-Horizon Agentic On-Policy Self-Distillation for Alpha Mining",
+     "abstract": "Alpha mining aims to discover valuable predictive signals from financial markets, yet the high dimensionality, time-varying volatility, heavy-tailed, and low signal-to-noise ratio of markets make it challenging to find profitable alphas that remain effective beyond the period in which they are discovered. Existing LLM-based methods either orchestrate frozen, typically proprietary LLMs in multi-agent frameworks, accumulating experience in external memory rather than in model weights, or train a single agent with reinforcement learning driven solely by sparse trajectory-level rewards, which provide only coarse credit assignment over long-horizon interactions. We propose CoCo-Alpha, a continual co-evolving framework that formulates alpha mining as a long-horizon agentic task with partially observable Markov decision processes and trains a single LLM agent through interaction with the stock markets. CoCo-Alpha lets the agent analyze and summarize its own agent-market interaction histories into genuine structural alpha-skills and, conditioned on these alpha-skills, serve as its own teacher that provides token-level dense supervision through on-policy self-distillation (OPSD). Jointly optimized with group relative policy optimization (GRPO), the policy and the alpha-skill researcher share parameters and thus co-evolve, while the deployed agent requires no alpha-skill researcher, or external memory. On unseen test seeds in the CSI500 market, CoCo-Alpha-4B, trained from Qwen3-4B-Thinking, achieves an annualized excess return (AER) of 0.582 within the evolution window and retains an AER of 0.407 with an information ratio (IR) of 3.657 out of the window, where all single- and multi-agent baselines driven by frontier LLMs such as Kimi-K3 and DeepSeek-V4-Pro suffer negative AER and IR.",
+     "authors": [
+      "Gaochen Wu",
+      "Yuehan Jin",
+      "Junhui Liu",
+      "Dingbin Huang",
+      "Hengyu Zhang",
+      "Yu Lei",
+      "Min Yang"
+     ],
+     "categories": [
+      "cs.LG",
+      "cs.AI",
+      "cs.CE",
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.23219",
+     "pdf_url": "https://arxiv.org/pdf/2612.23219",
+     "published": "2026-12-16",
+     "summary": "Not stated in the provided text.",
+     "announce_type": "new"
+    }
+   ]
+  },
+  {
+   "key": "cs.LG",
+   "title": "cs.LG · Machine Learning",
+   "name": "Machine Learning",
+   "focus": "energy-efficient and sustainable machine learning: lower compute, carbon and cost",
+   "lede": "Recent research addresses energy-efficient machine learning through architectural unification in 3D human reconstruction and the scaling properties of biological neural networks. These studies demonstrate significant reductions in computational overhead, GPU energy consumption, and network size while maintaining performance standards.",
+   "papers": [
+    {
+     "id": "2612.24195",
+     "title": "UniBody: One Decoder Is Enough for Label-Free Acceleration of SAM 3D Body",
+     "abstract": "Whole-body 3D human mesh recovery pipelines such as SAM~3D~Body have set a strong standard for accurate 3D reconstruction from a single image. Their accelerated successors have aimed at speeding up this reconstruction without sacrificing accuracy. However, they remain architecturally bottlenecked: by decoupling body and hand estimation, these methods encode two high-resolution hand crops per person, decode them separately, and then combine their outputs through heuristic functions. This per-person branching limits not only the throughput, but also the scaling to multi-person scenes. We present UniBody, a unified, single-decoder design that discards the separate hand decoder and heuristic fusion, feeding tokens from one body crop and two low-resolution hand crops directly into the body decoder. UniBody is distilled from Fast SAM~3D~Body on unlabeled images and reads around a third of the vision tokens, while outperforming or matching its teacher within a small pre-defined margin on all metrics and benchmarks. We demonstrate that single-decoder unification enables aggressive token reductions: UniBody runs $1.8\\times$ faster than Fast SAM~3D~Body for one person and $3.1\\times$ for 16 ($8.9\\times$ and $7.5\\times$ faster than SAM~3D~Body). It also needs $2.3\\times$ less GPU energy per frame than its teacher for one person and $3.3\\times$ for 16, exceeding the corresponding speedups, and it processes four people for about the energy that its teacher spends on one. No baseline we evaluate is both more energy-efficient and more accurate.",
+     "authors": [
+      "Dara Varam",
+      "Taraneh Aminosharieh Najafi",
+      "David Atienza"
+     ],
+     "categories": [
+      "cs.CV",
+      "eess.IV"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.24195",
+     "pdf_url": "https://arxiv.org/pdf/2612.24195",
+     "published": "2026-12-16",
+     "summary": "The authors introduce UniBody, a unified single-decoder framework for 3D human mesh recovery that eliminates separate hand decoders and heuristic fusion, achieving a 1.8-fold speedup for one person and a 2.3-fold reduction in GPU energy consumption per frame compared to its teacher model.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.25084",
+     "title": "Pattern Storage and Retrieval in CA3-Inspired Spiking Neural Networks at Reduced Scales",
+     "abstract": "Understanding which features of biological neural circuits are needed for stable memory storage and pattern completion can guide the design of adaptive and energy-efficient artificial neural networks. The hippocampal CA3 region is believed to support associative memory through recurrent excitation, inhibitory regulation, and synaptic plasticity. Although full-scale CA3 models have demonstrated robust cell-assembly formation and retrieval, whether these functions persist in highly reduced networks with severe size and connectivity constraints remains unclear. We investigate associative memory and pattern completion in CA3-inspired spiking neural networks with three cell types, reduced by scale factors of 1:100, 1:1,000 and 1:10,000 and compare them with a full-scale model of 84,053 neurons. We propose a joint optimization of resting activity, firing rates and memory, and use it to tune the network parameters. We evaluate retrieval with a correlation-based reconstruction score. We also report other memory measures precision, recall, and the specificity of recall to the cued assembly. When half of an assembly was cued, the reduced networks completed patterns on held-out random seeds at least as accurately as the full-scale network and almost no cell outside the cued assembly fired. Even when only 30% of the assembly was cued, recall stayed accurate, failing only in cases of severe pattern degradation or insufficient training. One recall in the reduced networks required 51 to 904 times fewer synaptic operations than in the full-scale network, in which most synaptic operations were due to background activity and interneuron types not included in the reduced networks. These results indicate that core CA3-like associative-memory properties can persist under strong structural and activity constraints and motivate compact, biologically grounded approaches to neuromorphic memory.",
+     "authors": [
+      "Ribka Tiruneh",
+      "Joseph A. Kilgore",
+      "Gina C. Adam"
+     ],
+     "categories": [
+      "cs.NE",
+      "cs.AI",
+      "cs.LG",
+      "eess.SP"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.25084",
+     "pdf_url": "https://arxiv.org/pdf/2612.25084",
+     "published": "2026-12-16",
+     "summary": "The authors investigate associative memory and pattern completion in CA3-inspired spiking neural networks reduced by scale factors up to 1:10,000, finding that these compressed networks complete patterns at least as accurately as full-scale models when properly tuned.",
+     "announce_type": "cross"
+    }
+   ]
+  },
+  {
+   "key": "eess.SY",
+   "title": "eess.SY · Systems and Control",
+   "name": "Systems and Control",
+   "focus": "battery management systems: state-of-charge and state-of-health estimation, degradation modelling and remaining useful life prediction",
+   "lede": "Recent research addresses two key challenges in battery technology: predicting lithium-ion cell lifetimes across diverse conditions and improving atomistic simulations of reactive electrode-electrolyte interfaces. These studies introduce scalable machine learning frameworks that enhance both early degradation assessment and the modeling of complex electrochemical environments.",
+   "papers": [
+    {
+     "id": "2612.23565",
+     "title": "Context-aware battery lifetime prediction across heterogeneous aging scenarios",
+     "abstract": "Accurate early prediction of lithium-ion battery lifetime is essential for accelerating cell development yet remains challenging across heterogeneous aging conditions. Variations in battery chemistry, operating temperature, and voltage window affect how early electrochemical signals relate to cycle life, making it difficult for existing data-driven models to simultaneously achieve high accuracy, low-data stability and computational scalability. Here, we present MetaLife, a context-aware framework that encodes these physical and operational conditions as metadata, with explicit residual correction to a base estimator built from early degradation spectra and statistical priors. This framework enables a robust prediction across diverse battery conditions with improved accuracy and efficiency. Validated on 707 cells from eight public datasets across multiple prediction scenarios, MetaLife achieves an overall MAPE of 14.9%, outperforming the state-of-the-art model (16.1%) with stronger low-data stability. Furthermore, metadata encoding scales input features linearly with training cells rather than quadratically as in the existing models, cutting the training time from hours to a minute. This scalability makes pooled pretraining across hundreds of cells practical, effectively reducing prediction error when transferring to new battery systems with limited training data and cycles. Overall, MetaLife establishes an accurate, scalable foundation for early lifetime assessment, lowering experimental burdens across emerging battery technologies.",
+     "authors": [
+      "Peiheng Lai",
+      "Chenhang Zheng",
+      "Hao Wu",
+      "Hao Cheng",
+      "Mingyu Luo",
+      "Ting Wang",
+      "Bing Li",
+      "Viktor Korzhikov-Vlakh",
+      "Xiaohe Song",
+      "Kay Chen Tan",
+      "Minggang Zeng",
+      "Ming Yang"
+     ],
+     "categories": [
+      "physics.comp-ph",
+      "cond-mat.mtrl-sci"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.23565",
+     "pdf_url": "https://arxiv.org/pdf/2612.23565",
+     "published": "2026-12-16",
+     "summary": "The authors introduce MetaLife, a context-aware framework for early lithium-ion battery lifetime prediction that encodes physical and operational metadata, achieving an overall mean absolute percentage error of 14.9% while significantly reducing training times.",
+     "announce_type": "cross"
+    },
+    {
+     "id": "2612.23832",
+     "title": "FACTO-ACKS2: A charge-density-informed machine learning interatomic potential for reactive electrode-electrolyte interfaces",
+     "abstract": "Machine learning interatomic potentials (MLIPs) have substantially advanced atomistic simulations of bulk materials, yet their application to lithium-ion battery solid-electrolyte interfaces (SEIs) remains challenging. Electrochemical reactions involve charge transfer, interfacial polarization, and variable ionic charge states, thus demanding an explicitly long-range electrostatic interaction formulation, whereas existing electrostatic MLIPs rely either on arbitrary partial-charge partitioning or on latent charges without self-consistent charge equilibration. Here we introduce FACTO-ACKS2, a charge-density-informed framework that couples a local equivariant FACTO model with our proposed core-valence Atom-Condensed Kohn-Sham DFT Approximated to Second Order (ACKS2) nonlocal self-consistent electrostatic module. The framework is trained end-to-end against smeared reciprocal-space charge densities together with total energies and atomic forces, without requiring partition-derived atomic charge labels. We further construct a dataset containing more than 124 thousand interfacial configurations for metallic Li, lithiated graphite, and lithiated silicon anodes, paired with electrolyte formulations covering 3 common lithium salts, 20 primary electrolyte solvents, and 20 additives. Extensive evaluations demonstrate that FACTO-ACKS2 not only achieves high accuracy within explored formulation spaces, but also generalizes robustly across long-timescale reactive trajectories, large-size interfacial systems, and even solvent and additive molecules unseen in our training set. Overall, by integrating reciprocal-space charge density, energy, and force supervision, FACTO-ACKS2 enables predictive, first-principles-accurate simulations of complex electrochemical interfaces while maintaining explicit electronic fidelity.",
+     "authors": [
+      "Taiping Hu",
+      "Runze Liu",
+      "Li Fu",
+      "Chang Han",
+      "Siyuan Liu",
+      "Tianze Zheng",
+      "Sheng Gong",
+      "Bin Jin",
+      "Xinyan Wang",
+      "Wen Yan",
+      "Kuang Yu",
+      "Shenzhen Xu"
+     ],
+     "categories": [
+      "cond-mat.mtrl-sci"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.23832",
+     "pdf_url": "https://arxiv.org/pdf/2612.23832",
+     "published": "2026-12-16",
+     "summary": "Researchers present FACTO-ACKS2, a charge-density-informed machine learning interatomic potential framework that couples a local equivariant model with a nonlocal self-consistent electrostatic module, enabling robust simulations of reactive electrode-electrolyte interfaces without partition-derived atomic charge labels.",
+     "announce_type": "new"
+    }
+   ]
+  }
+ ],
+ "sent": true
+}
