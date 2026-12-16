@@ -1,0 +1,237 @@
+{
+ "date": "2026-12-15",
+ "issued": "2026-12-16T01:56:41.624581+00:00",
+ "total": 1516,
+ "sections": [
+  {
+   "key": "cs.CL",
+   "title": "cs.CL · Computation and Language",
+   "name": "Computation and Language",
+   "focus": "conversational AI, dialogue systems, LLM agents and retrieval-augmented generation",
+   "lede": "Recent research addresses core challenges in conversational artificial intelligence and autonomous systems, ranging from memory erasure and multi-agent governance to mental state inference and tool acquisition. These studies introduce novel frameworks to improve system reliability, safety, and performance across complex long-term interactions.",
+   "papers": [
+    {
+     "id": "2612.21492",
+     "title": "Uproot: Black-Box Discovery of Re-Derivation Routes for Fact Forgetting in LLM Agent Memory",
+     "abstract": "Long-term memory is now standard for LLM agents, but current systems cannot reliably erase requested facts. Deleting records that explicitly state a target fact fails because memory stores redundant, inferentially connected information: removed values can still be deduced from leftover related memories. We frame forgetting a fact as cutting every derivation route that reconstructs it, so the smallest deletion cutting them all is a minimum hitting set over those routes. We introduce Uproot, a black-box forgetting framework that discovers hidden inference pathways without pre-defined dependency schemas: it masks memory subsets, uses an adversarial LLM to test fact recoverability, isolates minimal derivation routes, deletes the smallest set blocking all routes, and re-probes until the tested adversary can no longer recover the target, flagging the requests it cannot resolve. We build a benchmark labelling every fact with all its derivation routes and optimal deletion set, evaluate Uproot on a retrieval-faithful vector-store simulation, replicate it on a live agent archival server, and audit native deletion on two knowledge-graph backends. First, the tradeoff between deletion completeness and minimal collateral damage is an artefact of using retrieval relevance as a proxy for logical entailment: greedy deletion by retrieval rank achieves comparable erasure rates but destroys a protected record on nearly one request in four, while Uproot matches completeness and destroys only one protected record. Second, native deletion on the two graph backends we tested left the data in graph storage, so retrieval audits falsely report success while target facts remain accessible via raw database queries. We conclude that redundant inferential links, not retrieval limits, break standard memory deletion, and that erasure should be validated by reconstructability testing rather than retrieval audits.",
+     "authors": [
+      "Muhammad Salman Al Farisi",
+      "Tian Huat Tan"
+     ],
+     "categories": [
+      "cs.AI",
+      "cs.CL",
+      "cs.CR",
+      "cs.LG"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.21492",
+     "pdf_url": "https://arxiv.org/pdf/2612.21492",
+     "published": "2026-12-15",
+     "summary": "The authors introduce Uproot, a black-box framework for fact forgetting in large language model agent memory, and find that it matches deletion completeness while destroying significantly fewer protected records than retrieval-based greedy deletion.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.21999",
+     "title": "A Second Opinion for Memory: Label-Free Error Stratification and Selective Repair for Long-Term Conversational Agents",
+     "abstract": "Long-term conversational agents answer from external memory through a single retrieve-and-generate pass that can fail silently. On LoCoMo, a structured-memory baseline matching full-context accuracy still answers over a quarter of questions incorrectly, while common introspective signals do not distinguish errors from successes. We present DGMA, Decorrelation-Gated Memory Access, a selective repair layer built on a simple criterion: a label-free check is informative only when its outcome differs between right and wrong answers. DGMA reads one frozen store through structured facts, dialogue windows, and whole sessions, representations with different failure modes. Agreement between the two most decorrelated readings stratifies LoCoMo error from 14.5% under agreement to 70.9% under joint failure. DGMA locks agreed answers and applies verified rescue, arbitration, or retry to the rest, without training or memory writes. Without label-informed trigger selection, DGMA raises LoCoMo from 72.6 to 80.3 at 22.6k tokens per question: $+1.8$ from reader stabilization and $+5.9$ from the gated layer. After label-informed pruning, it reaches 80.5 at 15.5k tokens, below the estimated 20k full-context cost, exceeds published results under the same protocol, and transfers unchanged to LongMemEval for a 5.8-point gain. The layer also improves six other memory readers with unchanged constants. In contrast, all tested label-free memory-editing operators lose 3.5-3.9 points at full scale because added content displaces useful retrieved facts. These results locate safe label-free adaptation in how memory is read, not in what it stores.",
+     "authors": [
+      "Xiaotang Shang",
+      "Hongbo Wang",
+      "Yuanhao Li",
+      "Ping Wang"
+     ],
+     "categories": [
+      "cs.CL",
+      "cs.AI"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.21999",
+     "pdf_url": "https://arxiv.org/pdf/2612.21999",
+     "published": "2026-12-15",
+     "summary": "The authors present Decorrelation-Gated Memory Access, a selective repair layer for conversational agents, reporting that agreement between decorrelated readings effectively stratifies errors and improves accuracy without requiring model training or memory writes.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.19277",
+     "title": "Restorative Swarming: Decomposing Behavioral Rehabilitation in LLM Agent Networks",
+     "abstract": "As LLM agents increasingly operate in multi-agent settings with limited oversight and no single point of control, adversarial agents that violate community norms or infringe on shared infrastructure create a governance problem. Disciplinary responses such as blocking require direct control over the rogue that the intervener may lack. We propose restorative swarming, in which a coordinated swarm of benevolent agents pressures a rogue with cooperative actions and reflective messages. To ask how any shift is maintained, we apply a phased protocol centered on a withdrawal phase, crossed with a memory-clearing manipulation (a laboratory diagnostic that wipes the rogue's context at withdrawal). Together they distinguish three operational patterns: (1) cooperation that rebuilds from an empty context; (2) cooperation held by the retained context; and (3) compliance that collapses as soon as pressure lifts. The distinction rests on interventions on the rogue's context, not on a classifier's judgment. In a Prisoner's Dilemma giving game with Llama-3.3-70B agents and three adversarial personas (mild, committed, ideological), an effect appears only near full swarm coverage of the rogue's neighbors. The committed rogue is drawn into cooperation (0.91 while swarming), but the gain is context-held: it persists when memory is retained (0.97), even after the swarm is replaced by neutral agents (0.92), yet collapses when memory is cleared (0.01). The mild rogue rebuilds cooperation after a context wipe (0.99) while its neighbors keep cooperating, but falls to 0.55 when they are replaced by neutral agents, so its persistence reflects reciprocity. The ideological rogue resists every tested channel. Since the memory-retained mild and committed rogues are indistinguishable by cooperation rate alone, a network needs diagnostics beyond observed cooperation to know which governance response is viable.",
+     "authors": [
+      "Lamogha Chiazor",
+      "Jasmina Gajcin",
+      "Elizabeth Daly"
+     ],
+     "categories": [
+      "cs.AI",
+      "cs.CL",
+      "cs.MA"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.19277",
+     "pdf_url": "https://arxiv.org/pdf/2612.19277",
+     "published": "2026-12-15",
+     "summary": "The authors propose restorative swarming to govern adversarial large language model agents in multi-agent networks, finding that cooperative pressure can successfully shift rogue behavior through mechanisms that depend on context retention.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.22303",
+     "title": "MIND: A Naturalistic Corpus of Longitudinal Dialogues for Mental State Inference about Non-Ideal Agents",
+     "abstract": "As interactions between humans and large language models (LLMs) expand into domains like mental health support, accurately modeling human minds becomes essential. However, existing LLM benchmarks reward consistent and normative answers. Optimizing for these pulls models' assumptions toward rational choice theory. Real people are non-ideal agents, especially in hot states such as a psychological crisis: what they say about their own minds is shaped by self-presentation and often revised later. We introduce MIND (Mental-state Inference in Naturalistic Dialogues), a framework and corpus derived from longitudinal mental health support dialogues, designed to assess empathic accuracy in applied theory of mind (ToM). MIND scores a model's inferences about a client's thoughts, wants and feelings against the client's own later account. Across 24 LLMs from five families, the best model correctly answers 62% of items. While newer models are significantly better at utilizing context that supports the answer, they remain almost equally vulnerable to being misled by refuting evidence, calling for model training and evaluation that reward epistemic vigilance. Self-distillation on MIND raises a 9B model's accuracy from 44% to 70% and its vigilance above every model evaluated, without hurting the quality of its responses.",
+     "authors": [
+      "Ziyi Zhu",
+      "Thomas D. Hull",
+      "Caitlin A. Stamatis",
+      "Saki Shinoda",
+      "Daniel R. Cahn"
+     ],
+     "categories": [
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.22303",
+     "pdf_url": "https://arxiv.org/pdf/2612.22303",
+     "published": "2026-12-15",
+     "summary": "The authors introduce the MIND framework and corpus to assess empathic accuracy in applied theory of mind for non-ideal agents, reporting that self-distillation significantly improves a smaller model's accuracy and epistemic vigilance.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.22756",
+     "title": "ActiveTool Discovery and Retrieval for LLM Agents: From Relevance toExecution",
+     "abstract": "LLM agents discover tools in large catalogs such as Model Context Protocol (MCP) servers and Agent Skills, where the capabilities needed for execution may be semantically distant from the task description. We study active tool discovery as an acquisition-control problem, separating which capability to seek (target selection) from how to express the retrieval query (query rendering). We identify the Prerequisite Exposure-Selection Gap: when shown the inferred frontier of unmet prerequisites, LLMs given discretion select an on-frontier capability in at most 20% of decisions across the evaluated model families and reasoning-effort settings. Explicit instruction raises this rate to 77% in the main policy comparison. We formulate Execution-Grounded Capability Acquisition (EGCA), in which evolving execution dependencies determine which capability an agent seeks next. ToolDerive implements EGCA by reasoning backward from the goal when typed execution stalls, identifying an unmet input requirement and retrieving a tool that can supply it without a precompiled dependency graph. At fixed execution states and with identical query rendering, execution-derived targets recover more missing tools from reference routes than matched alternatives. In a prespecified intervention, shifting target selection from an LLM given prerequisite information to the dependency model raises PlanBench-XL task completion from 8.3% to 56.7%. In full-system evaluations with a 20-retrieval cap and the official scorer, ToolDerive solves 70.7% of tasks versus 17.3% for BRIA and 13.3% for MCP-Zero. On MCP-Atlas, it reaches 79.7% mean claim coverage versus 40.1% for BRIA and 54.7% for MCP-Zero.",
+     "authors": [
+      "Mohammad Asadolahi",
+      "Amirfarhad Farhadi",
+      "Azadeh Zamanifar",
+      "Touraj BaniRostam",
+      "Samira Talebi"
+     ],
+     "categories": [
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.22756",
+     "pdf_url": "https://arxiv.org/pdf/2612.22756",
+     "published": "2026-12-15",
+     "summary": "The authors formulate Execution-Grounded Capability Acquisition to improve active tool discovery for large language model agents, finding that shifting target selection to a dependency model substantially increases task completion rates on PlanBench-XL.",
+     "announce_type": "new"
+    }
+   ]
+  },
+  {
+   "key": "cs.LG",
+   "title": "cs.LG · Machine Learning",
+   "name": "Machine Learning",
+   "focus": "energy-efficient and sustainable machine learning: lower compute, carbon and cost",
+   "lede": "Recent research addresses energy and carbon efficiency in machine learning systems, spanning dynamic inference on consumer hardware and carbon-aware data centre routing. These studies introduce novel frameworks to curtail computational overhead and resource consumption across edge devices and cloud infrastructures.",
+   "papers": [
+    {
+     "id": "2612.19911",
+     "title": "CG-DIS: Confidence-Gated Dynamic Inference for Energy-Efficient Large Language Models on Consumer Laptops",
+     "abstract": "Consumer laptops can now keep a small and a large language model resident on one GPU, but answering every request with the large model costs 4.6 times more energy. Routers that pick the model from the prompt barely help: across five benchmarks they gain less than 0.6 points over random routing, because for two models of the same family the prompt says little about which model is needed. We present CG-DIS, a confidence-gated dynamic inference system that lets the small model answer first and escalates only when its probability for its own answer falls below a calibrated gate, with no router model and no extra memory. We prove that at a fixed escalation budget only the ranking of the gate signal matters, give a two-measurement energy model that predicts the measured saving to within one point, and replace brittle temperature thresholds with a battery- and thermal-aware controller with hysteresis. In a prospective test on an RTX 5060 laptop with Qwen2.5-1.5B and -7B, on 4,000 questions unseen during calibration and with GPU energy measured through NVML, CG-DIS keeps 60.3% of requests on the small model, cuts energy by 40.8% and answers 45% faster for 2.9 points of accuracy. It is 2.4-3.6 points more accurate than prompt routers, including RouteLLM-BERT ($p<10^{-6}$), and spends 43 J per additional correct answer against 61-79 J.",
+     "authors": [
+      "Sghir Abderrahman",
+      "Anouar Imel",
+      "Fuad Al-Yarimi",
+      "Muhammad Uzair",
+      "Muhammad Adil",
+      "Ali Khan",
+      "Izhar Ahmed Khan"
+     ],
+     "categories": [
+      "cs.LG",
+      "cs.AR",
+      "cs.CL",
+      "cs.PF"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.19911",
+     "pdf_url": "https://arxiv.org/pdf/2612.19911",
+     "published": "2026-12-15",
+     "summary": "The authors introduce CG-DIS, a confidence-gated dynamic inference system for large language models on consumer laptops that routes requests based on output probabilities, reducing energy consumption by 40.8 percent while maintaining competitive accuracy.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.19040",
+     "title": "Carbon-Aware Multi-Tier Quality Adaptation in LLM Routing on Heterogeneous Data Centres",
+     "abstract": "The energy demand of modern cloud services, particularly those involving generative AI, continues to escalate rapidly, contributing significantly to the carbon footprint of computing infrastructure. Strategies for carbon-aware computing must address services constrained to specific locations due to latency, privacy, or hardware limitations, where traditional batch scheduling or geographical load balancing are infeasible. We propose incorporating multiple service quality tiers and heterogeneous hardware configurations to minimize emissions while meeting quality of responses (QoR) constraints. We formalize the optimization problem as a mixed-integer linear program (MILP) that determines optimal resource provisioning and request allocation across tiers and instance types, explicitly accounting for temporal variations in grid carbon intensity. The MILP reduces emissions by exploiting temporal fluctuations in grid carbon intensity and hardware heterogeneity across instance types. Through simulations of a large-scale LLM inference service using diverse request traces and carbon intensity data from multiple regions, we demonstrate that this framework yields up to 25% additional emissions savings than an equivalent deployment restricted to homogeneous hardware.",
+     "authors": [
+      "Kouider Chadli",
+      "Goetz Botterweck",
+      "Takfarinas Saber"
+     ],
+     "categories": [
+      "cs.NI",
+      "cs.DC"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.19040",
+     "pdf_url": "https://arxiv.org/pdf/2612.19040",
+     "published": "2026-12-15",
+     "summary": "Researchers propose a mixed-integer linear programming framework for carbon-aware LLM routing in heterogeneous data centres, demonstrating up to 25 percent additional emissions savings by exploiting temporal carbon intensity fluctuations and hardware diversity.",
+     "announce_type": "cross"
+    },
+    {
+     "id": "2612.21580",
+     "title": "Build on Recall: Query-reusable Just-in-Time Construction for On-Device Agent Memory",
+     "abstract": "Agent memory is a key component of modern agentic systems. Existing agent memory typically involves three parts: memory construction, retrieval, and answer generation. Among them, memory construction often relies on multiple LLM calls to organize memory histories, introducing substantial time and token overhead. While this design can leverage powerful serving models to maintain high-quality long-term memories, it becomes costly when deployed on-device. On edge devices, token computation directly translates into repeated forward passes on local accelerators such as NPUs, increasing energy consumption and occupying limited system resources. To address these issues, we propose a just-in-time construction framework for agent memory. Instead of eagerly constructing memories when they are written into the memory store, we store raw memory regions with zero LLM cost to preserve the original information. Memory construction is performed on demand only after the query triggers memory regions, and the constructed long-term memory is retained for future reuse. This design exploits the locality and reusability of memory access. In addition, we introduce a prefix-aligned construction-answering pipeline that decouples answering and memory construction, and moves construction out of the end-to-end critical path. By organizing the contexts of the two LLM calls with a shared prefix, the construction task can reuse the KV cache generated during answering, substantially reducing its prefill computation cost and user-visible latency. Experiments across six datasets from three long-term memory benchmarks demonstrate that our approach generalizes across diverse workloads and scales, substantially reducing construction cost and response latency while maintaining strong answer accuracy.",
+     "authors": [
+      "Kuai Yu",
+      "Shengwen Liang"
+     ],
+     "categories": [
+      "cs.AI",
+      "cs.LG"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.21580",
+     "pdf_url": "https://arxiv.org/pdf/2612.21580",
+     "published": "2026-12-15",
+     "summary": "The authors present a just-in-time construction framework for on-device agent memory that stores raw regions with zero LLM cost and constructs long-term memory on demand, thereby reducing computational overhead on edge hardware.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.22795",
+     "title": "BEP: Enforcing Energy Budgets for Individual Sessions in Adaptive Video Streaming",
+     "abstract": "Delivering high quality of experience (QoE) within a limited energy budget is challenging for adaptive bitrate (ABR) streaming. However, fixed energy weights cannot directly constrain individual session consumption under varying network conditions. We propose Budget Enforcement via Projection (BEP), which preserves the BOLA bitrate proposal, estimates the energy required for the remaining video, and adaptively allocates surplus energy to constrain each bitrate decision. Experiments on network traces demonstrate that BEP meets a 3.50 Wh budget in 92.9% of sessions, compared with 73.6% for weighted BOLA, while achieving comparable QoE. At a relative budget of 90% of BOLA energy, BEP improves adherence from 96.3% to 96.9% and QoE from 1.556 to 1.584 over uniform allocation with a safety margin of 0.90. Under the same relative budget, It achieves 96.6% adherence on smartphone power model. These results demonstrate the value of adaptive allocation for controlling energy consumption at the session level.",
+     "authors": [
+      "Yikang Qiao",
+      "Desen Zha",
+      "Jianye Zeng",
+      "Junchen Liu",
+      "Duan Huang"
+     ],
+     "categories": [
+      "cs.CV"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.22795",
+     "pdf_url": "https://arxiv.org/pdf/2612.22795",
+     "published": "2026-12-15",
+     "summary": "Researchers introduce Budget Enforcement via Projection to constrain energy consumption in adaptive video streaming sessions, successfully meeting a 3.50 Wh budget in 92.9 percent of sessions while preserving user quality of experience.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.20673",
+     "title": "Scalable Environment for Parallel Population-Based Optimization",
+     "abstract": "We present a scalable programming environment for parallel population-based single-objective optimization. The environment enables developers to transform sequential solvers into parallel implementations with minimal code modifications or develop new parallel solvers from scratch. It combines coarse-grained parallelism across CPU threads and distributed processes with fine-grained GPU acceleration for asynchronous evaluation of candidate solutions. The population is partitioned into subpopulations, further divided into smaller chunks. Each subpopulation is assigned to a CPU thread that generates candidate solutions and submits them to the GPU for asynchronous evaluation in chunks. For distributed execution, the environment supports exchanging information about the best solutions across computing nodes. It also enables independent optimization runs to execute in parallel, facilitating algorithm evaluation and development. The environment is evaluated using differential evolution and its variants, jDE and L-SHADE, on the Weierstrass function and the CEC'17 and CEC'13 LSGO benchmark suites. Experimental results show that parallel execution substantially increases evaluation throughput while reducing runtime and energy consumption, thereby improving optimization performance. The best hybrid CPU--GPU configuration achieved a speedup of 685.4$\\times$ with four GPUs and reduced energy consumption by 99.7% with two GPUs, relative to single-threaded CPU execution. Compared with EvoX and EvoTorch, the environment demonstrates promising scalability in CPU-thread-based execution and competitive performance in GPU-accelerated optimization.",
+     "authors": [
+      "Borko Bo\\v{s}kovi\\'c",
+      "Bla\\v{z} P\\v{s}eni\\v{c}nik",
+      "Jan Popi\\v{c}",
+      "Alja\\v{z} Brest",
+      "Janez Brest"
+     ],
+     "categories": [
+      "cs.DC",
+      "cs.NE"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.20673",
+     "pdf_url": "https://arxiv.org/pdf/2612.20673",
+     "published": "2026-12-15",
+     "summary": "The authors present a scalable programming environment for parallel population-based optimization combining CPU threading and GPU acceleration, achieving a 685.4-fold speedup and a 99.7 percent reduction in energy consumption relative to single-threaded execution.",
+     "announce_type": "new"
+    }
+   ]
+  },
+  {
+   "key": "eess.SY",
+   "title": "eess.SY · Systems and Control",
+   "name": "Systems and Control",
+   "focus": "battery management systems: state-of-charge and state-of-health estimation, degradation modelling and remaining useful life prediction",
+   "lede": "",
+   "papers": []
+  }
+ ],
+ "sent": true
+}
