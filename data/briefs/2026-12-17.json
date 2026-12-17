@@ -1,0 +1,181 @@
+{
+ "date": "2026-12-17",
+ "issued": "2026-12-17T12:27:20.936353+00:00",
+ "total": 751,
+ "sections": [
+  {
+   "key": "cs.CL",
+   "title": "cs.CL · Computation and Language",
+   "name": "Computation and Language",
+   "focus": "conversational AI, dialogue systems, LLM agents and retrieval-augmented generation",
+   "lede": "Recent computational research addresses core challenges in conversational AI and dialogue systems, focusing on calibration, reward modeling, response strategies, retrieval filtering, and emotion recognition. These studies investigate how agentic frameworks and language models can be optimized for complex, high-stakes domains.",
+   "papers": [
+    {
+     "id": "2612.25160",
+     "title": "Calibrating Agentic LLMs for Clinical Prediction",
+     "abstract": "Agentic Large Language Models (LLMs) show great promise in clinical prediction using real-world clinical data. While recent studies have primarily examined their discrimination performance, their calibration performance (that is, whether predicted probabilities accurately reflect absolute clinical risk) remains largely unknown. This gap limits their use in high-stakes medical settings, where well-calibrated risk estimates are essential for guiding treatment and prevention decision-making. In this work, we provide conditional theoretical analyses of how agentic LLM architectures, task knowledge, and tool use affect calibration performance in clinical prediction. Motivated by these analyses, we propose $C^2$Align, a Calibrated and Clinically Aligned framework, to optimize calibration while maintaining or even improving discrimination. $C^2$Align aligns two complementary agent branches: an ensemble of task-homogeneous LLM agents and a set of clinical task-inspired LLM agents. This alignment is achieved through a novel discrimination- and calibration-aware loss that encourages clinically meaningful agreement while controlling probabilistic miscalibration. We evaluate this framework on four clinical prediction benchmarks (spanning prognostic prediction and disease diagnosis tasks) using diverse LLMs, agent architectures, and calibration methods over both MIMIC-III and MIMIC-IV datasets, and on an external in-hospital mortality cohort from an independent hospital (TJH). Extensive experiments, supported by theoretical motivation under assumptions, demonstrate that $C^2$Align improves calibration while maintaining or enhancing discrimination. Our work provides a theoretical, methodological, and benchmark reference for developing well-calibrated agentic LLMs for trustworthy clinical prediction.",
+     "authors": [
+      "Zheqi Lv",
+      "Fuying Ding",
+      "Meihan Wei",
+      "Haoyang Li",
+      "Christos Faloutsos",
+      "Fei Wang",
+      "Chengxi Zang"
+     ],
+     "categories": [
+      "cs.AI",
+      "cs.CE",
+      "cs.CL",
+      "cs.LG",
+      "cs.MA",
+      "cs.MM"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.25160",
+     "pdf_url": "https://arxiv.org/pdf/2612.25160",
+     "published": "2026-12-17",
+     "summary": "The authors propose C2Align, a framework to optimize the calibration and discrimination of agentic large language models in clinical prediction using a discrimination- and calibration-aware loss.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.25436",
+     "title": "Hindsight Process Reward Modeling for Reinforcement Learning of Multi-turn LLM Agents",
+     "abstract": "Process reward models (PRMs) are commonly employed to provide step-level rewards for training multi-turn LLM agents with reinforcement learning (RL). In this work, we show that process rewards are more effective for RL when labeled in hindsight by observing the full trajectory, including how it unfolds after the current step. However, prior PRM approaches observe only part of the trajectory or read it in the reverse direction, creating a mismatch between how the trajectory is observed when assigning labels and how the PRM reads it, which makes it hard to leverage such labels effectively. To address this, we propose the Hindsight Process Reward Model (HPRM), which resolves this mismatch efficiently by letting the scoring token at each step read the entire trajectory as the labeler does within a single forward pass via a modified attention mask. Across various agentic domains and model backbones, HPRM improves label prediction over other PRM approaches, provides a more effective reward signal for RL, and is more robust to reward overoptimization.",
+     "authors": [
+      "Woogyeol Jin",
+      "Juyong Lee",
+      "Zhiyuan He",
+      "Yuqing Yang",
+      "Kimin Lee"
+     ],
+     "categories": [
+      "cs.LG",
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.25436",
+     "pdf_url": "https://arxiv.org/pdf/2612.25436",
+     "published": "2026-12-17",
+     "summary": "The authors introduce the Hindsight Process Reward Model, which resolves training observation mismatches by allowing scoring tokens to read entire trajectories in a single forward pass, improving multi-turn agent reinforcement learning.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.26537",
+     "title": "Knowing How to Respond: Response-Strategy Alignment and LLM-as-a-Judge Reliability",
+     "abstract": "Conversational assistants continually decide what to say as well as how to respond: whether to answer directly, ask for clarification, gather missing information, offer a conditional answer, or decline. Choosing appropriately among these strategies is important, particularly when requests are ambiguous or incomplete. Yet we know little about whether assistants adapt their response strategy to what a user needs. Auditing this behaviour at scale often depends on LLM judges, so it is equally important to understand whether they can reliably recognise and evaluate such strategies. Using 536 Chatbot Arena conversations annotated by multiple LLM judges, 112 of them also rated by humans, we examine whether assistants choose response strategies appropriate to the clarity and completeness of users' requests, and whether LLM judges provide a reliable basis for auditing those choices. We find substantial limitations in LLM-based evaluation. Even on conversations filtered for agreement among LLM judges, human respondents agree only unreliably on response types ($\\alpha$ = 0.16-0.29). More importantly, LLM judges and humans apply non-directness differently, even when given the same definition: humans label 46.8% of responses as non-direct, whereas individual judges label only 5-8%. Most of this disagreement concerns conditional responses, which LLM judges almost always label as direct. Assistants also frequently answer directly when non-direct strategies are recommended. LLM annotations suggest that this mismatch is concentrated among under-specified queries, but human annotations do not support that conclusion. For such queries, non-direct responses are associated with higher reply quality, with no comparable advantage for well-specified requests. These findings highlight both the importance of choosing appropriate response strategies and the limitations of LLM judges for auditing those choices.",
+     "authors": [
+      "David van Kuijk",
+      "Albert Gatt",
+      "Pinar Yolum"
+     ],
+     "categories": [
+      "cs.CL",
+      "cs.AI",
+      "cs.IR"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.26537",
+     "pdf_url": "https://arxiv.org/pdf/2612.26537",
+     "published": "2026-12-17",
+     "summary": "The authors evaluate response-strategy alignment in conversational assistants and find substantial limitations in LLM-based evaluation, noting that human annotators and LLM judges apply non-directness criteria differently.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.25581",
+     "title": "Sentence Filtering for Adaptive Retrieval-Augmented Generation in Multi-Hop Question Answering",
+     "abstract": "Adaptive Retrieval-Augmented Generation (RAG) systems such as Self-aware Knowledge Retrieval (SeaKR) typically retrieve passages iteratively based on the Large Language Model (LLM)'s internal uncertainty, but use the full retrieved passages as external context without filtering irrelevant content which can reduce answer generation quality. In this work, we examine how sentence-level filtering methods applied to retrieved passages affect answer generation in uncertainty-based adaptive RAG for multi-hop question answering. We compare two filtering approaches: within-passage sentence filtering (WPSF), which filters sentences within each retrieved passage independently and passes all filtered passages to the LLM, and cross-passage sentence filtering (CPSF), which selects the most relevant sentences globally across all retrieved passages and passes a single fused passage to the LLM. Preliminary results on the HotpotQA and 2WikiMultiHopQA multi-hop question answering datasets show that WPSF is significantly more effective than CPSF, yet neither differs significantly from the unfiltered baseline (SeaKR). A qualitative analysis indicates that the results depend largely on how filtering is integrated into SeaKR: the filtered text is not kept for later reasoning steps, which leads to repeated searches and early stops, and CPSF, by selecting a fixed number of sentences across all passages, can leave out the sentence needed for the answer.",
+     "authors": [
+      "Omala Koralage",
+      "Damiano Spina"
+     ],
+     "categories": [
+      "cs.IR",
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.25581",
+     "pdf_url": "https://arxiv.org/pdf/2612.25581",
+     "published": "2026-12-17",
+     "summary": "The authors examine sentence-level filtering methods in adaptive retrieval-augmented generation for multi-hop question answering, finding that within-passage filtering is more effective than cross-passage filtering while neither significantly outperforms the unfiltered baseline.",
+     "announce_type": "cross"
+    },
+    {
+     "id": "2612.25920",
+     "title": "Generative vs. Embedding-Based Emotion Recognition in Dialogue: The Role of Symbolic Multimodal Cues",
+     "abstract": "Emotion recognition in conversation (ERC) requires inferring affect that is often implicit, context-dependent, and unevenly distributed across classes. Large language model (LLM) approaches enrich transcripts with history, emotion interpretations, and retrieved demonstrations, but it remains unclear whether voice and face still help once text is enriched. We study this question on IEMOCAP and MELD under two formulations. In the generative setting, we add verbalised facial Action Units and prosodic descriptors to a strong LLM pipeline and test focal loss. In the discriminative setting, we propose ProCL, a parameter-efficient Prototype-guided Contrastive Learning framework combining Qwen3-Embedding-8B, low-rank adaptation, a class-balanced memory bank, supervised contrastive learning, and multiple HDBSCAN prototypes per emotion. Experiments show that context is the dominant signal and that multimodal gains depend on the formulation: visual cues help IEMOCAP generation most, whereas audio cues are more reliable for ProCL. ProCL achieves 70.98 accuracy and 70.85 weighted F1 on IEMOCAP, outperforming five discriminative baselines while training only 15M parameters, 17.2% of the 87.29M used by the generative reference. Code is available at https://anonymous.4open.science/r/procl-erc-212E/.",
+     "authors": [
+      "Prajwal Vijay Kajare",
+      "Vivek Sapkal",
+      "Priyanshu Priya",
+      "Bikash Santra",
+      "Asif Ekbal"
+     ],
+     "categories": [
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.25920",
+     "pdf_url": "https://arxiv.org/pdf/2612.25920",
+     "published": "2026-12-17",
+     "summary": "The authors investigate generative and embedding-based emotion recognition in dialogue using symbolic multimodal cues, demonstrating that a parameter-efficient contrastive learning framework called ProCL outperforms multiple discriminative baselines on the IEMOCAP dataset.",
+     "announce_type": "new"
+    }
+   ]
+  },
+  {
+   "key": "cs.LG",
+   "title": "cs.LG · Machine Learning",
+   "name": "Machine Learning",
+   "focus": "energy-efficient and sustainable machine learning: lower compute, carbon and cost",
+   "lede": "Recent research addresses energy-constrained optimization in complex technological systems, presenting novel reinforcement learning frameworks for unmanned aerial vehicle trajectory planning and Open RAN management. These approaches successfully balance operational performance and resource efficiency across distinct application domains.",
+   "papers": [
+    {
+     "id": "2612.25228",
+     "title": "Energy-Constrained 3D UAV Trajectory Optimization over Multi-Access Channels via Penalty Barrier Hybrid Action Deep RL",
+     "abstract": "This paper aims to optimize the trajectory of a UAV for timely data collection from sensor groups randomly scattered across a designated area. The UAV collects data from each sensor group over a multiple access channel (MAC). It starts from and returns to the data center, navigating in three-dimensional (3D) space. The goal is to minimize the age of information (AoI) while accounting for the UAV's energy consumption. To achieve this, the UAV interacts with its environment to efficiently prioritize sensor groups, selecting the optimal sequence of visits and its subsequent locations. The problem is formulated as a constrained Markov decision process (CMDP) that incorporates states, hybrid actions (both discrete and continuous), transition probabilities, and rewards reflecting both utility and energy costs. Given the complexity of the problem and the uncertainty in transition probabilities, the framework employs a deep reinforcement learning (DRL) approach utilizing a penalty-based policy gradient optimization. Specifically, we propose a novel penalty barrier-based hybrid action policy optimization (PBHPO) policy with hybrid action spaces and a penalty-based optimization strategy. This scheme is also enhanced by $k$-means sensor grouping. This work significantly improves the efficiency of UAV-assisted data collection systems by integrating multi-access communication techniques with cutting-edge DRL algorithms, ensuring timely delivery of critical information in IoT applications.",
+     "authors": [
+      "G\\\"ulfem Akp{\\i}nar",
+      "Elif Tu\\u{g}\\c{c}e Ceran",
+      "Melda Yuksel"
+     ],
+     "categories": [
+      "eess.SY",
+      "cs.IT",
+      "cs.LG",
+      "cs.SY",
+      "math.IT"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.25228",
+     "pdf_url": "https://arxiv.org/pdf/2612.25228",
+     "published": "2026-12-17",
+     "summary": "The authors propose a penalty barrier-based hybrid action policy optimization framework combined with k-means sensor grouping to minimize the age of information while accounting for energy consumption in UAV-assisted data collection.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.25260",
+     "title": "Learning to Coexist: Asymmetrically Constrained Multi-Agent Reinforcement Learning for Conflicting Applications in Open RAN",
+     "abstract": "In Open RAN, energy saving and load balancing operate as separate applications with different objectives and control time scales. Their actions are coupled through cell loads, so independently selected control decisions can conflict and de grade service. Our analysis shows that myopic control can cause persistent conflict even when service-feasible operation is possible, and that load observations alone are insufficient to predict the service impact of cell deactivation. To account for these interactions while preserving the applications' distinct objectives, we formulate coexistence as an asymmetrically constrained Markov game: load balancing penalizes service degradation in its reward, whereas energy saving minimizes energy consumption subject to a service constraint. We propose ACCORD, a decentralized multi-agent reinforcement learning method in which each application learns from measured network effects using its own observations and critics and acts at its respective control time scale, without exchanging control configurations. Simulations show that ACCORD achieves greater energy saving than rule-based and partially learned alternatives while satisfying the nominal service requirement, with performance comparable to a centralized controller. Energy-saving and load-balancing agents paired across separate training runs also achieve performance comparable to jointly trained pairs after recalibration and validation.",
+     "authors": [
+      "Yeonseo Jeong",
+      "Wonhyeok Ko",
+      "Songnam Hong"
+     ],
+     "categories": [
+      "cs.NI",
+      "cs.LG"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.25260",
+     "pdf_url": "https://arxiv.org/pdf/2612.25260",
+     "published": "2026-12-17",
+     "summary": "The authors introduce ACCORD, a decentralized multi-agent reinforcement learning method that enables energy-saving and load-balancing applications in Open RAN to coexist and achieve greater energy savings while satisfying service requirements.",
+     "announce_type": "cross"
+    }
+   ]
+  },
+  {
+   "key": "eess.SY",
+   "title": "eess.SY · Systems and Control",
+   "name": "Systems and Control",
+   "focus": "battery management systems: state-of-charge and state-of-health estimation, degradation modelling and remaining useful life prediction",
+   "lede": "",
+   "papers": []
+  }
+ ],
+ "sent": true
+}
