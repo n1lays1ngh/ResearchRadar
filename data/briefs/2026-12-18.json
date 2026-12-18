@@ -1,0 +1,273 @@
+{
+ "date": "2026-12-18",
+ "issued": "2026-12-18T12:01:55.106152+00:00",
+ "total": 847,
+ "sections": [
+  {
+   "key": "cs.CL",
+   "title": "cs.CL · Computation and Language",
+   "name": "Computation and Language",
+   "focus": "conversational AI, dialogue systems, LLM agents and retrieval-augmented generation",
+   "lede": "Recent research addresses core challenges in conversational AI and dialogue systems, focusing on memory interventions, internal versus external competence delegation, weight-space programming, multi-turn agent control, and efficient context scheduling. These studies provide empirical evaluations and architectural frameworks to enhance the reliability and efficiency of large language model agents.",
+   "papers": [
+    {
+     "id": "2612.28207",
+     "title": "Keeping a Public Story Straight: Memory Interventions for LLM Agents in AIWolf",
+     "abstract": "Agents in multi-agent dialogue must maintain a consistent public account of their own actions and observations to avoid being perceived as unreliable or deceptive. In nine-player AIWolf, a natural-language social-deduction game, we study public-account inconsistency, a later public statement or action incompatible with the same speaker's earlier account without correction. Across 24 games played by the official baseline agent, 20 clear inconsistencies were found, audited by a large language model (LLM) and confirmed by author review. In matched 24-game arms, we deploy a static warning, engine-rendered verbatim self-history, and a private model-written structured scratchpad to all nine players under identical model and runtime controls. The scratchpad has the lowest inconsistency count of 16.",
+     "authors": [
+      "Seungjae Ryan Lee"
+     ],
+     "categories": [
+      "cs.CL",
+      "cs.AI",
+      "cs.LG",
+      "cs.MA"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.28207",
+     "pdf_url": "https://arxiv.org/pdf/2612.28207",
+     "published": "2026-12-18",
+     "summary": "The authors study public-account inconsistency in the nine-player social-deduction game AIWolf, identifying 20 clear inconsistencies across 24 baseline games and finding that a private model-written structured scratchpad achieves the lowest inconsistency count of 16 among tested interventions.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.28109",
+     "title": "Theory of Agent: The Science of Internalization and Externalization for LLM-based Agents",
+     "abstract": "A large language model (LLM) agent is a model coupled to a harness: parametric weights that hold knowledge and reasoning ability, wrapped in an external apparatus of memory, tools, and orchestration through which the model perceives and acts. Progress has come from stronger models and richer harnesses, but the design decision that governs an agent's behavior is where competence should live: which knowledge, skills, and control to internalize into the model's parameters, and which to externalize onto the surrounding harness. These decisions determine whether an agent is reliable, efficient, and able to keep improving. We study this problem through the Theory of Agent (ToA), which views an LLM agent not as a task executor but as an epistemic decision-maker that, at every step, either reasons over what it already holds or acts on the world to obtain what it does not. These are the run-time faces of internalization and externalization. We review this axis across five chapters. Foundations sets up the decision of answering from internal knowledge versus reaching outside, and what separates a good version of that decision from a wasteful one. Learning examines how training places competence on either side of the boundary. Aligning treats calibration as the connecting thread across cognitive boundaries, efficiency, humans, environments, and other agents. Evolving studies how agents revise both sides of the boundary over time. Evaluation reinterprets metrics and benchmarks by the epistemic effort they expose, arguing for measuring the boundary decision rather than task completion alone. We conclude with the open problems that follow once internalization and externalization are treated as the governing axis of agent design.",
+     "authors": [
+      "Zihao Cheng",
+      "Yixia Li",
+      "Shengbin Yue",
+      "Yuheng Lu",
+      "Yuli Qiu",
+      "Yanzhi Tian",
+      "Haohuinan Zhang",
+      "Cheng Qian",
+      "Hongru Wang",
+      "Guanhua Chen",
+      "Zeming Liu",
+      "Yuhang Guo",
+      "Zhongyu Wei",
+      "Ke Gu",
+      "Liang Li",
+      "Jeff Z. Pan",
+      "Amos Storkey",
+      "Yunhong Wang",
+      "Haifeng Wang"
+     ],
+     "categories": [
+      "cs.CL",
+      "cs.AI",
+      "cs.MA"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.28109",
+     "pdf_url": "https://arxiv.org/pdf/2612.28109",
+     "published": "2026-12-18",
+     "summary": "The authors introduce the Theory of Agent framework, examining how large language model agents divide knowledge, skills, and control between internal parameters and an external harness across five conceptual chapters.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.27474",
+     "title": "Tool Use and Reasoning are Key to Weight Space Programming with Open-Weight LLMs",
+     "abstract": "Recent research has added another skill to the list of Large Language Model (LLM) capabilities: Weight-space programming (WSP). WSP describes the act of an LLM directly reading, editing, and writing the weights of neural networks. This new paradigm opens new options in the field of deep learning. While frontier models have demonstrated WSP capabilities across multiple applications, a broad assessment of open-weight models on WSP is still missing. Our experiments entail network understanding, repairing, and writing tasks and cover 14 open-weight models with sizes between 30B and 550B parameters. We find no model that performs well across all evaluated WSP tasks. Besides some models that stand out for individual tasks, we find two key points that are essential to WSP capabilities in Large Language Model (LLM): 1. Offloading parts of the evaluation process to external tools substantially improves performance. 2. Large Language Model (LLM) finetuned for reasoning can achieve strong results, especially given a large token budget, often by performing extensive intermediate calculations.",
+     "authors": [
+      "Martin Kr\\\"uger",
+      "David Exler",
+      "Markus Reischl",
+      "Mark Schutera"
+     ],
+     "categories": [
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.27474",
+     "pdf_url": "https://arxiv.org/pdf/2612.27474",
+     "published": "2026-12-18",
+     "summary": "The authors evaluate 14 open-weight models ranging from 30B to 550B parameters on weight-space programming tasks, discovering that offloading evaluation to external tools and employing reasoning-finetuned models with large token budgets are essential for strong performance.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.28456",
+     "title": "When Predicting the Environment Hurts Control: Loss Normalization and Target Alignment in Multi-Turn LLM Agents",
+     "abstract": "Predicting environment observations alongside actions lets multi-turn LLM agents internalize world dynamics without external simulators, yet it can sharply degrade closed-loop control. We show that whether observation supervision helps or hurts control depends on two factors: loss normalization across asymmetric token lengths and target alignment with executed actions. First, sequence-level token pooling weights observations over actions by their length ratio. When action cross-entropy stays unsaturated, inflated near-orthogonal observation gradients can crowd out action updates through AdamW's shared second moments. Second, independently of scalar weights, misaligned or high-surprisal observation targets degrade execution or action legality even after action fitting saturates. In development experiments across ScienceWorld, ALFWorld, and InterCode-SQL, we find that decoupling action and observation averages restores long-observation control and avoids severe reinforcement-learning drift and malformed syntax. Across 1,509 pre-registered sealed tasks, we confirm two key empirical predictions. Pooled loss lowers three-seed ScienceWorld success by 14.05 percentage points, while aligned targets beat same-database mismatches on unseen SQL databases by 4.48 percentage points; three remaining contrasts are non-significant. Our findings suggest that effective joint supervision should pair decoupled token averages with causally aligned observation targets.",
+     "authors": [
+      "Zihang Yu",
+      "Ruitong Liu",
+      "Siyuan Li",
+      "Junyu Lin",
+      "Yuxuan Tian",
+      "Xiaocen Liu",
+      "Lai Wei"
+     ],
+     "categories": [
+      "cs.AI",
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.28456",
+     "pdf_url": "https://arxiv.org/pdf/2612.28456",
+     "published": "2026-12-18",
+     "summary": "The authors investigate how predicting environment observations alongside actions affects multi-turn large language model agents, demonstrating that decoupling action and observation averages and aligning targets prevents degradation in closed-loop control.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.28038",
+     "title": "Mark Now, Sweep Later: Scheduling Context Edits under Prefix Caching in LLM Agents",
+     "abstract": "LLM agents process their full context on each call, and prefix caching makes this affordable: a token behind an unchanged prefix costs 10-50x less than a recomputed one. Agent harnesses still replace old tool results with stubs, but every edit forces the context after it to be recomputed. How often to edit is a hand-set constant, and the evidence conflicts: masking halves a coding agent's cost in one study and raises it in others. No timing rule has yet been compared with the optimal schedule in hindsight on real sessions. Separating marking (what is dead) from sweeping (deciding when to remove them), as CADOC does, makes sweeping a rent-or-buy problem with a changing price. A dead token incurs a cache-read rent at every call, and a sweep pays to recompute everything it retains. We compute the exact optimal schedule in hindsight and propose LazySweep, which sweeps once the rent paid reaches the current price. For full sweeps it is $2(1+\\eta)$-competitive, with $\\eta$ the price's rise within a cycle, and in steady state it loses only to second order. Across 7,215 sessions and seven price ratios, LazySweep always stays within 6.8% of the optimum, whereas a fixed schedule tuned to each ratio is up to 13.5% off, and CADOC's rule costs up to 19.4% more when results die out of order. In five preregistered live runs on SWE-bench Verified, LazySweep solves as many issues as eager masking and overflow-only sweeping to within 2 points, while eager masking pays 1.6-2.3x as much for input.",
+     "authors": [
+      "Haoxuan Jia",
+      "Yingguang Yang",
+      "Yang Liu",
+      "Shang Luo",
+      "Chenhao Wu",
+      "Yangming Li",
+      "Yancheng Chen",
+      "Kefu Xu",
+      "Congjing Ran",
+      "Hao Peng",
+      "Philip S. Yu",
+      "Bin Chong"
+     ],
+     "categories": [
+      "cs.CL",
+      "cs.AI",
+      "cs.DS",
+      "cs.LG"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.28038",
+     "pdf_url": "https://arxiv.org/pdf/2612.28038",
+     "published": "2026-12-18",
+     "summary": "The authors frame context editing under prefix caching as a rent-or-buy problem and propose LazySweep, a scheduling method that stays within 6.8% of the optimal hindsight schedule across 7,215 sessions.",
+     "announce_type": "new"
+    }
+   ]
+  },
+  {
+   "key": "cs.LG",
+   "title": "cs.LG · Machine Learning",
+   "name": "Machine Learning",
+   "focus": "energy-efficient and sustainable machine learning: lower compute, carbon and cost",
+   "lede": "Recent research addresses energy and computational bottlenecks in machine learning through novel spiking architectures, lightweight decompilation pipelines, and edge-acceleration controllers. These methods demonstrate significant reductions in resource consumption while maintaining competitive performance across diverse hardware platforms.",
+   "papers": [
+    {
+     "id": "2612.28168",
+     "title": "Spike-guided Distillation Enables Energy-Efficient Multimodal Reasoning",
+     "abstract": "Artificial intelligence has achieved remarkable progress in multimodal understanding through large Vision-Language Models (VLMs), which map visual and linguistic concepts into shared, continuous semantic spaces. However, the immense computational cost of the dense, synchronous matrix multiplications underlying these models fundamentally restricts their deployment in real-time, resource-constrained environments. By contrast, biological nervous systems process complex sensory streams with exceptional energy efficiency using sparse, event-driven temporal spikes. While Spiking Neural Networks (SNNs) replicate this biological efficiency, bridging the representational gap between the continuous, high-dimensional embeddings of modern VLMs and the discrete temporal dynamics of SNNs remains a formidable scientific challenge. Here, we introduce SpikeVLM, an end-to-end spike-guided knowledge distillation framework that translates continuous multimodal representations into a compact, event-driven spiking architecture. By stabilizing temporal spiking dynamics across hierarchical layers and explicitly aligning temporally aggregated spike tokens with the visual and linguistic manifolds of a teacher model, our framework enables SNNs to achieve complex, cross-modal reasoning. Evaluated across diverse static and neuromorphic benchmarks, SpikeVLM retains up to 92.5% of the continuous model's reasoning performance while operating entirely on sparse synaptic events. This structural shift requires only 4.6% of the original model parameters and reduces energy consumption by 84.3%, providing a scalable pathway for integrating highly capable, energy-efficient neuromorphic perception into embodied AI and edge robotics.",
+     "authors": [
+      "Zinan Liu",
+      "Soumyaratna Debnath",
+      "Zhaolin Men",
+      "Lin Wang"
+     ],
+     "categories": [
+      "cs.CV",
+      "cs.LG",
+      "cs.NE"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.28168",
+     "pdf_url": "https://arxiv.org/pdf/2612.28168",
+     "published": "2026-12-18",
+     "summary": "The authors introduce SpikeVLM, an end-to-end spike-guided knowledge distillation framework that translates vision-language models into an event-driven spiking architecture, retaining up to 92.5% of the continuous model's reasoning performance while operating entirely on sparse synaptic events.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.27649",
+     "title": "Energy-Efficient LLM-Based Decompilation via a Two-Stage Pipeline on Constrained Hardware",
+     "abstract": "Recent advances in large language models (LLMs) have enabled substantial progress in decompiling binary executables. Yet, current approaches remain highly resource-intensive and mainly target single-function programs. In this work, we present a lightweight two-stage decompilation pipeline designed to operate on constrained hardware while extending LLM-based decompilation to multi-function programs. We construct a new dataset of synthetic yet structurally diverse C programs and their corresponding assembly code, generated using two distinct LLMs to enforce a deliberate distributional shift between the training and testing data. Our system relies on a fine-tuned 7B-parameter model for primary decompilation and a secondary, inference-only 24B-parameter correction model for targeted compilation-error repair, enabling efficient processing under strict memory and compute constraints. To enable a direct comparison with prior work, we adapt the LLM4Decompile framework for multi-function settings by automatically reconstructing unified headers while preserving cross-function dependencies. Experimental evaluations using AST similarity, lexical similarity, compilation rate, and execution similarity show that our method achieves competitive structural and textual fidelity while surpassing LLM4Decompile baselines in compilation and execution success, despite operating on commodity-class hardware. Moreover, we demonstrate that our approach reduces energy consumption by 85% compared to existing refine-based methods, making it highly suitable for sustainable deployment in resource-constrained environments.",
+     "authors": [
+      "Rodolphe Picot",
+      "Ahmad Shahnejat Bushehri",
+      "Felipe Gohring de Magalh\\~aes",
+      "Maroua Ben Atti",
+      "Alejandro Quintero",
+      "Gabriela Nicolescu"
+     ],
+     "categories": [
+      "cs.CR",
+      "cs.LG"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.27649",
+     "pdf_url": "https://arxiv.org/pdf/2612.27649",
+     "published": "2026-12-18",
+     "summary": "The authors present a lightweight two-stage decompilation pipeline using a fine-grained primary model and a correction model, which extends large language model decompilation to multi-function programs on constrained hardware while reducing energy consumption by 85%.",
+     "announce_type": "cross"
+    },
+    {
+     "id": "2612.28671",
+     "title": "SpikeRWKV: Efficient Spatiotemporal Representation Learning with Receptance Weighted Key-Value Modeling for Spiking Vision",
+     "abstract": "Spiking neural networks (SNNs) offer an energy-efficient backbone for event-based vision, where accurate recognition requires both spatial modeling of scene structure and temporal modeling of how events unfold. Spiking Transformers capture global spatial dependencies through self-attention, yet the dense pairwise query-key interactions of self-attention scale quadratically with the number of spatial tokens, ignore spike sparsity, and leave temporal information to the implicit dynamics of spiking neurons. This calls for a spike-compatible framework that couples efficient global spatial aggregation with explicit temporal modeling. To this end, we propose SpikeRWKV, which performs joint spatiotemporal modeling through weighted key-value (WKV) recurrence over binary spikes. Spatially, bidirectional WKV scans along two orthogonal axes aggregate global context with linear complexity. Along time, the Temporal WKV SCAN with learnable decay carries historical spike activity across timesteps in a recurrent state. Selective Spike Gating then introduces channel competition within each head, so that the aggregated responses are selectively transmitted as binary spikes. Experiments show that SpikeRWKV achieves the best accuracy on CIFAR10-DVS and N-Caltech101, matches or exceeds the strongest baselines on CIFAR-10, CIFAR-100, DVS-Gesture and N-CARS, and reaches the best ImageNet-1K accuracy at its $\\sim$16.6M-parameter budget.",
+     "authors": [
+      "Yusen Qiu",
+      "Long Chen",
+      "Jiangrong Shen",
+      "Hongming Xu",
+      "Shuo Yu",
+      "Qi Xu",
+      "Hongwei Ge"
+     ],
+     "categories": [
+      "cs.CV",
+      "cs.AI"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.28671",
+     "pdf_url": "https://arxiv.org/pdf/2612.28671",
+     "published": "2026-12-18",
+     "summary": "The authors propose SpikeRWKV, a spike-compatible framework for spatiotemporal representation learning that performs joint modeling through weighted key-value recurrence over binary spikes, achieving strong accuracy across multiple static and neuromorphic vision benchmarks.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.29444",
+     "title": "Accelerating Video World Models at the Edge via Defect-Adaptive Reanchoring",
+     "abstract": "Video world models require many expensive neural evaluations along their sampling trajectories. Caching skips some of them, but each approximate output alters the subsequent trajectory, and its error is unobservable precisely when the evaluation is skipped. We introduce the Defect-Adaptive Reanchoring Controller (DARC), a training-free method that uses every fresh evaluation twice: as an anchor for predicting complete model outputs, and as feedback on the forecast it replaces. DARC predicts outputs from recent anchors using latent-state and timestep geometry, calibrates this predictor from pre-call forecast errors, and reanchors once accumulated exposure indicates that further prediction is unreliable. It adds no neural evaluation on skipped steps and leaves the native schedule and solver unchanged. Its routing signal tracks the reuse error more closely than those of prior caches (Spearman $\\rho{=}0.95$ against each method's own error, versus at most $0.50$, and $0.61$ against a common error, versus at most $0.36$). Across four world-model families and seven benchmarks, DARC is faster and more energy-efficient than prior caches on every family, reaching 2.4-3.0$\\times$ end-to-end speedup with 59-70\\% lower energy on the edge-class Jetson AGX Thor and up to 3.8$\\times$ across five GPU platforms, with near-reference quality. When all caches are tuned to the same speed, DARC stays closest to the unaccelerated model on all seven benchmarks.",
+     "authors": [
+      "Umair Nawaz",
+      "Ufaq Khan",
+      "Abdelrahman M. Shaker",
+      "Muhammad Haris Khan",
+      "Salman Khan",
+      "Fahad Shahbaz Khan"
+     ],
+     "categories": [
+      "cs.CV",
+      "cs.AI"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.29444",
+     "pdf_url": "https://arxiv.org/pdf/2612.29444",
+     "published": "2026-12-18",
+     "summary": "The authors introduce the Defect-Adaptive Reanchoring Controller (DARC), a training-free method for accelerating video world models that achieves end-to-end speedups and 59 to 70 percent lower energy consumption on edge hardware with near-reference quality.",
+     "announce_type": "new"
+    }
+   ]
+  },
+  {
+   "key": "eess.SY",
+   "title": "eess.SY · Systems and Control",
+   "name": "Systems and Control",
+   "focus": "battery management systems: state-of-charge and state-of-health estimation, degradation modelling and remaining useful life prediction",
+   "lede": "New research presents a multi-timescale thermal Doyle-Fuller-Newman model designed for LiFePO4 4680 cells under dynamic loads. The approach incorporates specific particle-scale processes to improve voltage and temperature prediction accuracy across broad operational time scales.",
+   "papers": [
+    {
+     "id": "2612.28995",
+     "title": "Multi-Timescale Thermal Doyle-Fuller-Newman Model of LiFePO4 4680 Cells for Dynamic Loads from Milliseconds to Hours",
+     "abstract": "Battery-management models are increasingly derived from physics-based models that must hold over the time scales of a dynamic load. We present a multi-timescale thermal Doyle-Fuller-Newman model (MT-TDFN) of a 15 A h LiFePO4/graphite 4680 cell. Four elements, each the continuum form of a particle-scale process, are added to a thermal Doyle-Fuller-Newman model: double layers at both electrodes with a resistive cathode surface film; an exchange current set by the fixed compositions of the two coexisting phases; ten populations of cathode particles that switch between charge and discharge branches and relax over seconds to hours; and a resistive lithiated shell that grows toward the end of a discharge. Identified window by window on 54 h of pulse, rest and titration data, the model has RMS errors of at most 0.17 m$\\Omega$ over the first second after current steps, 0.42 m$\\Omega$ for the 10 s pulse resistance between 27 and 90 % state of charge and 4.4 mV for the rest voltage after titration; the delivered charge at 1C and 2C is within 0.5 %. On a dynamic profile not used for identification the voltage error is 13.4 mV RMS, against 19.1 mV without these elements, and the can-temperature error 0.45 K.",
+     "authors": [
+      "Remus Teodorescu",
+      "Nicolai A. Weinreich",
+      "Muhittin Berke Bilgin",
+      "Wenzel Prochazka",
+      "Franz Pichler"
+     ],
+     "categories": [
+      "physics.chem-ph",
+      "cond-mat.mtrl-sci",
+      "cs.SY",
+      "eess.SY"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.28995",
+     "pdf_url": "https://arxiv.org/pdf/2612.28995",
+     "published": "2026-12-18",
+     "summary": "The authors introduce a multi-timescale thermal Doyle-Fuller-Newman model for a 15 Ah LiFePO4/graphite 4680 cell that incorporates four continuum particle-scale elements, and they report that the identified model achieves low root-mean-square errors for resistance, rest voltage, delivered charge, and dynamic voltage profiles.",
+     "announce_type": "cross"
+    }
+   ]
+  }
+ ],
+ "sent": true
+}
