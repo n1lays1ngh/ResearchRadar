@@ -1,0 +1,353 @@
+{
+ "date": "2026-12-19",
+ "issued": "2026-12-19T11:32:15.664724+00:00",
+ "total": 4664,
+ "kind": "review",
+ "covered": [
+  "2026-12-14",
+  "2026-12-15",
+  "2026-12-16",
+  "2026-12-17",
+  "2026-12-18"
+ ],
+ "sections": [
+  {
+   "key": "cs.CL",
+   "title": "cs.CL · Computation and Language",
+   "name": "Computation and Language",
+   "focus": "conversational AI, dialogue systems, LLM agents and retrieval-augmented generation",
+   "lede": "Recent research addresses core challenges in conversational AI and large language model agents by advancing long-term memory architectures, structured memory foraging, fact erasure methodologies, and multi-agent consistency. These studies introduce novel frameworks designed to improve reasoning, reliability, and human oversight in complex dialogue environments.",
+   "papers": [
+    {
+     "id": "2612.23512",
+     "title": "MemForage: Learning to Forage in Structured Memory via Reinforcement Learning",
+     "abstract": "Question answering over long-horizon dialogues is inherently challenging, as it demands tracking information accumulated across thousands of conversational turns. External memory architectures have emerged as the predominant approach to augmenting LLMs, yet they face critical limitations: compression-based memory discards retrieval-critical context, fixed single-turn access policies cannot adapt to question complexity, and sparse terminal rewards provide no per-step feedback to distinguish productive retrieval actions from redundant ones. We observe that the fundamental abstraction for long-horizon memory utilization is not a fixed retrieval workflow driven by LLMs, but an adaptive exploration process in which an autonomous agent iteratively queries memory and decides when gathered evidence is sufficient. We propose MemForage, an end-to-end agent for long-horizon dialogue QA trained through reinforcement learning to learn adaptive multi-turn foraging strategies over structured memory. MemForage couples a hierarchical episodic memory that preserves conversations without destructive compression, a multi-turn adaptive foraging agent whose search depth adjusts to question complexity, and a reward shaping mechanism comprising an abstention penalty, a redundancy penalty, and a consolidation bonus that provides fine-grained credit assignment. Our 7B-parameter MemForage achieves state-of-the-art performance on the LoCoMo benchmark, improving 4.84 F1 and 2.76 accuracy points over the strongest baseline, with the learned strategies transferring zero-shot to LongMemEval. Our work establishes a new paradigm for adaptive memory utilization in long-horizon dialogues.",
+     "authors": [
+      "Naen Xu",
+      "Wanqing Cui",
+      "Yibo Hu",
+      "Shixin Hong",
+      "Hengyu An",
+      "Meiguang Jin",
+      "Junfeng Ma",
+      "Chunyi Zhou",
+      "Yuyuan Li",
+      "Tianyu Du"
+     ],
+     "categories": [
+      "cs.CL",
+      "cs.AI"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.23512",
+     "pdf_url": "https://arxiv.org/pdf/2612.23512",
+     "published": "2026-12-16",
+     "summary": "The authors introduce MemForage, an end-to-end reinforcement learning agent for long-horizon dialogue question answering that uses hierarchical episodic memory and adaptive foraging strategies, achieving state-of-the-art results on the LoCoMo benchmark with improvements of 4.84 F1 and 2.76 accuracy points.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.21492",
+     "title": "Uproot: Black-Box Discovery of Re-Derivation Routes for Fact Forgetting in LLM Agent Memory",
+     "abstract": "Long-term memory is now standard for LLM agents, but current systems cannot reliably erase requested facts. Deleting records that explicitly state a target fact fails because memory stores redundant, inferentially connected information: removed values can still be deduced from leftover related memories. We frame forgetting a fact as cutting every derivation route that reconstructs it, so the smallest deletion cutting them all is a minimum hitting set over those routes. We introduce Uproot, a black-box forgetting framework that discovers hidden inference pathways without pre-defined dependency schemas: it masks memory subsets, uses an adversarial LLM to test fact recoverability, isolates minimal derivation routes, deletes the smallest set blocking all routes, and re-probes until the tested adversary can no longer recover the target, flagging the requests it cannot resolve. We build a benchmark labelling every fact with all its derivation routes and optimal deletion set, evaluate Uproot on a retrieval-faithful vector-store simulation, replicate it on a live agent archival server, and audit native deletion on two knowledge-graph backends. First, the tradeoff between deletion completeness and minimal collateral damage is an artefact of using retrieval relevance as a proxy for logical entailment: greedy deletion by retrieval rank achieves comparable erasure rates but destroys a protected record on nearly one request in four, while Uproot matches completeness and destroys only one protected record. Second, native deletion on the two graph backends we tested left the data in graph storage, so retrieval audits falsely report success while target facts remain accessible via raw database queries. We conclude that redundant inferential links, not retrieval limits, break standard memory deletion, and that erasure should be validated by reconstructability testing rather than retrieval audits.",
+     "authors": [
+      "Muhammad Salman Al Farisi",
+      "Tian Huat Tan"
+     ],
+     "categories": [
+      "cs.AI",
+      "cs.CL",
+      "cs.CR",
+      "cs.LG"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.21492",
+     "pdf_url": "https://arxiv.org/pdf/2612.21492",
+     "published": "2026-12-15",
+     "summary": "The authors introduce Uproot, a black-box framework for fact forgetting in large language model agent memory, and find that it matches deletion completeness while destroying significantly fewer protected records than retrieval-based greedy deletion.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.28207",
+     "title": "Keeping a Public Story Straight: Memory Interventions for LLM Agents in AIWolf",
+     "abstract": "Agents in multi-agent dialogue must maintain a consistent public account of their own actions and observations to avoid being perceived as unreliable or deceptive. In nine-player AIWolf, a natural-language social-deduction game, we study public-account inconsistency, a later public statement or action incompatible with the same speaker's earlier account without correction. Across 24 games played by the official baseline agent, 20 clear inconsistencies were found, audited by a large language model (LLM) and confirmed by author review. In matched 24-game arms, we deploy a static warning, engine-rendered verbatim self-history, and a private model-written structured scratchpad to all nine players under identical model and runtime controls. The scratchpad has the lowest inconsistency count of 16.",
+     "authors": [
+      "Seungjae Ryan Lee"
+     ],
+     "categories": [
+      "cs.CL",
+      "cs.AI",
+      "cs.LG",
+      "cs.MA"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.28207",
+     "pdf_url": "https://arxiv.org/pdf/2612.28207",
+     "published": "2026-12-18",
+     "summary": "The authors study public-account inconsistency in the nine-player social-deduction game AIWolf, identifying 20 clear inconsistencies across 24 baseline games and finding that a private model-written structured scratchpad achieves the lowest inconsistency count of 16 among tested interventions.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.23032",
+     "title": "Self-Evolving LLM Counseling Agents with Auditable Human-in-the-Loop Control",
+     "abstract": "Large language model (LLM) agents in client-facing services should improve without regressing on what already works, yet frequent revisions and shifting evaluation criteria make changes hard to trace. This paper presents a controlled self-evolution loop for LLM counseling agents and applies it to five employment counselors of a Korean artificial intelligence (AI) service. In each cycle, an AI coding assistant drafts revised counselor instructions; simulated clients converse with baseline and revised versions; a blind LLM judge, supplemented by code checks in later runs, scores the dialogues; and the revision is promoted automatically only if it passes decision rules stated before each run. Changes were tested singly, combined, then bundled into redesigns. Human reviewers set the direction of revisions and read the dialogues, and release is reserved for management. Forty-two runs, with the main comparisons re-judged under one rubric by judges from two vendors, address four research questions. (1) Instruction form mattered: situational rule sentences reduced the failures they targeted, the same knowledge given as lists did not measurably change them, and restructuring mainly reduced input length. (2) Narrow rules removed or reduced specific risky behaviors, most clearly unanswered eligibility questions. (3) Human reading revealed an echo habit that the rubric itself had rewarded. (4) Within the loop, the gains depended on how rules were combined and on the judge. On ten held-out scenarios with a protocol fixed in advance, loop-selected versions outscored production versions in all three counselor-model and judge conditions. The results suggest that counseling agents can evolve largely automatically while remaining auditable and under human control, provided that promotions are required to hold across judges.",
+     "authors": [
+      "Joongho Ahn",
+      "Moonsoo Kim"
+     ],
+     "categories": [
+      "cs.HC",
+      "cs.CL",
+      "cs.CY"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.23032",
+     "pdf_url": "https://arxiv.org/pdf/2612.23032",
+     "published": "2026-12-16",
+     "summary": "The authors present a controlled self-evolution loop for LLM counseling agents evaluated across forty-two runs on five employment counselors, finding that instruction forms, narrow rules, and human-in-the-loop oversight significantly impact agent behavior and target specific failures.",
+     "announce_type": "cross"
+    },
+    {
+     "id": "2612.21999",
+     "title": "A Second Opinion for Memory: Label-Free Error Stratification and Selective Repair for Long-Term Conversational Agents",
+     "abstract": "Long-term conversational agents answer from external memory through a single retrieve-and-generate pass that can fail silently. On LoCoMo, a structured-memory baseline matching full-context accuracy still answers over a quarter of questions incorrectly, while common introspective signals do not distinguish errors from successes. We present DGMA, Decorrelation-Gated Memory Access, a selective repair layer built on a simple criterion: a label-free check is informative only when its outcome differs between right and wrong answers. DGMA reads one frozen store through structured facts, dialogue windows, and whole sessions, representations with different failure modes. Agreement between the two most decorrelated readings stratifies LoCoMo error from 14.5% under agreement to 70.9% under joint failure. DGMA locks agreed answers and applies verified rescue, arbitration, or retry to the rest, without training or memory writes. Without label-informed trigger selection, DGMA raises LoCoMo from 72.6 to 80.3 at 22.6k tokens per question: $+1.8$ from reader stabilization and $+5.9$ from the gated layer. After label-informed pruning, it reaches 80.5 at 15.5k tokens, below the estimated 20k full-context cost, exceeds published results under the same protocol, and transfers unchanged to LongMemEval for a 5.8-point gain. The layer also improves six other memory readers with unchanged constants. In contrast, all tested label-free memory-editing operators lose 3.5-3.9 points at full scale because added content displaces useful retrieved facts. These results locate safe label-free adaptation in how memory is read, not in what it stores.",
+     "authors": [
+      "Xiaotang Shang",
+      "Hongbo Wang",
+      "Yuanhao Li",
+      "Ping Wang"
+     ],
+     "categories": [
+      "cs.CL",
+      "cs.AI"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.21999",
+     "pdf_url": "https://arxiv.org/pdf/2612.21999",
+     "published": "2026-12-15",
+     "summary": "The authors present Decorrelation-Gated Memory Access, a selective repair layer for conversational agents, reporting that agreement between decorrelated readings effectively stratifies errors and improves accuracy without requiring model training or memory writes.",
+     "announce_type": "new"
+    }
+   ]
+  },
+  {
+   "key": "cs.LG",
+   "title": "cs.LG · Machine Learning",
+   "name": "Machine Learning",
+   "focus": "energy-efficient and sustainable machine learning: lower compute, carbon and cost",
+   "lede": "Recent research addresses the escalating energy demands and computational costs of artificial intelligence through innovative hardware-software co-design. These studies introduce specialized frameworks that significantly reduce energy consumption and carbon emissions across diverse machine learning workloads.",
+   "papers": [
+    {
+     "id": "2612.28168",
+     "title": "Spike-guided Distillation Enables Energy-Efficient Multimodal Reasoning",
+     "abstract": "Artificial intelligence has achieved remarkable progress in multimodal understanding through large Vision-Language Models (VLMs), which map visual and linguistic concepts into shared, continuous semantic spaces. However, the immense computational cost of the dense, synchronous matrix multiplications underlying these models fundamentally restricts their deployment in real-time, resource-constrained environments. By contrast, biological nervous systems process complex sensory streams with exceptional energy efficiency using sparse, event-driven temporal spikes. While Spiking Neural Networks (SNNs) replicate this biological efficiency, bridging the representational gap between the continuous, high-dimensional embeddings of modern VLMs and the discrete temporal dynamics of SNNs remains a formidable scientific challenge. Here, we introduce SpikeVLM, an end-to-end spike-guided knowledge distillation framework that translates continuous multimodal representations into a compact, event-driven spiking architecture. By stabilizing temporal spiking dynamics across hierarchical layers and explicitly aligning temporally aggregated spike tokens with the visual and linguistic manifolds of a teacher model, our framework enables SNNs to achieve complex, cross-modal reasoning. Evaluated across diverse static and neuromorphic benchmarks, SpikeVLM retains up to 92.5% of the continuous model's reasoning performance while operating entirely on sparse synaptic events. This structural shift requires only 4.6% of the original model parameters and reduces energy consumption by 84.3%, providing a scalable pathway for integrating highly capable, energy-efficient neuromorphic perception into embodied AI and edge robotics.",
+     "authors": [
+      "Zinan Liu",
+      "Soumyaratna Debnath",
+      "Zhaolin Men",
+      "Lin Wang"
+     ],
+     "categories": [
+      "cs.CV",
+      "cs.LG",
+      "cs.NE"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.28168",
+     "pdf_url": "https://arxiv.org/pdf/2612.28168",
+     "published": "2026-12-18",
+     "summary": "The authors introduce SpikeVLM, an end-to-end spike-guided knowledge distillation framework that translates vision-language models into an event-driven spiking architecture, retaining up to 92.5% of the continuous model's reasoning performance while operating entirely on sparse synaptic events.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.18162",
+     "title": "Energy-Efficient Inference of Multi-Model Workloads on Mixed-Precision Accelerator Systems",
+     "abstract": "Heterogeneous multi-accelerator systems are a promising hardware platform for the concurrent execution of DNNs. They improve system utilization through accelerator-level parallelism and offer flexibility to address diverse network and layer characteristics with specialized logic. This work focuses on a specific form of hardware heterogeneity: the precision of the multiply-accumulate units in each sub-accelerator. Combined with mixed-precision quantization of the DNNs, such mixed-precision accelerators (MPAs) have the potential for a substantial increase in energy efficiency, enabled by fine-grained navigation of the accuracy--energy--latency design space. Although prior work has targeted multi-DNN inference on heterogeneous platforms, mixed-precision quantization remains an overlooked optimization dimension. To this end, we present the first mixed-precision quantization and scheduling framework for multi-DNN workloads on MPAs that holistically considers layer properties and hardware capabilities, as well as the impact of scheduling decisions on the achievable accuracy of each DNN. We evaluate our framework using established simulators and achieve an average (maximum) reduction of the energy-delay product of 26\\% (52\\%) compared to four state-of-the-art baselines across 25 workloads, two MPA designs, and two accuracy thresholds.",
+     "authors": [
+      "Benedikt Dietrich",
+      "Patrick Schmidt",
+      "Konstantinos Balaskas",
+      "Georgios Zervakis",
+      "J\\\"urgen Becker",
+      "J\\\"org Henkel",
+      "Heba Khdr"
+     ],
+     "categories": [
+      "cs.LG"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.18162",
+     "pdf_url": "https://arxiv.org/pdf/2612.18162",
+     "published": "2026-12-14",
+     "summary": "The authors present a mixed-precision quantization and scheduling framework for multi-DNN workloads on mixed-precision accelerators, achieving an average energy-delay product reduction of 26 percent compared to four state-of-the-art baselines across 25 workloads.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.27649",
+     "title": "Energy-Efficient LLM-Based Decompilation via a Two-Stage Pipeline on Constrained Hardware",
+     "abstract": "Recent advances in large language models (LLMs) have enabled substantial progress in decompiling binary executables. Yet, current approaches remain highly resource-intensive and mainly target single-function programs. In this work, we present a lightweight two-stage decompilation pipeline designed to operate on constrained hardware while extending LLM-based decompilation to multi-function programs. We construct a new dataset of synthetic yet structurally diverse C programs and their corresponding assembly code, generated using two distinct LLMs to enforce a deliberate distributional shift between the training and testing data. Our system relies on a fine-tuned 7B-parameter model for primary decompilation and a secondary, inference-only 24B-parameter correction model for targeted compilation-error repair, enabling efficient processing under strict memory and compute constraints. To enable a direct comparison with prior work, we adapt the LLM4Decompile framework for multi-function settings by automatically reconstructing unified headers while preserving cross-function dependencies. Experimental evaluations using AST similarity, lexical similarity, compilation rate, and execution similarity show that our method achieves competitive structural and textual fidelity while surpassing LLM4Decompile baselines in compilation and execution success, despite operating on commodity-class hardware. Moreover, we demonstrate that our approach reduces energy consumption by 85% compared to existing refine-based methods, making it highly suitable for sustainable deployment in resource-constrained environments.",
+     "authors": [
+      "Rodolphe Picot",
+      "Ahmad Shahnejat Bushehri",
+      "Felipe Gohring de Magalh\\~aes",
+      "Maroua Ben Atti",
+      "Alejandro Quintero",
+      "Gabriela Nicolescu"
+     ],
+     "categories": [
+      "cs.CR",
+      "cs.LG"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.27649",
+     "pdf_url": "https://arxiv.org/pdf/2612.27649",
+     "published": "2026-12-18",
+     "summary": "The authors present a lightweight two-stage decompilation pipeline using a fine-grained primary model and a correction model, which extends large language model decompilation to multi-function programs on constrained hardware while reducing energy consumption by 85%.",
+     "announce_type": "cross"
+    },
+    {
+     "id": "2612.19911",
+     "title": "CG-DIS: Confidence-Gated Dynamic Inference for Energy-Efficient Large Language Models on Consumer Laptops",
+     "abstract": "Consumer laptops can now keep a small and a large language model resident on one GPU, but answering every request with the large model costs 4.6 times more energy. Routers that pick the model from the prompt barely help: across five benchmarks they gain less than 0.6 points over random routing, because for two models of the same family the prompt says little about which model is needed. We present CG-DIS, a confidence-gated dynamic inference system that lets the small model answer first and escalates only when its probability for its own answer falls below a calibrated gate, with no router model and no extra memory. We prove that at a fixed escalation budget only the ranking of the gate signal matters, give a two-measurement energy model that predicts the measured saving to within one point, and replace brittle temperature thresholds with a battery- and thermal-aware controller with hysteresis. In a prospective test on an RTX 5060 laptop with Qwen2.5-1.5B and -7B, on 4,000 questions unseen during calibration and with GPU energy measured through NVML, CG-DIS keeps 60.3% of requests on the small model, cuts energy by 40.8% and answers 45% faster for 2.9 points of accuracy. It is 2.4-3.6 points more accurate than prompt routers, including RouteLLM-BERT ($p<10^{-6}$), and spends 43 J per additional correct answer against 61-79 J.",
+     "authors": [
+      "Sghir Abderrahman",
+      "Anouar Imel",
+      "Fuad Al-Yarimi",
+      "Muhammad Uzair",
+      "Muhammad Adil",
+      "Ali Khan",
+      "Izhar Ahmed Khan"
+     ],
+     "categories": [
+      "cs.LG",
+      "cs.AR",
+      "cs.CL",
+      "cs.PF"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.19911",
+     "pdf_url": "https://arxiv.org/pdf/2612.19911",
+     "published": "2026-12-15",
+     "summary": "The authors introduce CG-DIS, a confidence-gated dynamic inference system for large language models on consumer laptops that routes requests based on output probabilities, reducing energy consumption by 40.8 percent while maintaining competitive accuracy.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.19040",
+     "title": "Carbon-Aware Multi-Tier Quality Adaptation in LLM Routing on Heterogeneous Data Centres",
+     "abstract": "The energy demand of modern cloud services, particularly those involving generative AI, continues to escalate rapidly, contributing significantly to the carbon footprint of computing infrastructure. Strategies for carbon-aware computing must address services constrained to specific locations due to latency, privacy, or hardware limitations, where traditional batch scheduling or geographical load balancing are infeasible. We propose incorporating multiple service quality tiers and heterogeneous hardware configurations to minimize emissions while meeting quality of responses (QoR) constraints. We formalize the optimization problem as a mixed-integer linear program (MILP) that determines optimal resource provisioning and request allocation across tiers and instance types, explicitly accounting for temporal variations in grid carbon intensity. The MILP reduces emissions by exploiting temporal fluctuations in grid carbon intensity and hardware heterogeneity across instance types. Through simulations of a large-scale LLM inference service using diverse request traces and carbon intensity data from multiple regions, we demonstrate that this framework yields up to 25% additional emissions savings than an equivalent deployment restricted to homogeneous hardware.",
+     "authors": [
+      "Kouider Chadli",
+      "Goetz Botterweck",
+      "Takfarinas Saber"
+     ],
+     "categories": [
+      "cs.NI",
+      "cs.DC"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.19040",
+     "pdf_url": "https://arxiv.org/pdf/2612.19040",
+     "published": "2026-12-15",
+     "summary": "Researchers propose a mixed-integer linear programming framework for carbon-aware LLM routing in heterogeneous data centres, demonstrating up to 25 percent additional emissions savings by exploiting temporal carbon intensity fluctuations and hardware diversity.",
+     "announce_type": "cross"
+    }
+   ]
+  },
+  {
+   "key": "eess.SY",
+   "title": "eess.SY · Systems and Control",
+   "name": "Systems and Control",
+   "focus": "battery management systems: state-of-charge and state-of-health estimation, degradation modelling and remaining useful life prediction",
+   "lede": "Recent computational research addresses critical bottlenecks in lithium-ion battery management, introducing advanced machine learning and physics-informed models for estimation, lifetime prediction, and atomistic simulation. These developments enhance real-time embedded deployment, cross-scenario generalization, dynamic load fidelity, and reactive interface modeling.",
+   "papers": [
+    {
+     "id": "2612.17790",
+     "title": "UKF-Enhanced TinyML-based Online SOH Estimation for Li-ion Battery Management",
+     "abstract": "Accurate and deployable Li-ion battery state-of-health (SOH) estimation is critical for safe and reliable operation in electric vehicles and other applications. Conventional model-based methods provide physical interpretability but remain sensitive to modeling assumptions and tuning, whereas many data-driven methods rely on high-dimensional inputs, temporal windows, or additional sensing hardware that limit real-time embedded deployment. This paper proposes a physics-informed hybrid framework for online, minimum-latency SOH estimation that combines unscented Kalman filter (UKF)-based joint state and parameter estimation with lightweight neural networks. The filter extracts structured degradation indicators, namely, estimated capacity and internal resistance from online voltage, current, and temperature measurements. Next, randomized usage profiles from the NASA battery aging dataset are used to compare different feature configurations and neural backbones, and the configuration with the highest accuracy is selected for further experiments. A focused analysis of robustness to multiple full-precision (FP32) training variants is performed, with the best performing variant achieving an RMSE of 0.3484\\%. Furthermore, the effect of post-training quantization on the variants is evaluated, and the results indicate that the accuracy after dynamic-range quantization is preserved. The best quantized variant achieves an RMSE of 0.3540%; therefore, this variant is deployed on the STM32G474RE microcontroller, where the model size reduction is 87.58\\% w.r.t. FP32, and the inference latency is 1.883~ms. These results demonstrate accurate and stable online SOH estimation that can be directly implemented within battery management systems of electric vehicles, electric vertical take-off and landing aircraft, and battery energy storage systems.",
+     "authors": [
+      "Hyungjun Ha",
+      "Aryan Chollera",
+      "Byunghoo Jung"
+     ],
+     "categories": [
+      "eess.SY",
+      "cs.SY"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.17790",
+     "pdf_url": "https://arxiv.org/pdf/2612.17790",
+     "published": "2026-12-14",
+     "summary": "The authors propose a physics-informed hybrid framework combining an unscented Kalman filter and lightweight neural networks for online lithium-ion battery state-of-health estimation, finding that the best full-precision variant achieves an root mean square error of 0.3484% and dynamic-range quantization preserves accuracy at 0.3540% for microcontroller deployment.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.23565",
+     "title": "Context-aware battery lifetime prediction across heterogeneous aging scenarios",
+     "abstract": "Accurate early prediction of lithium-ion battery lifetime is essential for accelerating cell development yet remains challenging across heterogeneous aging conditions. Variations in battery chemistry, operating temperature, and voltage window affect how early electrochemical signals relate to cycle life, making it difficult for existing data-driven models to simultaneously achieve high accuracy, low-data stability and computational scalability. Here, we present MetaLife, a context-aware framework that encodes these physical and operational conditions as metadata, with explicit residual correction to a base estimator built from early degradation spectra and statistical priors. This framework enables a robust prediction across diverse battery conditions with improved accuracy and efficiency. Validated on 707 cells from eight public datasets across multiple prediction scenarios, MetaLife achieves an overall MAPE of 14.9%, outperforming the state-of-the-art model (16.1%) with stronger low-data stability. Furthermore, metadata encoding scales input features linearly with training cells rather than quadratically as in the existing models, cutting the training time from hours to a minute. This scalability makes pooled pretraining across hundreds of cells practical, effectively reducing prediction error when transferring to new battery systems with limited training data and cycles. Overall, MetaLife establishes an accurate, scalable foundation for early lifetime assessment, lowering experimental burdens across emerging battery technologies.",
+     "authors": [
+      "Peiheng Lai",
+      "Chenhang Zheng",
+      "Hao Wu",
+      "Hao Cheng",
+      "Mingyu Luo",
+      "Ting Wang",
+      "Bing Li",
+      "Viktor Korzhikov-Vlakh",
+      "Xiaohe Song",
+      "Kay Chen Tan",
+      "Minggang Zeng",
+      "Ming Yang"
+     ],
+     "categories": [
+      "physics.comp-ph",
+      "cond-mat.mtrl-sci"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.23565",
+     "pdf_url": "https://arxiv.org/pdf/2612.23565",
+     "published": "2026-12-16",
+     "summary": "The authors introduce MetaLife, a context-aware framework for early lithium-ion battery lifetime prediction that encodes physical and operational metadata, achieving an overall mean absolute percentage error of 14.9% while significantly reducing training times.",
+     "announce_type": "cross"
+    },
+    {
+     "id": "2612.28995",
+     "title": "Multi-Timescale Thermal Doyle-Fuller-Newman Model of LiFePO4 4680 Cells for Dynamic Loads from Milliseconds to Hours",
+     "abstract": "Battery-management models are increasingly derived from physics-based models that must hold over the time scales of a dynamic load. We present a multi-timescale thermal Doyle-Fuller-Newman model (MT-TDFN) of a 15 A h LiFePO4/graphite 4680 cell. Four elements, each the continuum form of a particle-scale process, are added to a thermal Doyle-Fuller-Newman model: double layers at both electrodes with a resistive cathode surface film; an exchange current set by the fixed compositions of the two coexisting phases; ten populations of cathode particles that switch between charge and discharge branches and relax over seconds to hours; and a resistive lithiated shell that grows toward the end of a discharge. Identified window by window on 54 h of pulse, rest and titration data, the model has RMS errors of at most 0.17 m$\\Omega$ over the first second after current steps, 0.42 m$\\Omega$ for the 10 s pulse resistance between 27 and 90 % state of charge and 4.4 mV for the rest voltage after titration; the delivered charge at 1C and 2C is within 0.5 %. On a dynamic profile not used for identification the voltage error is 13.4 mV RMS, against 19.1 mV without these elements, and the can-temperature error 0.45 K.",
+     "authors": [
+      "Remus Teodorescu",
+      "Nicolai A. Weinreich",
+      "Muhittin Berke Bilgin",
+      "Wenzel Prochazka",
+      "Franz Pichler"
+     ],
+     "categories": [
+      "physics.chem-ph",
+      "cond-mat.mtrl-sci",
+      "cs.SY",
+      "eess.SY"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.28995",
+     "pdf_url": "https://arxiv.org/pdf/2612.28995",
+     "published": "2026-12-18",
+     "summary": "The authors introduce a multi-timescale thermal Doyle-Fuller-Newman model for a 15 Ah LiFePO4/graphite 4680 cell that incorporates four continuum particle-scale elements, and they report that the identified model achieves low root-mean-square errors for resistance, rest voltage, delivered charge, and dynamic voltage profiles.",
+     "announce_type": "cross"
+    },
+    {
+     "id": "2612.23832",
+     "title": "FACTO-ACKS2: A charge-density-informed machine learning interatomic potential for reactive electrode-electrolyte interfaces",
+     "abstract": "Machine learning interatomic potentials (MLIPs) have substantially advanced atomistic simulations of bulk materials, yet their application to lithium-ion battery solid-electrolyte interfaces (SEIs) remains challenging. Electrochemical reactions involve charge transfer, interfacial polarization, and variable ionic charge states, thus demanding an explicitly long-range electrostatic interaction formulation, whereas existing electrostatic MLIPs rely either on arbitrary partial-charge partitioning or on latent charges without self-consistent charge equilibration. Here we introduce FACTO-ACKS2, a charge-density-informed framework that couples a local equivariant FACTO model with our proposed core-valence Atom-Condensed Kohn-Sham DFT Approximated to Second Order (ACKS2) nonlocal self-consistent electrostatic module. The framework is trained end-to-end against smeared reciprocal-space charge densities together with total energies and atomic forces, without requiring partition-derived atomic charge labels. We further construct a dataset containing more than 124 thousand interfacial configurations for metallic Li, lithiated graphite, and lithiated silicon anodes, paired with electrolyte formulations covering 3 common lithium salts, 20 primary electrolyte solvents, and 20 additives. Extensive evaluations demonstrate that FACTO-ACKS2 not only achieves high accuracy within explored formulation spaces, but also generalizes robustly across long-timescale reactive trajectories, large-size interfacial systems, and even solvent and additive molecules unseen in our training set. Overall, by integrating reciprocal-space charge density, energy, and force supervision, FACTO-ACKS2 enables predictive, first-principles-accurate simulations of complex electrochemical interfaces while maintaining explicit electronic fidelity.",
+     "authors": [
+      "Taiping Hu",
+      "Runze Liu",
+      "Li Fu",
+      "Chang Han",
+      "Siyuan Liu",
+      "Tianze Zheng",
+      "Sheng Gong",
+      "Bin Jin",
+      "Xinyan Wang",
+      "Wen Yan",
+      "Kuang Yu",
+      "Shenzhen Xu"
+     ],
+     "categories": [
+      "cond-mat.mtrl-sci"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.23832",
+     "pdf_url": "https://arxiv.org/pdf/2612.23832",
+     "published": "2026-12-16",
+     "summary": "Researchers present FACTO-ACKS2, a charge-density-informed machine learning interatomic potential framework that couples a local equivariant model with a nonlocal self-consistent electrostatic module, enabling robust simulations of reactive electrode-electrolyte interfaces without partition-derived atomic charge labels.",
+     "announce_type": "new"
+    }
+   ]
+  }
+ ],
+ "sent": true
+}
