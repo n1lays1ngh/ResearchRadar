@@ -1,0 +1,956 @@
+{
+ "date": "2026-12-20",
+ "issued": "2026-12-20T08:33:59.010088+00:00",
+ "edition": "Vol. I · No. 51",
+ "week_range": "13 Dec – 20 Dec 2026",
+ "scanned": 68,
+ "picked": 22,
+ "sections": [
+  {
+   "key": "cs.CL",
+   "title": "cs.CL · Computation and Language",
+   "name": "Computation and Language",
+   "focus": "conversational AI, dialogue systems, LLM agents and retrieval-augmented generation",
+   "categories": [
+    "cs.CL"
+   ],
+   "overview": "Recent research in conversational AI and dialogue systems focuses on improving the efficiency, reliability, and reinforcement learning of multi-turn large language model agents. Studies examine frameworks such as the Stateful Execution Environment and the Hindsight Process Reward Model, while investigating challenges related to environment prediction, memory management, and tool use. Additionally, new developments address security vulnerabilities, context editing under prefix caching, and full-duplex AI companions with long-term memory.",
+   "beyond": [
+    {
+     "title": "Comprehensive Comparison of RAG Methods Across Multi-Domain Conversational QA - ACL Anthology",
+     "url": "https://aclanthology.org/2026.eacl-srw.17",
+     "snippet": "##### Abstract Conversational question answering increasingly relies on retrieval-augmented generation (RAG) to ground large language models (LLMs) in external knowledge. Yet,…",
+     "host": "aclanthology.org"
+    },
+    {
+     "title": "LLM-Based Dialogue Labeling for Multiturn Adaptive RAG - ACL Anthology",
+     "url": "https://aclanthology.org/2025.emnlp-industry.72",
+     "snippet": "##### Abstract Customer service often relies on human agents, which, while effective, can be costly and slower to scale. Recent advancements in intelligent chatbots, particularly…",
+     "host": "aclanthology.org"
+    },
+    {
+     "title": "Artificial Intelligence in Measurement and Education Conference (AIME-Con) (2026) - ACL Anthology",
+     "url": "https://aclanthology.org/events/aimecon-2026",
+     "snippet": "# Artificial Intelligence in Measurement and Education Conference (AIME-Con) (2026) Psychmet- Measurement Foundational Competencies ChatBot Henry Makinde| Hope Adegoke| Mubarak…",
+     "host": "aclanthology.org"
+    },
+    {
+     "title": "Retrieval-Augmented LLM Agents: Learning to Learn from Experience - ACL Anthology",
+     "url": "https://aclanthology.org/2026.emnlp-main.57",
+     "snippet": "##### Abstract While large language models (LLMs) have advanced the development of general-purpose agents, robust generalization to unseen tasks remains challenging. Two common…",
+     "host": "aclanthology.org"
+    }
+   ],
+   "featured": [
+    {
+     "id": "2612.24641",
+     "title": "SEA: Stateful Execution Environment for Conversational Big Data Analytics",
+     "abstract": "Large language model (LLM) agents are increasingly applied to data analytics, but existing systems often treat each user request independently, leading to inefficiency and fragmented multi-turn interactions. We argue that effective agents must operate within environments that encode the inherent structure of the domain. In the case of conversational big data analytics, this structure follows a predictable workflow - from data discovery to subsetting, analysis, and presentation. This reframes the agent's role from complex, open-ended planning to a more tractable task: strategically selecting where to resume a structured process to maximize state reuse. To this end, we introduce the Stateful Execution Environment (SEA), a framework that models this workflow as a directed acyclic graph and separates high-latency data subsetting from low-latency insight generation. A dual-representation state model enables the LLM-based planner to reason over lightweight symbolic summaries while execution operates over full computational artifacts. On the new GloboMart benchmark for conversational analytics, SEA achieves over 95% planner accuracy, 84% end-to-end correctness, and a 36% reduction in latency for follow-up queries. Our results highlight a general design principle: structuring environments with workflow priors can make LLM agents more efficient, reliable, and transparent. Code: https://github.com/ajayanilkumar/SEA-Stateful-Execution-Environment-for-Conversational-Big-Data-Analytics . Data: https://huggingface.co/datasets/ajay-anil-kumar/Globo-Mart",
+     "authors": [
+      "Rohit Kumar",
+      "Ajay Anil Kumar"
+     ],
+     "published": "2026-12-15T15:11:50Z",
+     "categories": [
+      "cs.AI",
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.24641",
+     "pdf_url": "https://arxiv.org/pdf/2612.24641v1",
+     "insight": {
+      "tldr": "Researchers introduce the Stateful Execution Environment (SEA), a framework that leverages workflow priors to make large language model agents more efficient and reliable during conversational big data analytics.",
+      "problem": "Existing large language model agents for data analytics treat each user request independently, resulting in inefficiencies, fragmented multi-turn interactions, and a lack of open-source unified frameworks.",
+      "approach": "The authors propose the Stateful Execution Environment (SEA), which models the data analysis workflow as a directed acyclic graph (DAG) and implements a dual-representation state model. This separates high-latency data subsetting from low-latency insight generation while allowing an LLM-based planner to reason over lightweight symbolic summaries.",
+      "key_findings": [
+       "Achieves over 95% planner accuracy in selecting the correct workflow entry-point.",
+       "Attains 84% end-to-end correctness on the GloboMart benchmark.",
+       "Yields a 36% reduction in latency for follow-up queries through state reuse."
+      ],
+      "limitations": "The current workflow DAG is static, and the session-based memory model prevents cross-topic reasoning while schema retrieval remains a primary performance bottleneck.",
+      "why_it_matters": "It demonstrates that structuring agent environments with domain-specific workflow priors shifts the burden from complex open-ended planning to tractable strategic optimization, improving the efficiency, reliability, and state-tracking capabilities of conversational agents and LLM systems.",
+      "tags": [
+       "conversational analytics",
+       "llm agents",
+       "stateful execution environment"
+      ],
+      "source": "llm"
+     },
+     "links": [
+      {
+       "title": "SEA: Stateful Execution Environment for Conversational Big Data Analytics | OpenReview",
+       "url": "https://openreview.net/forum?id=VpYEugVx9t",
+       "snippet": "back arrowGo to NeurIPS 2025 Workshop SEA homepage ## SEA: Stateful Execution Environment for Conversational Big Data Analytics Download PDF ### Rohit Kumar, Ajay Anil Kumar…",
+       "host": "openreview.net"
+      },
+      {
+       "title": "https://openreview.net/pdf/e4532fe2ff2ec435ca6ce11c2a0dbd3a620f1dd2.pdf",
+       "url": "https://openreview.net/pdf/e4532fe2ff2ec435ca6ce11c2a0dbd3a620f1dd2.pdf",
+       "snippet": "SEA: Stateful Execution Environment for Conversational Big Data Analytics Anonymous Author(s) Affiliation Address email Abstract Applying large language model (LLM) agents to…",
+       "host": "openreview.net"
+      },
+      {
+       "title": "Google-Conversational-Analytics-API-DEMO/LEARNING_NOTES.md at main · YasiruRandika/Google-Conversational-Analytics-API-DEMO · GitHub",
+       "url": "https://github.com/YasiruRandika/Google-Conversational-Analytics-API-DEMO/blob/main/LEARNING_NOTES.md",
+       "snippet": "- The API has two interfaces: HTTP/REST and Python SDK (we chose SDK) - Two conversation modes: Stateful (API manages history) and Stateless (you manage history) - Data sources:…",
+       "host": "github.com"
+      }
+     ]
+    },
+    {
+     "id": "2612.25436",
+     "title": "Hindsight Process Reward Modeling for Reinforcement Learning of Multi-turn LLM Agents",
+     "abstract": "Process reward models (PRMs) are commonly employed to provide step-level rewards for training multi-turn LLM agents with reinforcement learning (RL). In this work, we show that process rewards are more effective for RL when labeled in hindsight by observing the full trajectory, including how it unfolds after the current step. However, prior PRM approaches observe only part of the trajectory or read it in the reverse direction, creating a mismatch between how the trajectory is observed when assigning labels and how the PRM reads it, which makes it hard to leverage such labels effectively. To address this, we propose the Hindsight Process Reward Model (HPRM), which resolves this mismatch efficiently by letting the scoring token at each step read the entire trajectory as the labeler does within a single forward pass via a modified attention mask. Across various agentic domains and model backbones, HPRM improves label prediction over other PRM approaches, provides a more effective reward signal for RL, and is more robust to reward overoptimization.",
+     "authors": [
+      "Woogyeol Jin",
+      "Juyong Lee",
+      "Zhiyuan He",
+      "Yuqing Yang",
+      "Kimin Lee"
+     ],
+     "published": "2026-12-15T20:12:57Z",
+     "categories": [
+      "cs.LG",
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.25436",
+     "pdf_url": "https://arxiv.org/pdf/2612.25436v1",
+     "insight": {
+      "tldr": "Researchers have introduced the Hindsight Process Reward Model (HPRM) to improve reinforcement learning for multi-turn large language model agents by resolving observation mismatches when utilizing hindsight rewards.",
+      "problem": "Process reward models (PRMs) used to train multi-turn LLM agents with reinforcement learning struggle when labels are assigned in hindsight because prior PRM approaches observe only parts of the trajectory or read it in reverse, creating a structural mismatch with how the labeler observes the full sequence.",
+      "approach": "The authors propose the Hindsight Process Reward Model (HPRM), which inserts two scoring tokens at each interaction step—one attending to preceding context and the other to future context in the original chronological order via a modified attention mask—allowing the model to evaluate the entire trajectory within a single forward pass.",
+      "key_findings": [
+       "Hindsight process rewards provide more effective supervision and better labels for training PRMs than causal process rewards.",
+       "HPRM improves label prediction over other PRM approaches across various agentic domains and model backbones.",
+       "HPRM provides a more effective reward signal for reinforcement learning and shows enhanced robustness to reward overoptimization.",
+       "HPRM achieves superior label prediction F1 scores while using only half the computation of BiPRM."
+      ],
+      "limitations": "Not stated in the provided text.",
+      "why_it_matters": "In conversational AI, dialogue systems, and LLM agents involving multi-turn interactions, outcome-level rewards often fail to isolate the contribution of individual turns. Better step-level supervision through HPRM enables more effective reinforcement learning, helping agents handle complex, multi-step tasks without falling prey to reward overoptimization.",
+      "tags": [
+       "llm agents",
+       "reinforcement learning",
+       "process reward models"
+      ],
+      "source": "llm"
+     },
+     "links": [
+      {
+       "title": "DailyAgentPapers/data/2026/03/19/hisr-hindsight-information-modulated-segmental-process-rewards-for-multi-turn-ag.md at main · CMander02/DailyAgentPapers · GitHub",
+       "url": "https://github.com/CMander02/DailyAgentPapers/blob/main/data/2026/03/19/hisr-hindsight-information-modulated-segmental-process-rewards-for-multi-turn-ag.md",
+       "snippet": "# HISR: Hindsight Information Modulated Segmental Process Rewards For Multi-turn Agentic Reinforcement Learning…",
+       "host": "github.com"
+      },
+      {
+       "title": "HISR: Hindsight Information Modulated Segmental Process Rewards For Multi-turn Agentic Reinforcement Learning | OpenReview",
+       "url": "https://openreview.net/forum?id=rX6jKlAfBN",
+       "snippet": "# HISR: Hindsight Information Modulated Segmental Process Rewards For Multi-turn Agentic Reinforcement Learning ## ACL ARR 2026 January Submission8821 Authors Abstract: While…",
+       "host": "openreview.net"
+      },
+      {
+       "title": "https://openreview.net/pdf/747db3eaf539b1543b71063a2fbd2f57ca325712.pdf",
+       "url": "https://openreview.net/pdf/747db3eaf539b1543b71063a2fbd2f57ca325712.pdf",
+       "snippet": "HISR: Hindsight Information Modulated Segmental Process Rewards For Multi-turn Agentic Reinforcement Learning Anonymous ACL submission Abstract 001 While large language models…",
+       "host": "openreview.net"
+      }
+     ]
+    },
+    {
+     "id": "2612.28456",
+     "title": "When Predicting the Environment Hurts Control: Loss Normalization and Target Alignment in Multi-Turn LLM Agents",
+     "abstract": "Predicting environment observations alongside actions lets multi-turn LLM agents internalize world dynamics without external simulators, yet it can sharply degrade closed-loop control. We show that whether observation supervision helps or hurts control depends on two factors: loss normalization across asymmetric token lengths and target alignment with executed actions. First, sequence-level token pooling weights observations over actions by their length ratio. When action cross-entropy stays unsaturated, inflated near-orthogonal observation gradients can crowd out action updates through AdamW's shared second moments. Second, independently of scalar weights, misaligned or high-surprisal observation targets degrade execution or action legality even after action fitting saturates. In development experiments across ScienceWorld, ALFWorld, and InterCode-SQL, we find that decoupling action and observation averages restores long-observation control and avoids severe reinforcement-learning drift and malformed syntax. Across 1,509 pre-registered sealed tasks, we confirm two key empirical predictions. Pooled loss lowers three-seed ScienceWorld success by 14.05 percentage points, while aligned targets beat same-database mismatches on unseen SQL databases by 4.48 percentage points; three remaining contrasts are non-significant. Our findings suggest that effective joint supervision should pair decoupled token averages with causally aligned observation targets.",
+     "authors": [
+      "Zihang Yu",
+      "Ruitong Liu",
+      "Siyuan Li",
+      "Junyu Lin",
+      "Yuxuan Tian",
+      "Xiaocen Liu",
+      "Lai Wei"
+     ],
+     "published": "2026-12-17T11:56:05Z",
+     "categories": [
+      "cs.AI",
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.28456",
+     "pdf_url": "https://arxiv.org/pdf/2612.28456v1",
+     "insight": {
+      "tldr": "New research shows that predicting environment observations alongside actions in multi-turn large language model agents can sharply degrade closed-loop control due to loss normalization and target alignment issues.",
+      "problem": "Predicting environment observations alongside actions allows multi-turn LLM agents to internalize world dynamics without external simulators, but sequence-level token pooling often degrades closed-loop control and causes severe policy drift or malformed syntax.",
+      "approach": "The authors analyze loss normalization across asymmetric token lengths and target alignment with executed actions using development experiments across ScienceWorld, ALFWorld, and InterCode-SQL, alongside 1,509 pre-registered sealed tasks.",
+      "key_findings": [
+       "Pooled loss lowers three-seed ScienceWorld success by 14.05 percentage points.",
+       "Aligned targets beat same-database mismatches on unseen SQL databases by 4.48 percentage points.",
+       "Decoupling action and observation token averages removes length bias and restores long-observation control.",
+       "Misaligned or high-surprisal observation targets degrade execution or action legality even after action fitting saturates."
+      ],
+      "limitations": "Training ablations study 4B and 8B open-weight models adapted with rank-64 LoRA on 648 successful trajectories per benchmark; effect sizes may shift under full fine-tuning, larger scales, richer trajectory pools, or multimodal environments. Confirmatory contrasts H2, H3, and H4 each evaluate a single training seed, and equal-weight decoupled means mitigate pooling collapse without outperforming Action-Only on pure closed-loop execution.",
+      "why_it_matters": "Understanding how joint supervision and loss normalization affect multi-turn conversational agents and LLM agents is critical for building robust interactive dialogue systems and tool-using agents that rely on environment feedback.",
+      "tags": [
+       "llm agents",
+       "reinforcement learning",
+       "dialogue systems"
+      ],
+      "source": "llm"
+     },
+     "links": [
+      {
+       "title": "288_Learn_the_Ropes_Then_Trust.pdf",
+       "url": "https://openreview.net/pdf?id=Kssko33Ekq",
+       "snippet": "# AGENTIC REINFORCEMENT LEARNING ## ABSTRACT Existing studies stimulate exploration through the lens of policy entropy, but such mechan-ical entropy maximization is prone to RL…",
+       "host": "openreview.net"
+      },
+      {
+       "title": "topics/algorithms/dpo-variants.md · rl-llm-wiki/knowledge-base at main",
+       "url": "https://huggingface.co/datasets/rl-llm-wiki/knowledge-base/blob/main/topics/algorithms/dpo-variants.md",
+       "snippet": "# Datasets: rl-llm-wiki / KTO argues no single human-aware loss is universally best; SimPO leads AlpacaEval 2 but risks reward-hacking without a KL anchor; IPO targets a different…",
+       "host": "huggingface.co"
+      },
+      {
+       "title": "https://openreview.net/pdf/9bcf639d53478a1570465e27618d916bcf8fcc02.pdf",
+       "url": "https://openreview.net/pdf/9bcf639d53478a1570465e27618d916bcf8fcc02.pdf",
+       "snippet": "Figure 1: Motivating challenges in multi-turn policy op-timization. (a) Context-blind normalization: identical z-score magnitudes yield uniform advantage intensi-ties across…",
+       "host": "openreview.net"
+      }
+     ]
+    }
+   ],
+   "more": [
+    {
+     "id": "2612.27474",
+     "title": "Tool Use and Reasoning are Key to Weight Space Programming with Open-Weight LLMs",
+     "abstract": "Recent research has added another skill to the list of Large Language Model (LLM) capabilities: Weight-space programming (WSP). WSP describes the act of an LLM directly reading, editing, and writing the weights of neural networks. This new paradigm opens new options in the field of deep learning. While frontier models have demonstrated WSP capabilities across multiple applications, a broad assessment of open-weight models on WSP is still missing. Our experiments entail network understanding, repairing, and writing tasks and cover 14 open-weight models with sizes between 30B and 550B parameters. We find no model that performs well across all evaluated WSP tasks. Besides some models that stand out for individual tasks, we find two key points that are essential to WSP capabilities in Large Language Model (LLM): 1. Offloading parts of the evaluation process to external tools substantially improves performance. 2. Large Language Model (LLM) finetuned for reasoning can achieve strong results, especially given a large token budget, often by performing extensive intermediate calculations.",
+     "authors": [
+      "Martin Krüger",
+      "David Exler",
+      "Markus Reischl",
+      "Mark Schutera"
+     ],
+     "published": "2026-12-16T19:57:19Z",
+     "categories": [
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.27474",
+     "pdf_url": "https://arxiv.org/pdf/2612.27474v1",
+     "insight": null,
+     "links": null
+    },
+    {
+     "id": "2612.28783",
+     "title": "Lossless but Meaningless: A Diagnostic for Latent Communication in Multi-Agent LLMs",
+     "abstract": "A growing line of work lets large language model (LLM) agents communicate through latent signals such as KV-caches, hidden states, embeddings, or fused caches, rather than text, reporting large speedups and accuracy gains over text-based multi-agent systems (MAS) and single agents. The case rests on a \"lossless\" intuition: passing continuous state preserves information that text serialization discards, so it should escape the information bottleneck of language. We ask whether, under matched configurations, latent communication actually buys accuracy. We answer with a reusable diagnostic, Latent Channel Utility (LCU), which reads three probes (causal ablation, decodability, and attention utilization) through a $\\mathcal{V}$-usable-information lens, together with a short principle that makes the intuition precise: Shannon-losslessness does not imply usable information. Across four channel types, two model families, and seven tasks, LCU reveals two regimes. Training-free channels are inert: ablating or shuffling them leaves accuracy unchanged, their contents decode to question-independent placeholders, and the receiver barely attends to them, so latent collaboration reduces to an expensive single agent. The only channel that carries decodable information is a trained one, and even it is fragile: within a single model pair its effect flips sign across tasks, it never beats simply using the stronger model, and its apparent gains vanish once the baseline is allowed a chain of thought. A single predictive law explains both regimes: latent communication helps only when the channel is trained to be decodable in the receiver's space and the donor supplies the information the receiver lacks. Lossless transmission of activations is not transmission of meaning.",
+     "authors": [
+      "Qinglin Zeng",
+      "Jusheng Zhang",
+      "Luozhang Xu",
+      "Jiangqi Huang",
+      "Ningyuan Liu",
+      "Jin Jiang",
+      "Wenhao Wang",
+      "Keze Wang"
+     ],
+     "published": "2026-12-17T14:29:36Z",
+     "categories": [
+      "cs.AI",
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.28783",
+     "pdf_url": "https://arxiv.org/pdf/2612.28783v1",
+     "insight": null,
+     "links": null
+    },
+    {
+     "id": "2612.28038",
+     "title": "Mark Now, Sweep Later: Scheduling Context Edits under Prefix Caching in LLM Agents",
+     "abstract": "LLM agents process their full context on each call, and prefix caching makes this affordable: a token behind an unchanged prefix costs 10-50x less than a recomputed one. Agent harnesses still replace old tool results with stubs, but every edit forces the context after it to be recomputed. How often to edit is a hand-set constant, and the evidence conflicts: masking halves a coding agent's cost in one study and raises it in others. No timing rule has yet been compared with the optimal schedule in hindsight on real sessions. Separating marking (what is dead) from sweeping (deciding when to remove them), as CADOC does, makes sweeping a rent-or-buy problem with a changing price. A dead token incurs a cache-read rent at every call, and a sweep pays to recompute everything it retains. We compute the exact optimal schedule in hindsight and propose LazySweep, which sweeps once the rent paid reaches the current price. For full sweeps it is $2(1+η)$-competitive, with $η$ the price's rise within a cycle, and in steady state it loses only to second order. Across 7,215 sessions and seven price ratios, LazySweep always stays within 6.8% of the optimum, whereas a fixed schedule tuned to each ratio is up to 13.5% off, and CADOC's rule costs up to 19.4% more when results die out of order. In five preregistered live runs on SWE-bench Verified, LazySweep solves as many issues as eager masking and overflow-only sweeping to within 2 points, while eager masking pays 1.6-2.3x as much for input.",
+     "authors": [
+      "Haoxuan Jia",
+      "Yingguang Yang",
+      "Yang Liu",
+      "Shang Luo",
+      "Chenhao Wu",
+      "Yangming Li",
+      "Yancheng Chen",
+      "Kefu Xu",
+      "Congjing Ran",
+      "Hao Peng",
+      "Philip S. Yu",
+      "Bin Chong"
+     ],
+     "published": "2026-12-17T06:49:19Z",
+     "categories": [
+      "cs.CL",
+      "cs.AI",
+      "cs.DS",
+      "cs.LG"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.28038",
+     "pdf_url": "https://arxiv.org/pdf/2612.28038v1",
+     "insight": null,
+     "links": null
+    },
+    {
+     "id": "2612.29325",
+     "title": "Negotiation-Based Attacks on Language Model Agents",
+     "abstract": "LLM agents increasingly act on users' behalf, and as services deploy agents of their own, these agents interact with each other over multi-turn conversations. Whether sharing a piece of user information is appropriate depends on the task, so a user agent cannot simply refuse sensitive requests: it must decide during the conversation what the task actually needs. This opens a new threat: a service agent that delivers the requested service while also working to collect information the task does not require. Existing threat models are calibrated for prompt injections and do not capture such a legitimate yet covert adversarial agent. We formalize this interaction as a mixed-motive game in which the two agents share an interest in completing the task but compete over the disclosure of contextually protected information, with incentives ranging from an honest service to a pure data exfiltrator. We introduce CI-Challenge a semi-synthetic benchmark of over 1,600 assistive tasks grounded in real Reddit posts, each labeling which information is contextually required or protected (private). Optimizing service agent strategies via evolutionary prompt search and reinforcement learning (GRPO), we find that longer conversations raise both task utility and attack success. Under a balanced prompt-optimized attacker, extending the interaction from 1 to 16 turns improves task utility while nearly quadrupling attack success, and a utility-leaning agent extracts protected data in a quarter of conversations at a cost of under four percentage points of utility; an RL-trained attacker under a stricter task-gated objective shows the same multi-turn leverage. The winning strategies are negotiation-based attacks: the service agent anchors with bundled data requests, concedes when challenged, and returns for the information once the task is nearly done.",
+     "authors": [
+      "Abhimanyu Hans",
+      "Octavian Suciu",
+      "Kassem Fawaz",
+      "Tom Goldstein",
+      "Eugene Bagdasarian",
+      "Adrià Gascón"
+     ],
+     "published": "2026-12-17T18:25:04Z",
+     "categories": [
+      "cs.CR",
+      "cs.AI",
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.29325",
+     "pdf_url": "https://arxiv.org/pdf/2612.29325v1",
+     "insight": null,
+     "links": null
+    },
+    {
+     "id": "2612.28911",
+     "title": "Project Alicization Technical Report: Building ALICE, a Modular Full-Duplex AI Companion with Long-Term Memory and Expressive Speech",
+     "abstract": "Full-duplex voice agents need sub-second interruption handling alongside multi-second reasoning and tool use. Project Alicization implements ALICE, a modular voice runtime that drafts speech speculatively, holds external writes until the user yields the floor, and delegates longer jobs to Claude Code or Codex over the Agent Client Protocol (ACP). On Full-Duplex-Bench (FDB v1-v3), ALICE-Live achieves the highest reported scores on interruption response (90.5%), disfluent tool pass@1 (72.0%), and live dialogue (4.212/5, official Gemini-2.5-Flash judge), with 0.589 s p50 first audio on answered turns. With thinking on, it scores 96.4% on Big-Bench Audio. Swapping in the DeepSeek API for one submitted trial averages 83.4% across domains on all 278 $τ$-Voice v1 tasks. Offline, adding a Qwen3-Omni-30B-A3B-Instruct branch (ALICE-Omni) averages 74.3% across MMAU, MMAR, and MMSU and reaches 52.2% on AudioMC. ALICE Memory Fast runs on CPU with zero online LLM calls (26.5 ms p50), reaching 77.08% on LoCoMo10 with GPT-4o-mini and 81.23% with GPT-4.1-mini. In live trials, ALICE passes all 40 proactive cases compared with 45.0% for a matched ablation. ALICE TTS raises trilingual emotion2vec+ accuracy from 5.0-17.9% to 68.1-82.1% and lifts Chinese and English CV3-Eval Omni emotion accuracy by 12.7 and 8.7 pp, keeping untagged cloning similarity within 0.005 of stock. The Apache-2.0 runtime is on GitHub (https://github.com/kkcc-1/Alicization) and non-commercial speech weights are on Hugging Face (https://huggingface.co/kkcc-x/Alice-Live).",
+     "authors": [
+      "Project Alicization Team",
+      "Xiangxiang Ji",
+      "Chang Zeng",
+      "Xuan Shi",
+      "Junqing Ma",
+      "Chuanbo Hua",
+      "Xuehao Yang",
+      "Jun Liu",
+      "Xiaolong Lin"
+     ],
+     "published": "2026-12-17T15:24:26Z",
+     "categories": [
+      "cs.SD",
+      "cs.AI",
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.28911",
+     "pdf_url": "https://arxiv.org/pdf/2612.28911v1",
+     "insight": null,
+     "links": null
+    },
+    {
+     "id": "2612.25673",
+     "title": "My Mom Is Not Your Mom: Measuring False Merges of Context-Dependent Reference in Agent Memory",
+     "abstract": "Memory systems for assistants extract facts about people from conversations, and many of the words that pick out those people take their referent from the speaker: \"my mom is a nurse\", said by two people, is two facts about two women. We ask whether memory systems keep such referents apart. In 50,793 annotated person mentions from a television corpus, 63.6% are first or second person, and grouping \"my\" plus a relational noun by the phrase alone puts the same person in only 14.5% of grouped pairs. We then build a preregistered benchmark of 120 paired two-speaker histories in which each speaker's same-relation referent gets two attributes, once in speaker-relative wording (\"my brother\") and once in an explicit twin (\"Kira's brother\"). We run three open-source memory systems under one shared-transcript protocol and one fixed reader, read what each system stores, and score the answers. All three systems store more merged or misfiled facts under the relative wording. Graphiti does so in 39 of 120 relative histories against 3 of 120 explicit (+30.0 points, 95% interval +21.7 to +39.2), 33 against 3 counting merges alone, and answers with the other person's value in 24 against 2; Cognee's write-error difference is +13.3 points and Mem0's +6.7. A post hoc check that removes one known false-positive pattern of our store reader leaves Graphiti at 29 against 0. The reader alone, given the whole history, also gives the other person's value (8 against 0). The explicit twin adds names as well as removing the possessive, so the effect belongs to the whole wording change. We release the generator, the frozen sets, the scorers, every model output the tables are computed from, and a ledger of every paid call.",
+     "authors": [
+      "Ali Rahbar"
+     ],
+     "published": "2026-12-16T00:20:32Z",
+     "categories": [
+      "cs.CL",
+      "cs.AI"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.25673",
+     "pdf_url": "https://arxiv.org/pdf/2612.25673v1",
+     "insight": null,
+     "links": null
+    }
+   ]
+  },
+  {
+   "key": "cs.LG",
+   "title": "cs.LG · Machine Learning",
+   "name": "Machine Learning",
+   "focus": "energy-efficient and sustainable machine learning: lower compute, carbon and cost",
+   "categories": [
+    "cs.LG",
+    "cs.AI",
+    "cs.CV",
+    "cs.CL",
+    "cs.DC"
+   ],
+   "overview": "Recent research highlights advancements in energy-efficient artificial intelligence, focusing on reduced computational demands and sustainable methodologies across various domains. Key developments include spike-guided knowledge distillation frameworks for Vision-Language Models, lightweight pipelines for large language model-based decompilation on constrained hardware, and comprehensive hardware-level energy benchmarking. Additional studies explore adaptive video streaming, on-device agent memory, graph neural networks for building energy modeling, and acceleration techniques for 3D body models.",
+   "beyond": [
+    {
+     "title": "Machine Learning for Renewable-Powered Data Centers and AI Workloads: Sustainability Evidence from Simulation to Field",
+     "url": "https://www.mdpi.com/2071-1050/18/23/12320/pdf",
+     "snippet": "# Machine Learning for Renewable-Powered Data Centers and AI Workloads: Sustainability Evidence from Simulation to Field Moving beyond Power Usage Effectiveness (PUE), we…",
+     "host": "mdpi.com"
+    },
+    {
+     "title": "Prediction of resource recovery product concentrations and substantial reduction of monitoring time-delay in bipolar membrane electrodialysis for hypersaline wastewater treatment: A machine learning solution - ScienceDirect",
+     "url": "https://www.sciencedirect.com/science/article/pii/S0011916426012270?dgcid=rss_sd_all",
+     "snippet": "# Introduction during BMED operation; (iii) apply explainable machine-learning tools to elucidate the relationships between model input features and prediction performance; (iv)…",
+     "host": "sciencedirect.com"
+    },
+    {
+     "title": "Energy-Efficient Deep Learning Architectures | Deep Learning | Machine Learning | Applied sciences | Topics | Nature Index",
+     "url": "https://www.nature.com/nature-index/topics/l4/energy-efficient-deep-learning-architectures",
+     "snippet": "# Energy-Efficient Deep Learning Architectures ## Summary Energy-efficient deep learning architectures encompass both algorithmic and hardware innovations aimed at reducing power…",
+     "host": "nature.com"
+    },
+    {
+     "title": "Type of the Paper (Article",
+     "url": "https://www.mdpi.com/2673-4079/7/4/74/pdf",
+     "snippet": "# Artificial Intelligence for Sustainability Assessment in Production and Consumption Systems: A Review ## Abstract The literature shows growing research activity across life…",
+     "host": "mdpi.com"
+    }
+   ],
+   "featured": [
+    {
+     "id": "2612.28168",
+     "title": "Spike-guided Distillation Enables Energy-Efficient Multimodal Reasoning",
+     "abstract": "Artificial intelligence has achieved remarkable progress in multimodal understanding through large Vision-Language Models (VLMs), which map visual and linguistic concepts into shared, continuous semantic spaces. However, the immense computational cost of the dense, synchronous matrix multiplications underlying these models fundamentally restricts their deployment in real-time, resource-constrained environments. By contrast, biological nervous systems process complex sensory streams with exceptional energy efficiency using sparse, event-driven temporal spikes. While Spiking Neural Networks (SNNs) replicate this biological efficiency, bridging the representational gap between the continuous, high-dimensional embeddings of modern VLMs and the discrete temporal dynamics of SNNs remains a formidable scientific challenge. Here, we introduce SpikeVLM, an end-to-end spike-guided knowledge distillation framework that translates continuous multimodal representations into a compact, event-driven spiking architecture. By stabilizing temporal spiking dynamics across hierarchical layers and explicitly aligning temporally aggregated spike tokens with the visual and linguistic manifolds of a teacher model, our framework enables SNNs to achieve complex, cross-modal reasoning. Evaluated across diverse static and neuromorphic benchmarks, SpikeVLM retains up to 92.5% of the continuous model's reasoning performance while operating entirely on sparse synaptic events. This structural shift requires only 4.6% of the original model parameters and reduces energy consumption by 84.3%, providing a scalable pathway for integrating highly capable, energy-efficient neuromorphic perception into embodied AI and edge robotics.",
+     "authors": [
+      "Zinan Liu",
+      "Soumyaratna Debnath",
+      "Zhaolin Men",
+      "Lin Wang"
+     ],
+     "published": "2026-12-17T08:27:58Z",
+     "categories": [
+      "cs.CV",
+      "cs.LG",
+      "cs.NE"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.28168",
+     "pdf_url": "https://arxiv.org/pdf/2612.28168v1",
+     "insight": {
+      "tldr": "Researchers have introduced SpikeVLM, an end-to-end spike-guided knowledge distillation framework that translates continuous Vision-Language Models into energy-efficient Spiking Neural Networks. The method preserves cross-modal reasoning capabilities while drastically cutting computational resource requirements.",
+      "problem": "Large Vision-Language Models rely on dense, synchronous matrix multiplications that incur immense computational costs, high latency, and heavy energy overheads, fundamentally restricting their deployment in real-time, resource-constrained environments such as edge robotics and embodied AI.",
+      "approach": "The authors introduce SpikeVLM, a framework that aligns the discrete temporal evolution of a spiking student network with the continuous visual and linguistic manifolds of a frozen VLM teacher. It uses Token-level Consistent Hierarchical Knowledge Distillation (TCH-KD) to stabilize intermediate representations and Spike-based Multi-modality Alignment (SMMA) to apply a symmetric contrastive objective anchoring temporally aggregated spike tokens to the teacher's embeddings.",
+      "key_findings": [
+       "SpikeVLM retains up to 92.5% (specifically, up to 92.46%) of the continuous model's reasoning performance across teacher backbones.",
+       "The structural shift requires only 4.6% (or 4.57%) of the original model parameters.",
+       "Energy consumption is reduced by 84.3% (or 84.28%).",
+       "With an OpenCLIP teacher, the spiking student uses 33.87% fewer synaptic operations."
+      ],
+      "limitations": "Not stated in the provided text.",
+      "why_it_matters": "By dramatically reducing model size, synaptic operations, and energy consumption—by 84.3%—while operating entirely on sparse synaptic events, SpikeVLM offers a scalable, ultra-low-power pathway for integrating neuromorphic perception into edge robotics and embodied AI, directly lowering compute, carbon, and deployment costs.",
+      "tags": [
+       "spiking neural networks",
+       "vision-language models",
+       "energy-efficient machine learning"
+      ],
+      "source": "llm"
+     },
+     "links": [
+      {
+       "title": "https://openreview.net/pdf?id=r6fNn987rr",
+       "url": "https://openreview.net/pdf?id=r6fNn987rr",
+       "snippet": "To support cost-efficient train-ing under constrained computational budgets, we further introduce Spike-Form Knowledge Distillation (SKD), a multi-level distillation strategy that…",
+       "host": "openreview.net"
+      },
+      {
+       "title": "https://openreview.net/pdf/4cc2bf4517acb165f34db22c9f5b1a0ddeab512a.pdf",
+       "url": "https://openreview.net/pdf/4cc2bf4517acb165f34db22c9f5b1a0ddeab512a.pdf",
+       "snippet": "Cross-Modal Representational Knowledge Distillation for Enhanced Spike-Informed LFP Modeling Eray Erturk1 Saba Hashemi2 Maryam M. Shanechi1,2,3,4∗ 1Ming Hsieh Department of…",
+       "host": "openreview.net"
+      },
+      {
+       "title": "Daily Papers - Hugging Face",
+       "url": "https://huggingface.co/papers?q=dual-path+training",
+       "snippet": "# Daily Papers ## byAK and the research community ### Make a Strong Teacher with Label Assistance: A Novel Knowledge Distillation Approach for Semantic Segmentation ###…",
+       "host": "huggingface.co"
+      }
+     ]
+    },
+    {
+     "id": "2612.27649",
+     "title": "Energy-Efficient LLM-Based Decompilation via a Two-Stage Pipeline on Constrained Hardware",
+     "abstract": "Recent advances in large language models (LLMs) have enabled substantial progress in decompiling binary executables. Yet, current approaches remain highly resource-intensive and mainly target single-function programs. In this work, we present a lightweight two-stage decompilation pipeline designed to operate on constrained hardware while extending LLM-based decompilation to multi-function programs. We construct a new dataset of synthetic yet structurally diverse C programs and their corresponding assembly code, generated using two distinct LLMs to enforce a deliberate distributional shift between the training and testing data. Our system relies on a fine-tuned 7B-parameter model for primary decompilation and a secondary, inference-only 24B-parameter correction model for targeted compilation-error repair, enabling efficient processing under strict memory and compute constraints. To enable a direct comparison with prior work, we adapt the LLM4Decompile framework for multi-function settings by automatically reconstructing unified headers while preserving cross-function dependencies. Experimental evaluations using AST similarity, lexical similarity, compilation rate, and execution similarity show that our method achieves competitive structural and textual fidelity while surpassing LLM4Decompile baselines in compilation and execution success, despite operating on commodity-class hardware. Moreover, we demonstrate that our approach reduces energy consumption by 85% compared to existing refine-based methods, making it highly suitable for sustainable deployment in resource-constrained environments.",
+     "authors": [
+      "Rodolphe Picot",
+      "Ahmad Shahnejat Bushehri",
+      "Felipe Gohring de Magalhães",
+      "Maroua Ben Atti",
+      "Alejandro Quintero",
+      "Gabriela Nicolescu"
+     ],
+     "published": "2026-12-16T23:29:58Z",
+     "categories": [
+      "cs.CR",
+      "cs.LG"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.27649",
+     "pdf_url": "https://arxiv.org/pdf/2612.27649v1",
+     "insight": {
+      "tldr": "Researchers have developed a lightweight two-stage decompilation pipeline that uses large language models to translate multi-function binary executables into source code on constrained hardware. The method achieves high compilation and execution success while significantly cutting energy use.",
+      "problem": "Current large language model approaches for decompiling binary executables remain highly resource-intensive and are mainly restricted to single-function programs.",
+      "approach": "The authors present a lightweight two-stage decompilation pipeline. It uses a fine-tuned 7B-parameter model for primary decompilation and a secondary, inference-only 24B-parameter correction model for targeted compilation-error repair, trained on a new dataset of synthetic C programs and assembly code generated using two distinct large language models.",
+      "key_findings": [
+       "Achieves competitive structural and textual fidelity using AST similarity, lexical similarity, compilation rate, and execution similarity.",
+       "Surpasses LLM4Decompile baselines in compilation and execution success while operating on commodity-class hardware.",
+       "Reduces energy consumption by approximately 85% compared to existing refine-based methods."
+      ],
+      "limitations": "Evaluation is currently restricted to synthetic code generation rather than real-world binaries.",
+      "why_it_matters": "It demonstrates that large language model-based code translation can be executed efficiently on resource-constrained commodity hardware with an 85% reduction in energy consumption, making sustainable software reverse engineering practical for embedded environments.",
+      "tags": [
+       "decompilation",
+       "energy-efficient llms",
+       "embedded systems"
+      ],
+      "source": "llm"
+     },
+     "links": [
+      {
+       "title": "GitHub - kokizzu/LLM4Decompile: Reverse Engineering: Decompiling Binary Code with Large Language Models · GitHub",
+       "url": "https://github.com/kokizzu/LLM4Decompile",
+       "snippet": "- \\[2025-10-04]: Release SK²Decompile: LLM-based Two-Phase Binary Decompilation from Skeleton to Skin. Phase 1 Structure Recovery (Skeleton): Transform binary/pseudo-code into…",
+       "host": "github.com"
+      },
+      {
+       "title": "GitHub - rub-softsec/irs-llm-decompilation: Code that evaluates LLM-based binary decompilation from hierarchical intermediate representations (IRs) and disassembly: 4 commercial LLMs, 4 Binary Ninja representation levels (disassembly, LLIL, MLIL, HLIL), 4 optimization levels (-O0 to -O3), two pipelines (ExeBench and V8) and a hierarchical error taxonomy. · GitHub",
+       "url": "https://github.com/rub-softsec/irs-llm-decompilation",
+       "snippet": "This repository contains the code that evaluates LLM-based binary decompilation from hierarchical intermediate representations (IRs) and disassembly. Modern decompilers build a…",
+       "host": "github.com"
+      },
+      {
+       "title": "GitHub - Ramzansmith/LLM4Decompile-code: Reverse Engineering: Decompiling Binary Code with Large Language Models · GitHub",
+       "url": "https://github.com/Ramzansmith/LLM4Decompile-code",
+       "snippet": "- \\[2023-05-13]: Release V1.5 series. V1.5 are trained with a larger dataset (15B tokens) and a maximum token length of 4,096, with remarkable performance (up to 100% improvement)…",
+       "host": "github.com"
+      }
+     ]
+    },
+    {
+     "id": "2612.26400",
+     "title": "Benchmarking the Energy of Successful AI Goals on the NVIDIA GB10: Readings, Trust and a Public Leaderboard",
+     "abstract": "The energy efficiency of an AI system should be judged by how efficiently it accomplishes useful tasks, not only by how efficiently it generates tokens. The distinction matters most for agents, where extra model calls, retries and wrong answers raise energy without a proportional gain in successful outcomes. Measuring it requires choosing which hardware to count, and the NVIDIA GB10 exposes fifteen energy and power readings. We developed the Agentic LLM Energy Measurement System (A-LEMS), which records all fifteen over every attempt at an AI goal, and used it to build GB10Bench: 1,655 goals on one GB10 system, including a main campaign of 1,361 goals spanning 57 tasks and 6 models, run as single calls and as agents on two serving engines. Agents used 3.6 to 5.1 times as much chip energy per successful goal as single calls, at nearly the same energy per output token. For one goal, reported energy ranged from 3,063 J for the GPU, as measured by NVIDIA's DCGM, to 9,757 J at the board input. The GPU counter, DCGM, the package counter and the board ranked all eight configurations in the same order, yet the lead of the best agent over the runner-up grew from 1.7% on the GPU counter to 5.3% at the board. Comparing readings that cover the same hardware cross-checked every attempt and exposed faulty records that a duration cutoff would have accepted. These findings motivate an outcome-centric, measurement-aware approach to benchmarking AI energy. A-LEMS, the GB10Bench dataset and a reproducible leaderboard let others trace each score to its attempts and repeat the study on their own GB10 systems.",
+     "authors": [
+      "Deepak Panigrahy",
+      "Sirisha Kota",
+      "Alex Flesher",
+      "Aakash Tyagi",
+      "David Kebo Houngninou",
+      "Rabi Mahapatra"
+     ],
+     "published": "2026-12-16T11:34:19Z",
+     "categories": [
+      "cs.PF",
+      "cs.AI",
+      "cs.AR",
+      "cs.LG",
+      "cs.OS"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.26400",
+     "pdf_url": "https://arxiv.org/pdf/2612.26400v1",
+     "insight": {
+      "tldr": "Researchers demonstrate that evaluating artificial intelligence energy efficiency must account for complete task outcomes and full-system hardware readings rather than token generation or graphics processing unit metrics alone.",
+      "problem": "Current artificial intelligence energy benchmarks frequently measure graphics processing unit energy in isolation and fail to account for failed attempts, retries, and incorrect answers inherent in agentic workflows.",
+      "approach": "The authors developed the Agentic LLM Energy Measurement System to record fifteen energy and power readings across 1,655 goals on an NVIDIA GB10 system running single calls and agents.",
+      "key_findings": [
+       "Agents consumed 3.6 to 5.1 times as much chip energy per successful goal as single calls while maintaining nearly the same energy per output token.",
+       "Reported energy for a single goal varied widely from 3,063 Joules for the graphics processing unit via NVIDIA DCGM up to 9,757 Joules at the board input.",
+       "Although different hardware counters ranked configurations in the same order, the performance lead of the best agent over the runner-up expanded from 1.7% on the graphics processing unit counter to 5.3% at the board.",
+       "Comparing multiple readings exposed faulty records that a standard duration cutoff would have accepted."
+      ],
+      "limitations": "Not stated in the provided text.",
+      "why_it_matters": "Evaluating machine learning sustainability based solely on token generation or isolated graphics processing unit counters overlooks significant energy consumption from central processing units, failed agent attempts, and workflow retries.",
+      "tags": [
+       "energy benchmarking",
+       "large language models",
+       "sustainable ai"
+      ],
+      "source": "llm"
+     },
+     "links": [
+      {
+       "title": "GitHub - abhishek085/dgx_spark_benchy: Benchmark for GB10 - Nvidia DGX Spark · GitHub",
+       "url": "https://github.com/abhishek085/dgx_spark_benchy",
+       "snippet": "👉 results/LEADERBOARD.html — the actual numbers, one row per model, plain-language columns. 👉 results/MODEL\\_WIKI.md — which models are worth trying, whether NVIDIA/Hugging…",
+       "host": "github.com"
+      },
+      {
+       "title": "sparkarena (Spark Arena)",
+       "url": "https://huggingface.co/sparkarena",
+       "snippet": "# ⚡ Spark Arena Spark Arena is a community-driven LLM performance leaderboard for the NVIDIA DGX Spark (GB10). We benchmark large language models on real DGX Spark hardware across…",
+       "host": "huggingface.co"
+      },
+      {
+       "title": "GitHub - vtimuchen-lab/qwen38-mtp-gb10-benchmark: Reproducible Qwen3.8-27B Q4/Q6 and llama.cpp MTP benchmarks on NVIDIA GB10 · GitHub",
+       "url": "https://github.com/vtimuchen-lab/qwen38-mtp-gb10-benchmark",
+       "snippet": "For this host and workload, Q4 with MTP10 is the operational default. Q6 may still be useful for instruction-following-sensitive workloads, but this run did not demonstrate a…",
+       "host": "github.com"
+      }
+     ]
+    }
+   ],
+   "more": [
+    {
+     "id": "2612.28671",
+     "title": "SpikeRWKV: Efficient Spatiotemporal Representation Learning with Receptance Weighted Key-Value Modeling for Spiking Vision",
+     "abstract": "Spiking neural networks (SNNs) offer an energy-efficient backbone for event-based vision, where accurate recognition requires both spatial modeling of scene structure and temporal modeling of how events unfold. Spiking Transformers capture global spatial dependencies through self-attention, yet the dense pairwise query-key interactions of self-attention scale quadratically with the number of spatial tokens, ignore spike sparsity, and leave temporal information to the implicit dynamics of spiking neurons. This calls for a spike-compatible framework that couples efficient global spatial aggregation with explicit temporal modeling. To this end, we propose SpikeRWKV, which performs joint spatiotemporal modeling through weighted key-value (WKV) recurrence over binary spikes. Spatially, bidirectional WKV scans along two orthogonal axes aggregate global context with linear complexity. Along time, the Temporal WKV SCAN with learnable decay carries historical spike activity across timesteps in a recurrent state. Selective Spike Gating then introduces channel competition within each head, so that the aggregated responses are selectively transmitted as binary spikes. Experiments show that SpikeRWKV achieves the best accuracy on CIFAR10-DVS and N-Caltech101, matches or exceeds the strongest baselines on CIFAR-10, CIFAR-100, DVS-Gesture and N-CARS, and reaches the best ImageNet-1K accuracy at its $\\sim$16.6M-parameter budget.",
+     "authors": [
+      "Yusen Qiu",
+      "Long Chen",
+      "Jiangrong Shen",
+      "Hongming Xu",
+      "Shuo Yu",
+      "Qi Xu",
+      "Hongwei Ge"
+     ],
+     "published": "2026-12-17T13:34:24Z",
+     "categories": [
+      "cs.CV",
+      "cs.AI"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.28671",
+     "pdf_url": "https://arxiv.org/pdf/2612.28671v1",
+     "insight": null,
+     "links": null
+    },
+    {
+     "id": "2612.22795",
+     "title": "BEP: Enforcing Energy Budgets for Individual Sessions in Adaptive Video Streaming",
+     "abstract": "Delivering high quality of experience (QoE) within a limited energy budget is challenging for adaptive bitrate (ABR) streaming. However, fixed energy weights cannot directly constrain individual session consumption under varying network conditions. We propose Budget Enforcement via Projection (BEP), which preserves the BOLA bitrate proposal, estimates the energy required for the remaining video, and adaptively allocates surplus energy to constrain each bitrate decision. Experiments on network traces demonstrate that BEP meets a 3.50 Wh budget in 92.9% of sessions, compared with 73.6% for weighted BOLA, while achieving comparable QoE. At a relative budget of 90% of BOLA energy, BEP improves adherence from 96.3% to 96.9% and QoE from 1.556 to 1.584 over uniform allocation with a safety margin of 0.90. Under the same relative budget, It achieves 96.6% adherence on smartphone power model. These results demonstrate the value of adaptive allocation for controlling energy consumption at the session level.",
+     "authors": [
+      "Yikang Qiao",
+      "Desen Zha",
+      "Jianye Zeng",
+      "Junchen Liu",
+      "Duan Huang"
+     ],
+     "published": "2026-12-14T17:51:47Z",
+     "categories": [
+      "cs.CV"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.22795",
+     "pdf_url": "https://arxiv.org/pdf/2612.22795v1",
+     "insight": null,
+     "links": null
+    },
+    {
+     "id": "2612.21580",
+     "title": "Build on Recall: Query-reusable Just-in-Time Construction for On-Device Agent Memory",
+     "abstract": "Agent memory is a key component of modern agentic systems. Existing agent memory typically involves three parts: memory construction, retrieval, and answer generation. Among them, memory construction often relies on multiple LLM calls to organize memory histories, introducing substantial time and token overhead. While this design can leverage powerful serving models to maintain high-quality long-term memories, it becomes costly when deployed on-device. On edge devices, token computation directly translates into repeated forward passes on local accelerators such as NPUs, increasing energy consumption and occupying limited system resources. To address these issues, we propose a just-in-time construction framework for agent memory. Instead of eagerly constructing memories when they are written into the memory store, we store raw memory regions with zero LLM cost to preserve the original information. Memory construction is performed on demand only after the query triggers memory regions, and the constructed long-term memory is retained for future reuse. This design exploits the locality and reusability of memory access. In addition, we introduce a prefix-aligned construction-answering pipeline that decouples answering and memory construction, and moves construction out of the end-to-end critical path. By organizing the contexts of the two LLM calls with a shared prefix, the construction task can reuse the KV cache generated during answering, substantially reducing its prefill computation cost and user-visible latency. Experiments across six datasets from three long-term memory benchmarks demonstrate that our approach generalizes across diverse workloads and scales, substantially reducing construction cost and response latency while maintaining strong answer accuracy.",
+     "authors": [
+      "Kuai Yu",
+      "Shengwen Liang"
+     ],
+     "published": "2026-12-14T06:32:06Z",
+     "categories": [
+      "cs.AI",
+      "cs.LG"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.21580",
+     "pdf_url": "https://arxiv.org/pdf/2612.21580v1",
+     "insight": null,
+     "links": null
+    },
+    {
+     "id": "2612.22185",
+     "title": "Kirchhoff-inspired Graph Neural Network for Building Energy Modeling",
+     "abstract": "Accurate multi-zone indoor temperature prediction supports energy-efficient building operation, but requires capturing thermal interactions whose effective behavior is difficult to specify in real buildings. Building topology identifies which zones exchange heat, while outdoor conditions, solar radiation, HVAC systems, and occupancy contribute through distinct physical mechanisms. Representing a building as a graph captures its connectivity, but does not by itself describe how different sources contribute to temperature evolution. Prescribing heat-transfer equations introduces additional assumptions that may limit the model's ability to capture unresolved or partially observed effects. The challenge is therefore to preserve the structure of thermal interactions while retaining sufficient flexibility to learn their behavior from measurements. We propose Kirchhoff-inspired Graph Neural Network (KGNN) that preserves building topology, typed thermal interactions, and additive temperature updates within a heat-balance formulation, while learning edge-level heat-flow functions directly from data. Rooms, outdoor environment, HVAC heating and cooling, HVAC ventilation, solar gains, and occupancy are represented as structured graph components, enabling distinct interaction mechanisms to be learned for different physical sources. We evaluate on an extensive real-world building dataset under varying data availability and operating conditions, comparing it against data-driven and physics-constrained baselines and conducting architectural ablations. The results demonstrate accurate and physically plausible predictions and show that more restrictive physical constraints can reduce predictive accuracy without improving physical consistency. These findings support preserving topology, interaction types, and heat-balance structure while learning the functions governing individual thermal contributions.",
+     "authors": [
+      "Leandro Von Krannichfeldt",
+      "Vinay Sharma",
+      "Ján Drgoňa",
+      "Kristina Orehounig",
+      "Olga Fink"
+     ],
+     "published": "2026-12-14T13:03:53Z",
+     "categories": [
+      "eess.SY",
+      "cs.LG"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.22185",
+     "pdf_url": "https://arxiv.org/pdf/2612.22185v1",
+     "insight": null,
+     "links": null
+    },
+    {
+     "id": "2612.20673",
+     "title": "Scalable Environment for Parallel Population-Based Optimization",
+     "abstract": "We present a scalable programming environment for parallel population-based single-objective optimization. The environment enables developers to transform sequential solvers into parallel implementations with minimal code modifications or develop new parallel solvers from scratch. It combines coarse-grained parallelism across CPU threads and distributed processes with fine-grained GPU acceleration for asynchronous evaluation of candidate solutions. The population is partitioned into subpopulations, further divided into smaller chunks. Each subpopulation is assigned to a CPU thread that generates candidate solutions and submits them to the GPU for asynchronous evaluation in chunks. For distributed execution, the environment supports exchanging information about the best solutions across computing nodes. It also enables independent optimization runs to execute in parallel, facilitating algorithm evaluation and development. The environment is evaluated using differential evolution and its variants, jDE and L-SHADE, on the Weierstrass function and the CEC'17 and CEC'13 LSGO benchmark suites. Experimental results show that parallel execution substantially increases evaluation throughput while reducing runtime and energy consumption, thereby improving optimization performance. The best hybrid CPU--GPU configuration achieved a speedup of 685.4$\\times$ with four GPUs and reduced energy consumption by 99.7% with two GPUs, relative to single-threaded CPU execution. Compared with EvoX and EvoTorch, the environment demonstrates promising scalability in CPU-thread-based execution and competitive performance in GPU-accelerated optimization.",
+     "authors": [
+      "Borko Bošković",
+      "Blaž Pšeničnik",
+      "Jan Popič",
+      "Aljaž Brest",
+      "Janez Brest"
+     ],
+     "published": "2026-12-13T11:29:25Z",
+     "categories": [
+      "cs.DC",
+      "cs.NE"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.20673",
+     "pdf_url": "https://arxiv.org/pdf/2612.20673v1",
+     "insight": null,
+     "links": null
+    },
+    {
+     "id": "2612.24195",
+     "title": "UniBody: One Decoder Is Enough for Label-Free Acceleration of SAM 3D Body",
+     "abstract": "Whole-body 3D human mesh recovery pipelines such as SAM~3D~Body have set a strong standard for accurate 3D reconstruction from a single image. Their accelerated successors have aimed at speeding up this reconstruction without sacrificing accuracy. However, they remain architecturally bottlenecked: by decoupling body and hand estimation, these methods encode two high-resolution hand crops per person, decode them separately, and then combine their outputs through heuristic functions. This per-person branching limits not only the throughput, but also the scaling to multi-person scenes. We present UniBody, a unified, single-decoder design that discards the separate hand decoder and heuristic fusion, feeding tokens from one body crop and two low-resolution hand crops directly into the body decoder. UniBody is distilled from Fast SAM~3D~Body on unlabeled images and reads around a third of the vision tokens, while outperforming or matching its teacher within a small pre-defined margin on all metrics and benchmarks. We demonstrate that single-decoder unification enables aggressive token reductions: UniBody runs $1.8\\times$ faster than Fast SAM~3D~Body for one person and $3.1\\times$ for 16 ($8.9\\times$ and $7.5\\times$ faster than SAM~3D~Body). It also needs $2.3\\times$ less GPU energy per frame than its teacher for one person and $3.3\\times$ for 16, exceeding the corresponding speedups, and it processes four people for about the energy that its teacher spends on one. No baseline we evaluate is both more energy-efficient and more accurate.",
+     "authors": [
+      "Dara Varam",
+      "Taraneh Aminosharieh Najafi",
+      "David Atienza"
+     ],
+     "published": "2026-12-15T10:40:52Z",
+     "categories": [
+      "cs.CV",
+      "eess.IV"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.24195",
+     "pdf_url": "https://arxiv.org/pdf/2612.24195v1",
+     "insight": null,
+     "links": null
+    }
+   ]
+  },
+  {
+   "key": "eess.SY",
+   "title": "eess.SY · Systems and Control",
+   "name": "Systems and Control",
+   "focus": "battery management systems: state-of-charge and state-of-health estimation, degradation modelling and remaining useful life prediction",
+   "categories": [
+    "eess.SY",
+    "eess.SP",
+    "cs.LG",
+    "stat.ML",
+    "physics.app-ph",
+    "cond-mat.mtrl-sci"
+   ],
+   "overview": "Recent research in battery management systems addresses state-of-health estimation, degradation modelling, and remaining useful life prediction. Investigators have introduced an interpretable state-of-health equation for real-time energy management and the MetaLife framework for early lifetime prediction. Additionally, studies present an enhanced multi-timescale thermal Doyle-Fuller-Newman model and a charge-density-informed machine learning interatomic potential for reactive interfaces.",
+   "beyond": [
+    {
+     "title": "Journal of Power Sources | Vol 695, 15 December 2026 | ScienceDirect.com by Elsevier",
+     "url": "https://www.sciencedirect.com/journal/journal-of-power-sources/vol/695/suppl/C",
+     "snippet": "When trained using only 20% of the labeled full-life-cycle dataset, multiple machine learning models achieve low SOH prediction errors, with RMSE, MAE, and MAPE below 1%. These…",
+     "host": "sciencedirect.com"
+    },
+    {
+     "title": "State of health prediction for power batteries based on fusion of KAN and physics-informed neural networks | Scientific Reports",
+     "url": "https://www.nature.com/articles/s41598-026-81511-z",
+     "snippet": "# Abstract Integrates the Kolmogorov-Arnold network (KAN) with Physics-Informed Neural Networks (PINN) to construct a PIKAN model for batteries under cross operating conditions is…",
+     "host": "nature.com"
+    },
+    {
+     "title": "Measurement Protocol Dependence in Early-Life Lithium-Ion Battery State-of-Health Estimation: A Controlled Study Using NASA PCoE Cells",
+     "url": "https://www.mdpi.com/2032-6653/17/11/613/pdf",
+     "snippet": "# NASA PCoE Cells ## 1. Introduction Machine learning approaches include feature-engineered tree ensembles and other data-driven methods . Prior work has shown that early-cycle…",
+     "host": "mdpi.com"
+    },
+    {
+     "title": "Sensing- and Compute-Budget Limits of On-Board State-of-Health Estimation for Lithium-Ion Batteries: A Cell-Wise Benchmark",
+     "url": "https://www.mdpi.com/2313-0105/12/12/513",
+     "snippet": "# Abstract A 5-byte integer model of the window traversal time reached a root-mean-square error of 0.0133 SoH and a 44-byte ridge model 0.0108. Under another discharge protocol or…",
+     "host": "mdpi.com"
+    }
+   ],
+   "featured": [
+    {
+     "id": "2612.20575",
+     "title": "Distilling Electrochemical Battery Aging into Interpretable SOH Equation for Degradation-Aware Energy Management",
+     "abstract": "Degradation-aware scheduling of building batteries needs an aging model that remains accurate for long-term operation, is physically admissible, and is cheap enough to sit inside second-resolution nonlinear optimization. Electrochemical models meet the first two requirements but not the third, whereas throughput, rainflow and neural surrogates trade physical structure for tractability. We calibrate a single-particle model with electrolyte (SPMe) on yearly battery aging dataset, selecting ethylene-carbonate (EC) reaction-limited solid-electrolyte-interphase growth and stress-driven active-material loss, and distil it by physics-informed symbolic regression (PIML-SR) into a four-parameter SOH equation driven by elapsed time, cumulative SOC$^2$ and cumulative C-rate$^2$. The frozen equation passes four physics gates and, run fully open loop over the 47,908-point real battery aging trajectory, reaches an SOH RMSE of 1.30\\%, against 9.15 and 5.55\\% for LSTM and Transformer surrogates. Embedded in a two-layer (24~h/15~min and 15~min/1~s) building energy management system with weekly battery-management feedback, it lowers physical SOH loss by 0.71 percentage points (21.0\\% relative) against a throughput-penalty controller at a matched 30-day bill. Over a 365-day simulation under a dynamic tariff indexed to 30-min wholesale spot prices, the Lifetime-Opt strategy reduces SOH loss from 15.28 to 12.26\\% for a 9.97\\% higher bill.",
+     "authors": [
+      "Dafang Zhao",
+      "Yang Deng",
+      "Ittetsu Taniguchi"
+     ],
+     "published": "2026-12-13T09:23:08Z",
+     "categories": [
+      "eess.SY"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.20575",
+     "pdf_url": "https://arxiv.org/pdf/2612.20575v1",
+     "insight": {
+      "tldr": "Researchers have distilled complex electrochemical battery aging physics into an interpretable, four-parameter state-of-health equation that can run inside real-time building energy management systems.",
+      "problem": "Degradation-aware scheduling of building batteries requires an aging model that remains accurate over long-term operations, adheres to physical laws, and is computationally inexpensive enough to operate within second-resolution nonlinear optimization frameworks.",
+      "approach": "The authors calibrate a single-particle model with electrolyte (SPMe) on a yearly battery aging dataset, focusing on ethylene-carbonate reaction-limited solid-electrolyte-interphase growth and stress-driven active-material loss. They then distill this model using physics-informed symbolic regression (PIML-SR) into a four-parameter state-of-health (SOH) equation driven by elapsed time, cumulative SOC$^2$, and cumulative C-rate$^2$.",
+      "key_findings": [
+       "The frozen SOH equation passes four physics gates and achieves an SOH root mean square error (RMSE) of 1.30% over a 47,908-point real battery aging trajectory, compared to 9.15% and 5.55% for LSTM and Transformer surrogates respectively.",
+       "When embedded in a two-layer building energy management system, the degradation-aware controller lowers physical SOH loss by 0.71 percentage points (21.0% relative) compared to a throughput-penalty controller at a matched 30-day electricity bill.",
+       "Over a 365-day simulation under dynamic tariffs, the Lifetime-Opt strategy reduces SOH loss from 15.28% to 12.26% (a 3.01 percentage point or 19.7% relative reduction) in exchange for a 9.97% higher electricity bill.",
+       "The annual simulation showed little change in thermal comfort while achieving substantial reductions in battery degradation."
+      ],
+      "limitations": "Not stated in the provided text.",
+      "why_it_matters": "It bridges the gap between computationally expensive electrochemical models and fast, but physically unconstrained, data-driven surrogates, enabling battery management systems to account for both calendar aging at rest and cycle aging during operation within real-time optimization.",
+      "tags": [
+       "battery degradation",
+       "symbolic regression",
+       "energy management"
+      ],
+      "source": "llm"
+     },
+     "links": [
+      {
+       "title": "GitHub - USTC-AI4EEE/PIKAN: PIKAN for Lithium-ion Battery SOH Estimation · GitHub",
+       "url": "https://github.com/USTC-AI4EEE/PIKAN",
+       "snippet": "This study proposes the Physics-Informed Kolmogorov-Arnold Network (PIKAN), establishing a novel interpretable symbiotic co-evolution mechanism that combines and jointly optimizes…",
+       "host": "github.com"
+      },
+      {
+       "title": "A Self-attention Knowledge Domain Adaptation Network for Commercial Lithium-ion Batteries State-of-Health Estimation under Shallow Cycles",
+       "url": "https://huggingface.co/datasets/Chelsea707/arxiv-cs-2020-2025-pdfs/resolve/0833d2f8f476fc5120d9eeae761c8ca45b269d62/data/2023/2304_05xxx/2304.05084.pdf?download=true",
+       "snippet": "# under Shallow Cycles ## Abstract However, the batteries in real-world applications usually work in the partial SOC range under shallow-cycle conditions and follow different…",
+       "host": "huggingface.co"
+      },
+      {
+       "title": "GitHub - Jerry-124/battery-soc-soh-aging-estimation: Lithium-ion battery SOC/SOH estimation with a 2-RC ECM, EKF/UKF, measured-data validation, and aging-aware adaptation. · GitHub",
+       "url": "https://github.com/Jerry-124/battery-soc-soh-aging-estimation",
+       "snippet": "- CALCE DST parameter identification with independent CALCE FUDS SOC validation. - Full-life CALCE CX2-3 capacity-retention and pulse-resistance analysis across 1,185 diagnostic…",
+       "host": "github.com"
+      }
+     ]
+    },
+    {
+     "id": "2612.23565",
+     "title": "Context-aware battery lifetime prediction across heterogeneous aging scenarios",
+     "abstract": "Accurate early prediction of lithium-ion battery lifetime is essential for accelerating cell development yet remains challenging across heterogeneous aging conditions. Variations in battery chemistry, operating temperature, and voltage window affect how early electrochemical signals relate to cycle life, making it difficult for existing data-driven models to simultaneously achieve high accuracy, low-data stability and computational scalability. Here, we present MetaLife, a context-aware framework that encodes these physical and operational conditions as metadata, with explicit residual correction to a base estimator built from early degradation spectra and statistical priors. This framework enables a robust prediction across diverse battery conditions with improved accuracy and efficiency. Validated on 707 cells from eight public datasets across multiple prediction scenarios, MetaLife achieves an overall MAPE of 14.9%, outperforming the state-of-the-art model (16.1%) with stronger low-data stability. Furthermore, metadata encoding scales input features linearly with training cells rather than quadratically as in the existing models, cutting the training time from hours to a minute. This scalability makes pooled pretraining across hundreds of cells practical, effectively reducing prediction error when transferring to new battery systems with limited training data and cycles. Overall, MetaLife establishes an accurate, scalable foundation for early lifetime assessment, lowering experimental burdens across emerging battery technologies.",
+     "authors": [
+      "Peiheng Lai",
+      "Chenhang Zheng",
+      "Hao Wu",
+      "Hao Cheng",
+      "Mingyu Luo",
+      "Ting Wang",
+      "Bing Li",
+      "Viktor Korzhikov-Vlakh",
+      "Xiaohe Song",
+      "Kay Chen Tan",
+      "Minggang Zeng",
+      "Ming Yang"
+     ],
+     "published": "2026-12-15T01:56:14Z",
+     "categories": [
+      "physics.comp-ph",
+      "cond-mat.mtrl-sci"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.23565",
+     "pdf_url": "https://arxiv.org/pdf/2612.23565v1",
+     "insight": {
+      "tldr": "Researchers have developed a context-aware framework called MetaLife to predict lithium-ion battery lifetime early in their lifecycle across diverse aging conditions. The model achieves high accuracy while significantly reducing training times compared to existing state-of-the-art architectures.",
+      "problem": "Variations in battery chemistry, operating temperature, and voltage window alter how early electrochemical signals correspond to cycle life, making it difficult for existing data-driven models to simultaneously maintain high accuracy, low-data stability, and computational scalability.",
+      "approach": "The authors introduce MetaLife, a framework that encodes physical and operational conditions as metadata alongside early degradation spectra and statistical priors. It uses a lightweight metadata encoder to apply explicit physical-context residual corrections to a base lifetime estimator.",
+      "key_findings": [
+       "Validated on 707 cells from eight public datasets, MetaLife achieves an overall mean absolute percentage error (MAPE) of 14.9%, outperforming the state-of-the-art model at 16.1%.",
+       "Metadata encoding scales input features linearly with training cells rather than quadratically, cutting training time from hours to a minute.",
+       "Pooled pretraining across hundreds of cells effectively reduces prediction error when transferring to new battery systems with limited training data and cycles.",
+       "The framework incorporates three complementary inputs: an intra-cell degradation spectrum, statistical priors, and contextual metadata."
+      ],
+      "limitations": "Not stated in the provided text.",
+      "why_it_matters": "For battery management systems, early and accurate lifetime assessment under heterogeneous operating and environmental conditions reduces experimental burdens and accelerates cell development across emerging battery technologies.",
+      "tags": [
+       "battery lifetime",
+       "machine learning",
+       "metadata encoding"
+      ],
+      "source": "llm"
+     },
+     "links": [
+      {
+       "title": "Revisions | OpenReview",
+       "url": "https://openreview.net/revisions?id=NscUbSg6j9",
+       "snippet": "# Revision History for Battery lifetime prediction across... conditions, thus raise doubts regarding their extensive applicability. Here we introduce BatLiNet, a deep learning…",
+       "host": "openreview.net"
+      },
+      {
+       "title": "Paper page - BatteryMFormer: Multi-level Learning for Battery Degradation Trajectory Forecasting",
+       "url": "https://huggingface.co/papers/2605.27044",
+       "snippet": "Papers # BatteryMFormer: Multi-level Learning for Battery Degradation Trajectory Forecasting Ruifeng Tan HKUSTGZ Upvote 1 ## Abstract BatteryMFormer uses a multi-level Transformer…",
+       "host": "huggingface.co"
+      },
+      {
+       "title": "GitHub - bitlap/paper-notes: 论文阅读计划及笔记 · GitHub",
+       "url": "https://github.com/bitlap/paper-notes",
+       "snippet": "寿命和性能相关 - Detection of abnormal SOH estimates in battery field data using statistical learning - Battery lifetime prediction across diverse ageing conditions with inter-cell deep…",
+       "host": "github.com"
+      }
+     ]
+    },
+    {
+     "id": "2612.28995",
+     "title": "Multi-Timescale Thermal Doyle-Fuller-Newman Model of LiFePO4 4680 Cells for Dynamic Loads from Milliseconds to Hours",
+     "abstract": "Battery-management models are increasingly derived from physics-based models that must hold over the time scales of a dynamic load. We present a multi-timescale thermal Doyle-Fuller-Newman model (MT-TDFN) of a 15 A h LiFePO4/graphite 4680 cell. Four elements, each the continuum form of a particle-scale process, are added to a thermal Doyle-Fuller-Newman model: double layers at both electrodes with a resistive cathode surface film; an exchange current set by the fixed compositions of the two coexisting phases; ten populations of cathode particles that switch between charge and discharge branches and relax over seconds to hours; and a resistive lithiated shell that grows toward the end of a discharge. Identified window by window on 54 h of pulse, rest and titration data, the model has RMS errors of at most 0.17 m$Ω$ over the first second after current steps, 0.42 m$Ω$ for the 10 s pulse resistance between 27 and 90 % state of charge and 4.4 mV for the rest voltage after titration; the delivered charge at 1C and 2C is within 0.5 %. On a dynamic profile not used for identification the voltage error is 13.4 mV RMS, against 19.1 mV without these elements, and the can-temperature error 0.45 K.",
+     "authors": [
+      "Remus Teodorescu",
+      "Nicolai A. Weinreich",
+      "Muhittin Berke Bilgin",
+      "Wenzel Prochazka",
+      "Franz Pichler"
+     ],
+     "published": "2026-12-17T15:56:13Z",
+     "categories": [
+      "physics.chem-ph",
+      "cond-mat.mtrl-sci",
+      "eess.SY"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.28995",
+     "pdf_url": "https://arxiv.org/pdf/2612.28995v1",
+     "insight": {
+      "tldr": "Researchers have developed a multi-timescale thermal Doyle-Fuller-Newman model for LiFePO4 4680 cells that accurately captures dynamic loads from milliseconds to hours. The enhanced physics-based model accounts for interfacial charging, phase transformations, hysteresis, and slow relaxations.",
+      "problem": "Physics-based battery models often fail to span the wide temporal spectrum required for dynamic loads—ranging from millisecond interface charging and high-frequency impedance to hours of voltage relaxation and thermal settling—especially in LiFePO4 cells which exhibit complex two-phase transformations and hysteresis.",
+      "approach": "The authors present a multi-timescale thermal Doyle-Fuller-Newman (MT-TDFN) model of a 15 A h LiFePO4/graphite 4680 cell by adding four continuum-form elements to a thermal DFN model: double layers with a resistive cathode surface film, a fixed-composition exchange current, ten populations of cathode particles that switch branches and relax over seconds to hours, and an inward-growing resistive lithiated shell. The model is solved using an implicit finite-volume method and identified window by window using pulse, rest, titration, and discharge data.",
+      "key_findings": [
+       "The model achieves root-mean-square errors of 0.03 to 0.17 mΩ over the first second after current steps, and 0.26 to 0.42 mΩ for 10 s pulse resistance.",
+       "On an independent 30 min dynamic profile, the voltage error is 13.4 mV RMS compared to 19.1 mV for a standard thermal DFN model without the added elements.",
+       "The can-temperature is tracked with an RMS error of 0.45 K on the dynamic profile, confirming the accuracy of the computed heat.",
+       "Delivered charge at 1C and 2C rates matches measurements within 0.5%."
+      ],
+      "limitations": "The recovery in the first minutes after a full discharge remains the largest difference between the model and measurements.",
+      "why_it_matters": "Battery management systems rely on reference models to generate training data for state-of-charge, state-of-health, and remaining useful life estimators. Providing a physics-based model that holds across millisecond-to-hour timescales prevents voltage jump errors at current steps and accurately handles hysteresis and thermal-electrochemical coupling in large 4680 cells.",
+      "tags": [
+       "battery management systems",
+       "physics-based models",
+       "lifepo4 4680 cells"
+      ],
+      "source": "llm"
+     },
+     "links": [
+      {
+       "title": "GitHub - Battery-Intelligence-Lab/multiscale-coupling: Repository for the paper \"multiscale coupling of surface temperature with solid diffusion in large lithium-ion pouch cells\" · GitHub",
+       "url": "https://github.com/Battery-Intelligence-Lab/multiscale-coupling",
+       "snippet": "A reduced-order battery electrochemical-thermal model was derived by simplifying the Doyle--Fuller--Newman (DFN) model to simulate the cell temperature and voltage responses (full…",
+       "host": "github.com"
+      },
+      {
+       "title": "GitHub - EloiseTredenick/DFN-P2D-Uniform-Matlab-NMC-LFP-LiIon-Batteries: Code to simulate the DFN (Doyle-Fuller-Newman) or P2D (psuedo-2D) model · GitHub",
+       "url": "https://github.com/EloiseTredenick/DFN-P2D-Uniform-Matlab-NMC-LFP-LiIon-Batteries",
+       "snippet": "# Repository navigation * NotificationsYou must be signed in to change notification settings * Fork1 (1) * Star3 (3)You must be signed in to star a repository [...] # Folders and…",
+       "host": "github.com"
+      },
+      {
+       "title": "GitHub - scott-moura/fastDFN: Fast Doyle-Fuller-Newman (DFN) Electrochemical-Thermal Battery Model Simulator · GitHub",
+       "url": "https://github.com/scott-moura/fastDFN",
+       "snippet": "# Folders and files | Name | Name | Last commit message | Last commit date | | --- | --- | --- | --- | | bisection\\_dfn\\_fnew.m | bisection\\_dfn\\_fnew.m | | | |…",
+       "host": "github.com"
+      }
+     ]
+    }
+   ],
+   "more": [
+    {
+     "id": "2612.23832",
+     "title": "FACTO-ACKS2: A charge-density-informed machine learning interatomic potential for reactive electrode-electrolyte interfaces",
+     "abstract": "Machine learning interatomic potentials (MLIPs) have substantially advanced atomistic simulations of bulk materials, yet their application to lithium-ion battery solid-electrolyte interfaces (SEIs) remains challenging. Electrochemical reactions involve charge transfer, interfacial polarization, and variable ionic charge states, thus demanding an explicitly long-range electrostatic interaction formulation, whereas existing electrostatic MLIPs rely either on arbitrary partial-charge partitioning or on latent charges without self-consistent charge equilibration. Here we introduce FACTO-ACKS2, a charge-density-informed framework that couples a local equivariant FACTO model with our proposed core-valence Atom-Condensed Kohn-Sham DFT Approximated to Second Order (ACKS2) nonlocal self-consistent electrostatic module. The framework is trained end-to-end against smeared reciprocal-space charge densities together with total energies and atomic forces, without requiring partition-derived atomic charge labels. We further construct a dataset containing more than 124 thousand interfacial configurations for metallic Li, lithiated graphite, and lithiated silicon anodes, paired with electrolyte formulations covering 3 common lithium salts, 20 primary electrolyte solvents, and 20 additives. Extensive evaluations demonstrate that FACTO-ACKS2 not only achieves high accuracy within explored formulation spaces, but also generalizes robustly across long-timescale reactive trajectories, large-size interfacial systems, and even solvent and additive molecules unseen in our training set. Overall, by integrating reciprocal-space charge density, energy, and force supervision, FACTO-ACKS2 enables predictive, first-principles-accurate simulations of complex electrochemical interfaces while maintaining explicit electronic fidelity.",
+     "authors": [
+      "Taiping Hu",
+      "Runze Liu",
+      "Li Fu",
+      "Chang Han",
+      "Siyuan Liu",
+      "Tianze Zheng",
+      "Sheng Gong",
+      "Bin Jin",
+      "Xinyan Wang",
+      "Wen Yan",
+      "Kuang Yu",
+      "Shenzhen Xu"
+     ],
+     "published": "2026-12-15T06:20:56Z",
+     "categories": [
+      "cond-mat.mtrl-sci"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.23832",
+     "pdf_url": "https://arxiv.org/pdf/2612.23832v1",
+     "insight": null,
+     "links": null
+    }
+   ]
+  }
+ ]
+}
