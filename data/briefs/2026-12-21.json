@@ -1,0 +1,215 @@
+{
+ "date": "2026-12-21",
+ "issued": "2026-12-21T14:21:33.077591+00:00",
+ "total": 781,
+ "sections": [
+  {
+   "key": "cs.CL",
+   "title": "cs.CL · Computation and Language",
+   "name": "Computation and Language",
+   "focus": "conversational AI, dialogue systems, LLM agents and retrieval-augmented generation",
+   "lede": "5 new preprints in cs.CL · Computation and Language matched the desk's interests today.",
+   "papers": [
+    {
+     "id": "2612.30413",
+     "title": "Ask Less, Ask Right: Evaluating Multi-Turn History Taking in Single- and Multi-Specialty Clinical LLM Agents",
+     "abstract": "LLM doctors are increasingly popular due to their accessibility, speed and low cost. However, most benchmarks evaluating them are exam-style MCQs - where the full case history is available ab initio and 4 options are provided. Whereas, in the real clinics, patients arrive with an initial complaint, and clinicians ask questions to uncover key case information to make a diagnosis i.e. a multi-turn conversation. Several works examine the drop in performance from exam-style benchmarks to realistic multi-turn settings without 4 answer choices (i.e. free text evaluation). Recently, Multi-agent clinical LLM frameworks, which mimic a hospital -- with various agents specializing in different fields of medicine -- have emerged as the new standard for LLM medical diagnosis. However, Multi-agent frameworks have only been evaluated on exam-style benchmarks. Remedying this, we measure the deterioration of single and multi-agents when switching from these benchmarks to the realistic multi-turn free text setup across $1{,}389$ cases ($1{,}269$ MedQA and $120$ NEJM). Importantly, both frameworks are given the same limit on the number of questions they can ask. On MedQA, single-agent frameworks drop from $85.0\\%$ to $39.8\\%$, multi-agents drop from $84.6\\%$ to $46.4\\%$. This reduction in deterioration is backed by the higher fraction of patient facts uncovered through conversations. While the gap has reduced in multi-agent frameworks, it is still significant. To this end, we propose techniques including better architectures (the hub) and applying post-training techniques through GRPO-RLVR (left for future work) to improve the doctor's question asking abilities.",
+     "authors": [
+      "Aniruddha Mukherjee",
+      "Adithya Ubaradka",
+      "Hrishikesh Haritas"
+     ],
+     "categories": [
+      "cs.CL",
+      "cs.AI",
+      "cs.CE"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.30413",
+     "pdf_url": "https://arxiv.org/pdf/2612.30413",
+     "published": "2026-12-21",
+     "summary": "LLM doctors are increasingly popular due to their accessibility, speed and low cost.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.30914",
+     "title": "Toward LLM-PROMs: Reconstructing Standardized Vision Health Questionnaire Scores from Open-Ended Human-AI Dialogues",
+     "abstract": "Patient-reported outcome measures (PROMs) capture the patient's perspective on their health, but their repetitive, static questionnaire format burdens patients and limits compliance. We investigate LLM-PROMs, where an LLM conducts a free-form, personalized interview in place of fixed questionnaire items, and study whether standardized PROM scores can be reconstructed from the resulting dialogue. Focusing on the NEI VFQ-25 vision-related quality-of-life questionnaire, we collect a novel dataset of 522 chatbot interviews paired with the reference questionnaire, and train regression models on frozen text-embedding representations of the dialogue to predict the composite score. We systematically compare 15 embedding models, five task instruction configurations, two regression architectures, and varying training set sizes. The strongest embedding model reaches a Pearson correlation of 0.79 at a mean absolute error of 5.98 on the 0-100 scale, with well-scaled, unbiased predictions and near-optimal performance from as few as 100 training samples. Our component-wise analysis shows that the choice of embedding model matters most, that task instructions can substantially optimize the embedding space, and that simple mean pooling suffices for the regression model. These results provide first evidence that LLM-PROMs are feasible and offer practical guidance for extending the approach to other questionnaires and domains.",
+     "authors": [
+      "Tobias Schneider",
+      "Corinna Schmalohr",
+      "Lorenz Sparrenberg",
+      "Jan Henrik Terheyden",
+      "Rafet Sifa"
+     ],
+     "categories": [
+      "cs.CL",
+      "cs.LG"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.30914",
+     "pdf_url": "https://arxiv.org/pdf/2612.30914",
+     "published": "2026-12-21",
+     "summary": "Patient-reported outcome measures (PROMs) capture the patient's perspective on their health, but their repetitive, static questionnaire format burdens patients and limits compliance.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.30089",
+     "title": "AffectLedger: Preserving Affective Evidence and Reconstructing Longitudinal Context for LLM Agents",
+     "abstract": "For memory-augmented LLM agents, retaining a longitudinal history does not guarantee that downstream reasoning receives the relevant evidence or its cross-time relationships. This gap is especially salient in affective histories, where interpreting local expressions often requires relating observations across interactions. We investigate longitudinal context construction through two complementary dimensions: historical evidence availability and cross-time representation. We introduce AffectLedger, a host-modular memory layer that separates persistent evidence preservation from access-time longitudinal context construction. At write time, it retains source-grounded local affective observations in an append-only Ledger. At memory access, it first assembles relevant observations into a bounded historical evidence sequence, then reconstructs compact, evidence-linked claims that make their supported cross-time relationships explicit. These claims supplement the existing memory Host's context without modifying its native memory procedures. Across five heterogeneous Hosts and two CloneMem history scales, AffectLedger improves accuracy in all ten comparisons (+3.10--13.98 percentage points). Controlled studies show that assembled evidence contributes utility before reconstruction, while relation-aware reconstruction produces shorter supplements with accuracy comparable to generic reconstruction. Compared with a persistent-account-plus-raw design, AffectLedger matches accuracy at 100k using 92.3% fewer added downstream tokens, with an accuracy--context trade-off at 500k. Additional benchmarks show task-dependent benefits in integrating and updating distributed histories. These findings highlight the complementary utility of constructing explicit longitudinal context from revisitable evidence.",
+     "authors": [
+      "Rui Zhang"
+     ],
+     "categories": [
+      "cs.AI",
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.30089",
+     "pdf_url": "https://arxiv.org/pdf/2612.30089",
+     "published": "2026-12-21",
+     "summary": "For memory-augmented LLM agents, retaining a longitudinal history does not guarantee that downstream reasoning receives the relevant evidence or its cross-time relationships.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.30616",
+     "title": "THIRD-ARC: Diagnosing Perceptual Bottlenecks of LLM Agents in Interactive Games with Unknown Rules",
+     "abstract": "We introduce THIRD-ARC, a framework for evaluating LLM agents' perception via their action-selection reports, using textual integer-grid observations in ARC-AGI-3, which is a benchmark of interactive games with unknown rules, controls, and goals. It automatically labels screen changes and uses an LLM judge to compare them with agents' reports, identifying omissions, inaccurate descriptions, and unsupported claims; it evaluates what agents write, not their internal states. Across four models, errors vary by model and change type; even explicitly reported changes are sometimes misdescribed. To test whether detected errors hinder progress, we resume execution from identical states and histories, with and without a message describing a selected unreported or misreported change. The intervention improves reporting accuracy for the selected changes and increases aggregate level attainment in both Qwen3.8-Max and Opus5, consistent with the diagnosed errors having limited progress at some of the tested points. Code and data are available at https://github.com/third-intelligence/THIRD-ARC.",
+     "authors": [
+      "Jin Nakamura",
+      "Naoki Takahashi",
+      "Yoshihide Sawada",
+      "Fumiya Uchiyama",
+      "Shota Takashiro",
+      "Masanori Koyama",
+      "Kohei Hayashi"
+     ],
+     "categories": [
+      "cs.AI",
+      "cs.CL",
+      "cs.LG"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.30616",
+     "pdf_url": "https://arxiv.org/pdf/2612.30616",
+     "published": "2026-12-21",
+     "summary": "We introduce THIRD-ARC, a framework for evaluating LLM agents' perception via their action-selection reports, using textual integer-grid observations in ARC-AGI-3, which is a benchmark of interactive games with unknown rules, controls, and goals.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.30091",
+     "title": "When Does Reranking Resolve Conflicts in Conversational Memory?",
+     "abstract": "Conversational memory systems frequently retrieve conflicting reports of past states, yet standard benchmark replays conflate delivering relevant evidence with selecting the report that matches a question's temporal direction. On LongMemEval-S (470 questions), MemReranker-4B raises accepted answers from 287 to 323 over hybrid fusion under a fixed reader and token budget; on 180 native MemConflict questions over full observed histories, it raises blind acceptance from 51 to 72. To isolate direction-sensitive selection, we construct four-way date-swap tests that exchange report dates while holding candidate pools, wording, and questions fixed across earlier/later directions. All nine page scorers pass 0/32 LongMemEval-S report-order histories, and even an oracle constant-offset correction recovers at most 2/32 for Qwen3-8B. On 100 MemConflict report pairs queried the next day, MemReranker-4B and BGE-Reranker-v2-M3 pass 0/100, unconditionally favoring the later report on 90 and 70 pairs; shifting the query 91 days later drops MemReranker's always-later count to 25 while passes stay at 0/100, and Qwen3-8B passes drop from 1-30 to 0-4 across equivalent wordings. Conversely, delivering both reports resolves many ranker errors: unlabeled lexical pairing lifts 14B four-way passes on LongMemEval-S from 2/32 to 10-11/32, and supplying the correct report label lifts Gemma 3 12B eight-way naming on MemConflict from 43/100 to 99/100. Evaluating conversational memory thus requires separating evidence delivery, direction-sensitive selection, and answer generation. (The first author of this paper is a student.)",
+     "authors": [
+      "Jinhu Qi",
+      "Wentao Zhang",
+      "Bingguang Hao",
+      "Irwin King"
+     ],
+     "categories": [
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.30091",
+     "pdf_url": "https://arxiv.org/pdf/2612.30091",
+     "published": "2026-12-21",
+     "summary": "Conversational memory systems frequently retrieve conflicting reports of past states, yet standard benchmark replays conflate delivering relevant evidence with selecting the report that matches a question's temporal direction.",
+     "announce_type": "new"
+    }
+   ]
+  },
+  {
+   "key": "cs.LG",
+   "title": "cs.LG · Machine Learning",
+   "name": "Machine Learning",
+   "focus": "energy-efficient and sustainable machine learning: lower compute, carbon and cost",
+   "lede": "Recent research addresses energy-efficient machine learning by evaluating the reliability of operation-based complexity metrics against measured edge inference energy and by introducing a local learning rule for recurrent networks. These studies examine hardware energy consumption proxies and bio-inspired dendritic gating mechanisms to improve computational efficiency.",
+   "papers": [
+    {
+     "id": "2612.30823",
+     "title": "Quantifying the Divergence Between Operation-Based Complexity Metrics and Measured Energy Consumption in Edge Inference",
+     "abstract": "Floating Point Operations (FLOPs) and Multiply-Accumulate Operations (MACs) are often used as hardware-agnostic measures of neural network efficiency, but represent arithmetic workload instead of the energy implications of execution and data movement. In this paper, the reliability of these proxies is assessed on 43 frozen NNs deployed on a Raspberry Pi 4 and an ESP32-S3. Net board-input energy per inference was estimated using an external INA226 current monitor, repeated-inference windows, and adjacent-idle subtraction. INT8 inference was evaluated across both platforms, with FP32 inference additionally evaluated on the Raspberry Pi. 258 and 129 valid trials were produced on Raspberry Pi and ESP32-S3 respectively. For the primary CIFAR-10 and Speech Commands near-MAC pairs, depthwise models consumed 49.5% and 44.8% more energy on the Raspberry Pi and 82.4% and 88.9% more on the ESP32-S3, respectively, than their standard-convolution counterparts in INT8. For both platforms, measured latency was more strongly correlated with energy than all of the static predictors selected. These results demonstrate that MACs characterize broad energy scaling within a fixed deployment configuration but do not reliably capture energy differences between structurally distinct models across the tested platforms and runtimes.",
+     "authors": [
+      "Olorundara Akojede",
+      "Eniola Kwuelum",
+      "Temiloluwa Hamzat"
+     ],
+     "categories": [
+      "cs.PF",
+      "cs.AI",
+      "cs.LG"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.30823",
+     "pdf_url": "https://arxiv.org/pdf/2612.30823",
+     "published": "2026-12-21",
+     "summary": "Evaluating 43 neural networks on edge hardware, the authors report that operation-based proxies like MACs fail to reliably capture energy differences between structurally distinct models, whereas measured latency correlates more strongly with energy consumption.",
+     "announce_type": "cross"
+    },
+    {
+     "id": "2612.30184",
+     "title": "Dendritic gating and persistent activity enable effective local learning in model recurrent networks",
+     "abstract": "Understanding how a network's own dynamics can support effective local learning is a central challenge for modeling cortical learning and for energy-efficient learning in hardware. Here we introduce a rule that is local in space and time and teaches model recurrent networks to reach and hold task-informed states through their own dynamics. During training, a transient supervisory signal steers the network's activity, and each synapse then changes using only signals available to it at that time. Without approximating gradient descent, the rule can match backpropagation through time in image classification, yields networks that are tolerant to noise, and remains competitive when both neuronal states and synapses are binary. The effectiveness of this scheme depends on two key mechanisms. First, nonlinear dendritic branches gate recurrent signals and synaptic updates, so that the network's effective couplings and their changes both depend on its activity. The rule performs well with many such branches, while it is ineffective with linear ones. Second, persistent activity keeps teaching information available after supervision ends, so the rule remains effective when supervision windows and plasticity delays vary independently across neurons. Complementary statistical-mechanics analyses characterize the organization of stable activity patterns, the dynamics that reach them, and the capacity to store associations through recurrent trajectories. Together, these results elucidate how effective local learning can be achieved through the interplay of the plasticity rule, the neuronal structure, and the properties of the dynamics.",
+     "authors": [
+      "Mattia Scardecchia",
+      "Riccardo Zecchina"
+     ],
+     "categories": [
+      "cs.LG",
+      "cond-mat.dis-nn"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.30184",
+     "pdf_url": "https://arxiv.org/pdf/2612.30184",
+     "published": "2026-12-21",
+     "summary": "The authors introduce a spatio-temporally local learning rule utilizing nonlinear dendritic gating and persistent activity, demonstrating that model recurrent networks can achieve effective learning without approximating gradient descent.",
+     "announce_type": "new"
+    }
+   ]
+  },
+  {
+   "key": "eess.SY",
+   "title": "eess.SY · Systems and Control",
+   "name": "Systems and Control",
+   "focus": "battery management systems: state-of-charge and state-of-health estimation, degradation modelling and remaining useful life prediction",
+   "lede": "Recent research introduces an advanced battery management system detector capable of identifying soft internal short circuits and presents a critical review of physics-informed surrogate models for electric vehicle powertrains. These studies address critical challenges in battery safety monitoring and simulation accuracy.",
+   "papers": [
+    {
+     "id": "2612.29564",
+     "title": "Advanced BMS with soft short-circuit detection using a sensorless multi-timescale thermal DFN model and a GRU detector",
+     "abstract": "Soft internal short circuits in lithium-ion cells drain charge slowly and produce little heat, and can stay undetected while the defect grows. In large packs of LiFePO4 4680 cells, a flat open-circuit voltage, nine cells in parallel and few temperature sensors make detection harder. This work uses only standard battery management signals: the 23 group voltages, the current and two temperature sensors of a 207-cell module. A three-dimensional multi-timescale thermal Doyle-Fuller-Newman model of the BYD FC4680 cell resolves the electrode sheet and its tabs and gives the voltage fingerprint and the hotspot of a short at any position; a module twin built on it generates training data for shorts of 0.3 Ohm to 3 kOhm. The detector combines a reference to the module median, a physics-based observer per group and a small two-rate gated recurrent unit. On 512 held-out two-hour scenarios it found all permanent shorts below 3 Ohm (median delay 1.6-4.8 min) and 61% at 3-10 Ohm, with 0.014 false alarms per module-hour; shorts above 10 Ohm were missed, although some produce hotspots of tens of kelvin. On an NXP S32K5 microcontroller with a neural processing unit it takes 0.48 ms per second and found 33 of 69 shorts of 1-10 Ohm on a simulated module, none in a wrong group. With external resistors on a real cell, the response at rest was two to four times larger than in training, and equivalent group shorts of 0.1-11 Ohm at rest and 0.3-1.1 Ohm under load were all found.",
+     "authors": [
+      "Remus Teodorescu",
+      "Nicolai A. Weinreich",
+      "Muhittin Berke Bilgin",
+      "Wenzel Prochazka",
+      "Gergely Simon"
+     ],
+     "categories": [
+      "physics.ins-det",
+      "cs.SY",
+      "eess.SY"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.29564",
+     "pdf_url": "https://arxiv.org/pdf/2612.29564",
+     "published": "2026-12-21",
+     "summary": "The authors report an advanced battery management system utilizing a thermal Doyle-Fuller-Newman model and a gated recurrent unit detector that successfully identifies permanent soft internal short circuits below 3 Ohm in lithium-ion cell modules.",
+     "announce_type": "cross"
+    },
+    {
+     "id": "2612.30365",
+     "title": "Capabilities, Limitations and Validation of Physics-Informed Surrogate Models for Electric Vehicle Powertrains From Component to System Level",
+     "abstract": "Simulation models of electric vehicle powertrains must be accurate enough for design and validation. They must also be fast enough for drive-cycle simulation, hardware-in-the-loop testing and digital twins. Surrogate models can meet both needs. Physical knowledge can enter a surrogate in three ways. It can enter as physical features or model structure. It can enter as residuals of the governing equations in the training loss. It can also enter as a gray-box model in which a learned term corrects a physical model. This paper is a critical review of 485 studies published from 2017 to 2026. The studies cover surrogates of traction motors, inverters and lithium-ion batteries, and their coupling at system level. The surrogates are sorted into four physics-integration levels. For each component, the review shows what each level can and cannot do. It also checks the evidence behind the results: reference data, validation against measurements, extrapolation tests, real-time use and coupling. Data-driven surrogates are the main tool for the design optimization of traction motors. However, they are mostly trained and tested on finite-element data, and these data are rarely compared with measurements. Physics-informed and hybrid models are common in thermal, loss and battery modeling. They are validated on measurements much more often. Of all studies, 52.6% are validated on simulation data only, 7.0% test extrapolation and 3.9% run on embedded or hardware-in-the-loop targets. Few studies compare sampling plans or ways to split the data. The inverter is the least studied component. No study measures how the errors of component surrogates spread through a coupled powertrain model. The review gives recommendations for reporting and lists open research challenges. It also outlines a procedure to select validated component surrogates for system-level digital twins with several objectives.",
+     "authors": [
+      "Eymen Ipek",
+      "Murat Yilmaz",
+      "Mario Hirz"
+     ],
+     "categories": [
+      "eess.SY",
+      "cs.SY"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.30365",
+     "pdf_url": "https://arxiv.org/pdf/2612.30365",
+     "published": "2026-12-21",
+     "summary": "The authors review 485 studies on physics-informed surrogate models for electric vehicle powertrains from 2017 to 2026, finding that while data-driven surrogates dominate traction motor design, hybrid and physics-informed models are validated against measurements more frequently.",
+     "announce_type": "new"
+    }
+   ]
+  }
+ ],
+ "sent": true
+}
