@@ -1,0 +1,159 @@
+{
+ "date": "2026-12-23",
+ "issued": "2026-12-23T13:10:37.255484+00:00",
+ "total": 794,
+ "sections": [
+  {
+   "key": "cs.CL",
+   "title": "cs.CL · Computation and Language",
+   "name": "Computation and Language",
+   "focus": "conversational AI, dialogue systems, LLM agents and retrieval-augmented generation",
+   "lede": "Recent research examines pluralistic preference alignment in multi-agent large language models through electoral systems and evaluates persistent autonomous traders against real-world market constraints. Furthermore, new studies introduce community-grounded memory for cold-start personalization, dialogue-based contribution attribution for human-AI co-writing, and human-grounded user dynamics for tool-calling agents.",
+   "papers": [
+    {
+     "id": "2612.37618",
+     "title": "Simulating Democratic Deliberation: Representing Pluralistic Preferences through Electoral Systems in Multi-Agent LLMs",
+     "abstract": "Citizens often hold diverse and conflicting viewpoints, which make faithful representation of plural interests a core challenge in multi-party democracies---and in pluralistic alignment for multi-agent LLMs, where it remains unclear which collective decision-making mechanisms best reconcile competing preferences. To address this, we present VoteSim, a framework to simulate a wide range of electoral systems across sociopolitical topics and a diverse set of personalized voter LLM agents. We draw on a rich persona modeling dataset, a range of relevant sociopolitical topics, and prevalent legislative procedure to generate social policy through deliberation. Voting agents then rank their preferred policy to determine how electoral systems can satisfy group preference. Detailed empirical analysis reveals that pluralistic alignment in multi-agent LLMs on important sociopolitical issues is best achieved through proportional electoral representation, reflecting outcomes among multi-party systems in human society.",
+     "authors": [
+      "Ryan Faulkner",
+      "Stanis{\\l}aw Szufa",
+      "Dan Hoyer",
+      "Terry Jingchen Zhang",
+      "Roland Bouffanais",
+      "Joel Z. Leibo",
+      "Zhijing Jin"
+     ],
+     "categories": [
+      "cs.CL",
+      "cs.AI"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.37618",
+     "pdf_url": "https://arxiv.org/pdf/2612.37618",
+     "published": "2026-12-23",
+     "summary": "The authors introduce VoteSim to simulate electoral systems using personalized voter large language model agents and find that proportional representation best achieves pluralistic alignment on sociopolitical issues.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.36412",
+     "title": "SortinoStreet: Evaluating Persistent LLM Traders Against the Tape",
+     "abstract": "LLM agents increasingly act across multiple days, and financial trading makes this temporal dependence concrete: market research becomes executable orders whose consequences persist in account positions and memory. However, existing benchmarks rely on simplified market assumptions, and potential prior knowledge of market outcomes limits what their results reveal, leaving open whether agents can sustain trading under realistic constraints. To address this gap, we introduce SortinoStreet, a unified environment for stock, ETF, and option trading in broker-connected paper-trading and local backtest modes, alongside DayWeave, a reference harness that organizes daily trading routines through agent-maintained memory and skills while preserving model autonomy over research, memory, and execution. To rule out potential prior knowledge of market outcomes, we evaluate leading proprietary and open-weight models strictly on post-release market periods. Across paper-trading and backtest modes, our comprehensive evaluations show that some LLM agents can trade profitably, yet achieving sustained profitability remains challenging. Behavioral analysis across exposure, run-to-run consistency, and decision intervals offers insights into designing autonomous trading agents.",
+     "authors": [
+      "Quanfeng Lu",
+      "Yike Wang",
+      "Shuai Zhong",
+      "Jiayan Guo",
+      "Sijun He",
+      "Ye Luo",
+      "Ping Luo"
+     ],
+     "categories": [
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.36412",
+     "pdf_url": "https://arxiv.org/pdf/2612.36412",
+     "published": "2026-12-23",
+     "summary": "The authors present SortinoStreet and DayWeave to evaluate persistent large language model traders on post-release market data, finding that while some models trade profitably, sustained profitability remains challenging.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.36431",
+     "title": "Community-Grounded Memory: Cold-Start Personalization for LLM Assistants from User Attributes",
+     "abstract": "Conversational assistants give better responses when those responses are personalized, yet most users are cold-start, with no interaction history to condition on. This is a long-standing open problem in recommendation and personalization. We introduce Community-Grounded Memory (CGM), which personalizes for these users from a community-grounded prior: it predicts a new user's opinions from attributes observable even at first contact, learned from a separate community that already expresses those opinions, and injects the prediction as a short natural-language memory so the assistant tailors its reply from the very first interaction. Because the opinion source is decoupled from the assistant, the recipe ports across assistants and corpora, and a label-free heuristic flags in advance where the prior helps. Offline, on real first-turn questions from a production e-commerce assistant, a blinded LLM-judge panel prefers CGM's cold-start responses over a no-memory baseline 93% of the time and over a strong attribute-only baseline by a significant margin, at a few hundred tokens of added context behind a group-privacy floor.",
+     "authors": [
+      "Miri Liu",
+      "Aditya Agrawal",
+      "Aman Singh Thakur",
+      "Alwarappan Nakkiran",
+      "Huilin Lu"
+     ],
+     "categories": [
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.36431",
+     "pdf_url": "https://arxiv.org/pdf/2612.36431",
+     "published": "2026-12-23",
+     "summary": "The authors introduce Community-Grounded Memory to personalize responses for cold-start users using observable attributes, finding that a blinded large language model-judge panel prefers these responses 93% of the time over a no-memory baseline.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.36315",
+     "title": "Leveraging Dialogues for Contribution Attribution in Human-AI Co-Writing",
+     "abstract": "Chat-based large language model (LLM) assistants have transformed AI-assisted writing into a multi-turn human-AI co-writing process. With this shift, understanding how much each party contributed becomes important, especially in contexts where writers need to reflect on or account for their AI use. However, attributing these contributions is difficult because ideas and wording can be introduced, revised, and combined repeatedly across human and AI turns, making their origins hard to recover from the final artifact alone. The dialogue underlying co-writing records how words and ideas emerge and evolve, making it a rich but underexplored source of evidence for attribution. We therefore present two approaches that leverage this dialogue to attribute form and content contributions between human and AI: LLM-based attribution, which directly estimates contributions from the dialogue, and DART (Dialogue-based Attribution through Recursive Tracing), an algorithmic approach that recursively traces contributions across turns. To enable evaluation of these approaches, we construct an expert-annotated dataset from 71 publicly available human-AI co-writing sessions, comprising 6,316 sentences with human and AI contribution labels. Our evaluation shows that both LLM-based attribution and DART generally outperform methods that consider only the final artifact, demonstrating the value of dialogue as context for contribution attribution. Together, our work establishes dialogue-based contribution attribution as an emerging task with an expert-annotated dataset for its evaluation and presents two complementary methods for addressing it.",
+     "authors": [
+      "Minju Park",
+      "Cristina Conati",
+      "Dongwook Yoon",
+      "Vered Shwartz"
+     ],
+     "categories": [
+      "cs.HC",
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.36315",
+     "pdf_url": "https://arxiv.org/pdf/2612.36315",
+     "published": "2026-12-23",
+     "summary": "The authors propose LLM-based attribution and DART to attribute form and content contributions in human-AI co-writing using underlying dialogues, demonstrating that leveraging dialogue outperforms methods considering only the final artifact.",
+     "announce_type": "cross"
+    },
+    {
+     "id": "2612.36176",
+     "title": "Human-Grounded User Dynamics for Evaluating and Training Tool-Calling Agents",
+     "abstract": "Tool-calling benchmarks evaluate agents with LLM simulators that homogenize user behavior into uniformly cooperative dialogues and judge mainly by final outcomes. In practice, real users raise concerns, withhold approval, revise constraints, and request verification during dialogue. Agents degrade sharply under these shifts, so homogenized simulators mask real failures. Prior non-collaborative benchmarks test only fixed traits such as impatience rather than modeling how users react across turns. Meanwhile, final outcomes alone miss intermediate failures that degrade interaction quality. Grounded in real human-agent conversations, we formalize a six-dimensional user interaction state unifying dynamic user simulation and turn-level evaluation. Adding seven fixed-goal user dynamics to $\\tau^3$-bench reduces task success across five agents by 7.97-14.95 percentage points. Turn-level evaluation exposes an illusion of task success: 71.0-91.8% of successful dynamics runs contain at least one local failure, showing that final outcomes alone are insufficient. Finally, fine-tuning solely on homogenized ordinary dialogues does not reliably improve dynamic performance and can even degrade it. By contrast, supervised fine-tuning (SFT) on dynamics trajectories raises single-trial dynamics success ($pass^1$) by 6.49-8.80 points and reduces local failures by 23.5-33.9% (relative). A 4B model then surpasses a base 27B model and outperforms ordinary SFT even on ordinary tasks.",
+     "authors": [
+      "Yike Shi",
+      "Lyuxin Xue",
+      "Jiangming Yang",
+      "Wei Wu",
+      "Hua Shen"
+     ],
+     "categories": [
+      "cs.CL",
+      "cs.HC"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.36176",
+     "pdf_url": "https://arxiv.org/pdf/2612.36176",
+     "published": "2026-12-23",
+     "summary": "The authors formalize a six-dimensional user interaction state based on real human-agent conversations, finding that incorporating these dynamics exposes hidden local failures and that supervised fine-tuning on dynamics trajectories improves performance.",
+     "announce_type": "new"
+    }
+   ]
+  },
+  {
+   "key": "cs.LG",
+   "title": "cs.LG · Machine Learning",
+   "name": "Machine Learning",
+   "focus": "energy-efficient and sustainable machine learning: lower compute, carbon and cost",
+   "lede": "Recent research addresses energy-efficient machine learning by introducing control mechanisms to prevent synchronization issues in large language model home energy agents. These interventions successfully reduce peak electricity demand without increasing household costs or requiring model retraining.",
+   "papers": [
+    {
+     "id": "2612.37185",
+     "title": "Guardrails against herding and oscillation of large language model home energy agents in IoT demand response",
+     "abstract": "Large language model (LLM)-based Internet of Things (IoT) agents can schedule home electricity consumption based on dynamic prices, operating constraints of energy consumption units, and user preferences. However, when many homes use similar LLMs, their IoT agents can exhibit suboptimal behaviors. Under time-of-use pricing, simultaneous consumption scheduled by the IoT agents can create a new demand peak. Under real-time pricing, the peak can fluctuate between hours on consecutive days. To mitigate these effects, this paper proposes guardrails for IoT agents on home energy gateways. First, we measure how each IoT agent selects among equally priced hours and responds to energy price changes. We use these measurements to analyze the stability of price feedback and the effect on aggregate demand. Second, we develop gateway controls that randomize EV charging among schedules of similar cost and regulate how often agents revise their plans. Third, we evaluate these controls in a software testbed with 100 simulated homes and schedules generated by two LLMs. Under time-of-use pricing, randomizing EV charging among schedules of similar cost reduces the mean daily peak demand by 13% to 31% without increasing the mean household energy cost. The randomization and replanning controls require no LLM retraining and take approximately 14 and 3 us per schedule, respectively, in our Python implementation.",
+     "authors": [
+      "Hanwen Zhang",
+      "Dusit Niyato",
+      "Yinqiu Liu",
+      "Wei Zhang"
+     ],
+     "categories": [
+      "cs.AI"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.37185",
+     "pdf_url": "https://arxiv.org/pdf/2612.37185",
+     "published": "2026-12-23",
+     "summary": "Researchers propose gateway guardrails for large language model IoT home energy agents to mitigate demand peaks caused by simultaneous scheduling, finding that randomizing electric vehicle charging reduces mean daily peak demand by 13% to 31% without increasing household costs.",
+     "announce_type": "new"
+    }
+   ]
+  },
+  {
+   "key": "eess.SY",
+   "title": "eess.SY · Systems and Control",
+   "name": "Systems and Control",
+   "focus": "battery management systems: state-of-charge and state-of-health estimation, degradation modelling and remaining useful life prediction",
+   "lede": "",
+   "papers": []
+  }
+ ],
+ "sent": true
+}
