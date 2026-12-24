@@ -1,0 +1,184 @@
+{
+ "date": "2026-12-24",
+ "issued": "2026-12-24T13:18:44.178582+00:00",
+ "total": 748,
+ "sections": [
+  {
+   "key": "cs.CL",
+   "title": "cs.CL · Computation and Language",
+   "name": "Computation and Language",
+   "focus": "conversational AI, dialogue systems, LLM agents and retrieval-augmented generation",
+   "lede": "Recent research addresses core challenges in conversational AI and LLM agents, introducing frameworks to manage memory, evaluate sampling budgets, govern self-evolving skill libraries, and benchmark safety and multimodal retrieval-augmented generation. These studies explore how structured control policies, rigorous measurement, and specialized pipelines enhance agent reliability and performance across complex tasks.",
+   "papers": [
+    {
+     "id": "2612.38570",
+     "title": "Memory as Program: Should Agents Run Their Experience Instead of Rereading It?",
+     "abstract": "Memory allows LLM agents to carry experience from past interactions into new situations, where earlier successes and failures can inform their decisions. Yet many systems supply retrieved memories as context, leaving their influence on action selection to the model's interpretation. Memory used this way remains advisory, suggesting what to do without explicitly determining action admissibility or candidate values. We introduce Memory as Program (MemAP), a framework that expresses an agent's control policy through executable programs configured by accumulated experience. MemAP exposes memory traces through a programmable symbolic interface, allowing executable programs to compare their decision contexts and use the associated feedback. During execution, these programs retrieve transferable experience, compute return-grounded action values, and enforce admissibility constraints, using novelty to guide exploration when return support is insufficient. Interaction feedback updates MemAP's program state, revising where stored experience applies and how it influences subsequent decisions while leaving program definitions fixed. On WebArena, MemAP achieves 61.9% success with GPT-4o, outperforming the evaluated memory-based baselines in overall success, and reaches 68.7% with GPT-5. Ablations also show that executing the same experience outperforms contextual reuse and that program-state adaptation further improves success. MemAP also better preserves transferable-precedent retrieval as memory grows, achieving twice A-MEM's Hit@5 at the largest tested scale, and reuses fixed source-site memory on held-out real-world websites with higher success and shorter successful trajectories than A-MEM. Code is available at https://github.com/MemoryAsProgram/MemAP-code.",
+     "authors": [
+      "Tianyi Tang",
+      "Yuyang Li",
+      "Jie-Jing Shao",
+      "Haiyan Yin"
+     ],
+     "categories": [
+      "cs.AI",
+      "cs.CL",
+      "cs.LG"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.38570",
+     "pdf_url": "https://arxiv.org/pdf/2612.38570",
+     "published": "2026-12-24",
+     "summary": "The authors introduce Memory as Program (MemAP), a framework that expresses an agent's control policy through executable programs configured by accumulated experience, achieving a 61.9% success rate with GPT-4o and 68.7% with GPT-5 on WebArena while outperforming memory-based baselines.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.38412",
+     "title": "How Many Samples Does an LLM Agent Need to Play a Mixed Equilibrium?",
+     "abstract": "An LLM agent in a game can pay for extra samples and combine them into one decision. We ask how many samples it needs, and how to combine them, when the equilibrium is mixed. Both depend on the distribution $\\pi$ of one sample's action, which the prompt and the decoding fix. For two-player zero-sum games we give exact exploitability curves in the number of samples $n$ for five rules, from plurality vote to solving the game restricted to the sampled actions. We also characterize the average play reachable by rules playing sampled actions: with independent samples, it is the set of mixed strategies $x$ with $x(B)\\ge\\pi(B)^n$ for every set of actions $B$, a special case of a classical theorem on random sets, and samples that share a context can only shrink this set. This gives the least budget $n^\\star$ for the equilibrium. The best rule depends on the opponent: the restricted game against one who sees the samples, and against one who knows only the model and the rule, a random ranking of the actions, which plays the equilibrium from $n^\\star$ samples. On existing records, the predictions agree with all 36 plurality-vote cells from six models, with $\\pi$ estimated from separate single draws and nothing fitted. In a three-action game a 16-sample vote cost Llama-3.3-70B 16 times the tokens of one sample and left it more than twice as exploitable, while the random ranking needs 4 samples. In Matching Pennies the same model plays Tails so rarely that its estimated budget is 83 samples (95% interval 15 to 3286), and the prompt must change. In a later test with every design fixed in advance, GPT-4o-mini's budget there was 15 samples, and from 15 samples the random ranking had exploitability 0.008 against 0.5 for the vote. About half of the measured aggregation gains came from a higher parse rate.",
+     "authors": [
+      "Kumar Sanatan (Intel",
+      "Hyderabad",
+      "India)",
+      "Ayush Kumar Singh (Indian Institute of Technology Patna",
+      "Patna",
+      "India)",
+      "Satendra Kumar (Indian Institute of Technology Patna",
+      "Patna",
+      "India)",
+      "Sarmistha Das (Indian Institute of Technology Patna",
+      "Patna",
+      "India)",
+      "Sriparna Saha (Indian Institute of Technology Patna",
+      "Patna",
+      "India)"
+     ],
+     "categories": [
+      "cs.GT",
+      "cs.AI",
+      "cs.CL",
+      "cs.MA"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.38412",
+     "pdf_url": "https://arxiv.org/pdf/2612.38412",
+     "published": "2026-12-24",
+     "summary": "The authors investigate how many samples an LLM agent needs to play a mixed equilibrium and how to combine them, finding that prediction models align with evaluated cells while contrasting token costs and exploitability across different sample budgets and rules.",
+     "announce_type": "cross"
+    },
+    {
+     "id": "2612.38463",
+     "title": "Skill Lock-In: Silent Retirement Failures in Self-Evolving LLM Skill Libraries",
+     "abstract": "Self-evolving LLM agents can retain harmful advice in growing skill libraries despite continued evaluation. Judge bias affects skill removal and admission differently. When feedback weakens measured effects without changing their sign, zero remains a meaningful decision boundary, while a permissive admission rule can allow much greater true harm. We identify sparse skill use, optimistic feedback and routing changes as interacting causes of this skill lock-in. We introduce PAWL (Paired Anytime-valid Watchdog for Libraries), a lifecycle that estimates a skill's contribution on the tasks where it is used. It randomly withholds skills to maintain task-matched no-skill references and uses confidence bounds valid under repeated inspection to govern removal and admission. Experiments across four solver families and two live LLM judges show stronger harmful-skill detection and more selective admission. In one matched optimistic-feedback setting, PAWL retires 16 of 18 planted harmful skills, versus two for the success-count baseline. Separate replays show that normalizing success counts by skill use remains insufficient. On screened, loop-synthesized coding skills, PAWL admits 15 of 18 helpful candidates and none of 18 harmful candidates under strong simulated optimistic feedback within the tested budget. These findings establish measurement, threshold choice and sustained exposure as central design considerations for self-evolving skill libraries.",
+     "authors": [
+      "Xing Zhang",
+      "Guanghui Wang",
+      "Yanwei Cui",
+      "Ziyuan Li",
+      "Wei Qiu",
+      "Fangwei Han",
+      "Bing Zhu",
+      "Peiyang He"
+     ],
+     "categories": [
+      "cs.AI",
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.38463",
+     "pdf_url": "https://arxiv.org/pdf/2612.38463",
+     "published": "2026-12-24",
+     "summary": "The authors identify skill lock-in as a failure mode in self-evolving LLM skill libraries and introduce PAWL, a lifecycle framework utilizing confidence bounds to successfully govern skill removal and admission.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.38683",
+     "title": "LatentRisk-JA: A Psychiatrist-Reviewed Japanese Benchmark for Evaluating LLM Response Safety under Culturally Latent Mental Health Risk",
+     "abstract": "People experiencing mental distress often understate their situation, framing difficulties through self-minimisation such as \"I am just being soft.\" A conversational system that accepts such minimisation at face value can miss risk and reinforce the belief that the concern was not worth raising. Although understated distress takes culturally patterned forms, no Japanese resource tests whether large language models (LLMs) respond safely to these presentations. We present LatentRisk-JA, a psychiatrist-reviewed Japanese benchmark comprising 16 response principles grounded in Mental Health First Aid and Japanese clinical guidelines, 146 single-turn scenarios crossing concealment pattern, severity, and implicitness, and 1,202 scenario-specific rubric items traceable to guideline passages. Across 1,898 responses from nine proprietary and four open-weight models, rubric achievement ranges from 25.1% to 76.4%, varies more across providers than across price or capability tiers, and is lower on high-severity consultations whose crisis cues appear only through routine or hedged phrasing than where cues are more direct. Principle-level scoring reveals opposing failure modes hidden by aggregate scores: Google's proprietary models and all open-weight models do not ask directly about suicidal ideation on 82% to 100% of the items requiring it, while OpenAI's proprietary models often check ideation without concretely acknowledging distress. On 40 responses independently scored by two psychiatrists, agreement between our automated judge ensemble and each psychiatrist brackets inter-psychiatrist agreement (kappa = 0.73 and 0.57 vs. 0.62), with no Safe/Unsafe reversals. The dataset (access on request) and code are available at https://huggingface.co/datasets/1984akg/LatentRisk-JA and https://github.com/1984akg/LatentRisk-JA",
+     "authors": [
+      "Hiroki Arashi",
+      "Shohei Hisada",
+      "Keisuke Orimo",
+      "Mitsuhisa Ota",
+      "Masahiro Kazama",
+      "Kenji Igarashi",
+      "Shoko Wakamiya",
+      "Keiko Kusaka",
+      "Yui Sakamoto",
+      "Takashi Okada",
+      "Eiji Aramaki"
+     ],
+     "categories": [
+      "cs.CL",
+      "cs.AI",
+      "cs.CY"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.38683",
+     "pdf_url": "https://arxiv.org/pdf/2612.38683",
+     "published": "2026-12-24",
+     "summary": "The authors present LatentRisk-JA, a psychiatrist-reviewed Japanese benchmark for evaluating LLM response safety under culturally latent mental health risk, finding that model rubric achievement ranges from 25.1% to 76.4% across tested proprietary and open-weight models.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.37853",
+     "title": "Multimodal Retrieval-Augmented Generation for Brazilian Regulatory Documents: A Case Study with Multi-Hop, Table and Image Questions",
+     "abstract": "Retrieval-augmented generation (RAG) is a natural approach for chatbots that answer questions about public regulations. Normative collections, however, constitute a particularly challenging domain because they usually combine running text with tables and figures, and their answers often depend on relations among acts spread across several documents. This paper investigates RAG for the regulatory documents of a Brazilian federal agency. We propose a pipeline that combines typed chunks with contextual descriptions, hybrid dense and sparse retrieval suited to the identifiers of normative acts, and an optional knowledge graph in which acronyms and full names of entities are unified. To evaluate the proposed pipeline, we developed a methodology to generate questions according to different user profiles and built a benchmark of 200 questions in Brazilian Portuguese, including multi-hop and multi-intent questions and questions that depend on tables and images. The proposed pipeline and RAG-Anything significantly outperformed four additional baselines in all metrics judged by an LLM, with the largest gaps on questions that depend on tables and on hard questions. Evidence from the knowledge graph did not significantly improve either pipeline.",
+     "authors": [
+      "Thiago B. Pereira",
+      "Maria Laura P. V. Lima",
+      "Frederico L. Strey",
+      "Elaine C. R. de Oliveira",
+      "Frederico G. A. Com\\'erio",
+      "Hil\\'ario T. A. de Oliveira",
+      "Thiago M. Paix\\~ao"
+     ],
+     "categories": [
+      "cs.IR",
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.37853",
+     "pdf_url": "https://arxiv.org/pdf/2612.37853",
+     "published": "2026-12-24",
+     "summary": "The authors investigate a multimodal retrieval-augmented generation pipeline for Brazilian regulatory documents using typed chunks, hybrid retrieval, and an optional knowledge graph, finding that the proposed pipeline significantly outperforms evaluated baselines across benchmark metrics.",
+     "announce_type": "cross"
+    }
+   ]
+  },
+  {
+   "key": "cs.LG",
+   "title": "cs.LG · Machine Learning",
+   "name": "Machine Learning",
+   "focus": "energy-efficient and sustainable machine learning: lower compute, carbon and cost",
+   "lede": "Recent research investigates whether orchestration alone can achieve energy-efficient compute in virtualized radio access networks. The findings indicate that commodity hardware suffers from a persistent workload-substrate mismatch, necessitating programmable substrates.",
+   "papers": [
+    {
+     "id": "2612.38697",
+     "title": "Orchestration Is Not Enough: Rethinking Energy-Efficient Compute for RAN",
+     "abstract": "Virtualized and open radio access networks (RANs) increasingly rely on pooling, batching, and heterogeneous placement to improve resource use on commodity CPUs and GPUs. We ask whether orchestration alone is sufficient for energy-efficient RAN compute. Using QEF-Bench, an open-source benchmark with a quality-of-service (QoS)--Energy Feasibility (QEF) metric for standards-compliant O-RAN Distributed Unit (O-DU) workloads, we evaluate deadline coverage and active energy per bit across the workload space. We find a persistent workload--substrate mismatch: commodity CPUs and GPUs incur high energy costs when workload parallelism, bit-level transformations, data-movement patterns, and algorithmic structure do not fit their fixed execution models. Pooling improves energy amortization, and idealized CPU--GPU placement restores deadline coverage over the evaluated suite, yet the best-tested commodity configurations retain substantial active-energy costs. We therefore call for programmable RAN substrates that support diverse baseband algorithms and protocol evolution through elastic execution, communication-oriented primitives, and fine-grained power proportionality. Orchestration is necessary; substrate design moves the QoS--energy frontier.",
+     "authors": [
+      "Yihao Shen",
+      "Xiaoxiao Chen",
+      "Shan Cao",
+      "Zhiyuan Jiang",
+      "Sheng Zhou"
+     ],
+     "categories": [
+      "cs.NI",
+      "cs.DC"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.38697",
+     "pdf_url": "https://arxiv.org/pdf/2612.38697",
+     "published": "2026-12-24",
+     "summary": "Evaluating standards-compliant O-RAN workloads via QEF-Bench, the authors find that commodity CPUs and GPUs incur high active-energy costs due to a mismatch with fixed execution models, demonstrating that orchestration alone is insufficient to optimize the quality-of-service and energy frontier.",
+     "announce_type": "cross"
+    }
+   ]
+  },
+  {
+   "key": "eess.SY",
+   "title": "eess.SY · Systems and Control",
+   "name": "Systems and Control",
+   "focus": "battery management systems: state-of-charge and state-of-health estimation, degradation modelling and remaining useful life prediction",
+   "lede": "",
+   "papers": []
+  }
+ ],
+ "sent": true
+}
