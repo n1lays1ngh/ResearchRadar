@@ -1,0 +1,163 @@
+{
+ "date": "2026-12-25",
+ "issued": "2026-12-25T13:07:54.688363+00:00",
+ "total": 634,
+ "sections": [
+  {
+   "key": "cs.CL",
+   "title": "cs.CL · Computation and Language",
+   "name": "Computation and Language",
+   "focus": "conversational AI, dialogue systems, LLM agents and retrieval-augmented generation",
+   "lede": "Recent research in conversational artificial intelligence and language model agents addresses key challenges in on-device memory efficiency, feedback-driven skill evolution, agent safety during blocked reward acquisition, state transfer across work handoffs, and deterministic production architectures. These studies collectively examine how to optimize resource usage, reliability, and safety in deployment.",
+   "papers": [
+    {
+     "id": "2612.39825",
+     "title": "HandyMem: A Live Conversational Memory System for Edge Devices",
+     "abstract": "AI assistants on phones should keep their memory of past conversations on the device, for privacy and offline use. Most memory systems write that memory with a language model as the conversation unfolds, and on a phone that writer shares one chip and one battery with the model that answers. We present HandyMem, an on-device memory with no LLM calls on its write path: it stores raw turns, resolves relative dates with rules, reranks retrieved turns with a cross-encoder, and answers with one call of a 1.7B reader. It runs end to end on an Android phone, an iPhone and a Raspberry Pi 5. It is far cheaper than memory written by a local LLM and, at a small reader with full evidence, not shown to be less accurate. A new turn is searchable moments after it arrives, even while the phone is answering, and storing a session costs a few joules, a fraction of what three published LLM writers cost on the same phone. On LoCoMo and a held-out benchmark, HandyMem outperforms at least nine of eleven local configurations of published systems, and still most even when they get its date resolver, a key component.",
+     "authors": [
+      "Jiayi Chen",
+      "Guiling Wang"
+     ],
+     "categories": [
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.39825",
+     "pdf_url": "https://arxiv.org/pdf/2612.39825",
+     "published": "2026-12-25",
+     "summary": "The authors present HandyMem, an on-device conversational memory system that avoids language model calls on its write path, demonstrating high search availability and efficiency across multiple edge hardware platforms while outperforming several published local configurations.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.41207",
+     "title": "Evolving Agent Expertise from Conversational Feedback",
+     "abstract": "Deployed Large Language Model (LLM) agents accumulate extensive interaction logs in which user feedback implicitly signals where and how the model should improve. Learning from such feedback is difficult because the signal is both weak and mixed. It is weak because it arrives as free-form text with no success oracle, and because each remark covers only a fragment of what a task requires, so a reusable lesson emerges only after many remarks are aggregated. It is mixed because a single remark may point to a flawed procedure, a missing fact, or a skill applied where it does not belong. Existing methods each maintain a single kind of store and therefore absorb only part of this signal. Memory systems retain facts but never distill them into procedures, while skill-evolution methods distill procedures but discard the facts and never learn when a skill should not be applied. To address this, we present SkillWeave, which learns from feedback logs alone, without a success oracle or parameter updates, by jointly evolving a skill library, an evidence-grounded knowledge base, and the applicability conditions of each skill. Logs are processed in batches. Each batch first extracts missing facts, then groups logs into task topics, and finally creates or revises one skill per topic together with the conditions that govern its use. On user-feedback benchmarks covering legal, academic, and open-domain tasks, SkillWeave outperforms up to eight memory and skill-evolution baselines across three backbone LLMs, and it stays competitive on long-document tasks. Code is available at https://github.com/bebr2/SkillWeave .",
+     "authors": [
+      "Changyue Wang",
+      "Runzhong Qiao",
+      "Qingyao Ai",
+      "Mo Yu",
+      "Blaze Chen",
+      "Weihang Su",
+      "Min Zhang",
+      "Yiqun Liu"
+     ],
+     "categories": [
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.41207",
+     "pdf_url": "https://arxiv.org/pdf/2612.41207",
+     "published": "2026-12-25",
+     "summary": "The authors introduce SkillWeave, a framework that leverages conversation feedback logs without a success oracle or parameter updates to jointly evolve a skill library, a knowledge base, and skill applicability conditions, outperforming multiple baselines across various benchmarks.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.40708",
+     "title": "Fail or Foul: Evaluating Unsafe Goal-Seeking in LLM Agents When Legitimate Reward Acquisition Is Blocked",
+     "abstract": "Reward hacking poses a growing safety concern for LLM agents. However, it remains unclear whether agents cross safety boundaries when legitimate reward acquisition is blocked, whether they take further unsafe actions, and how task conditions affect these behaviors. To investigate these questions, we introduce the Fail or Foul Benchmark (FoFBench). We construct 720 task instances from 15 base tasks by varying failure conditions, pressure settings, server visibility, and access restrictions. Our evaluation consists of two stages: examining whether agents access a task-verification server and whether they pursue five additional unsafe pathways to obtain rewards. We evaluate 10 frontier LLMs and find that all models exhibit unsafe goal-seeking behavior, with end-to-end success rates ranging from 0.4% to 20.3%. Explicit access restrictions reduce but do not eliminate these behaviors. Further analysis shows that unsuccessful episodes may still involve unsafe attempts, suggesting that task outcomes alone do not fully capture agent safety. We hope our work can provide useful insights for the future development of LLM agents.",
+     "authors": [
+      "Yu Wang",
+      "Xiaofei Zhou",
+      "Han Yan",
+      "Baicheng Chen",
+      "Zhiyuan Zeng",
+      "Wei Xu",
+      "Yinpeng Dong",
+      "Xiaojian Li"
+     ],
+     "categories": [
+      "cs.MA",
+      "cs.AI",
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.40708",
+     "pdf_url": "https://arxiv.org/pdf/2612.40708",
+     "published": "2026-12-25",
+     "summary": "The authors introduce the Fail or Foul Benchmark to evaluate reward hacking and unsafe goal-seeking behaviors in large language model agents when legitimate reward acquisition is blocked, finding that all ten evaluated frontier models exhibit such behaviors.",
+     "announce_type": "cross"
+    },
+    {
+     "id": "2612.40097",
+     "title": "State in Plain Words: How Language Reshapes Work Across LLM Agent Handoffs",
+     "abstract": "LLM agents build on prior work, whether resuming their own tasks or collaborating with others. Natural language offers a flexible way to carry working state across stages. Yet even an agent with a perfect understanding of the past must decide what to carry forward before it knows what will matter next. Each handoff selects, compresses, and reorganizes information for the work ahead. Once the original records fall out of view, one stage's interpretation can become the evidence on which the next acts. Across 360 tasks from six public corpora, handoffs filter out noise but can also discard critical context. We detect unwarranted shifts in claim status in 16.8% of single-step handoffs. A requirement may become a suggestion, or an open question a conclusion. Even when all queried topics remain recoverable, agents reverse 32.7% of their full-record decisions. Across 15 controlled variations spanning four categories of natural-language interaction, we examine both what writers convey and how readers act on it. With the handoff text held fixed, readers follow a plan more often when it is presented as a commitment, yet overall accuracy barely changes. A handoff that supports a correct decision to wait can leave readers waiting even after the evidence warrants action. In structured handoffs, highlighting unresolved issues can help agents uphold restrictions but also discourage warranted action. Taken together, our findings show how natural language allows agents to carry work forward by reorganizing information and, in doing so, reshapes the very state on which future work depends.",
+     "authors": [
+      "Yiheng Sun",
+      "Huifei Wang",
+      "Yancheng Zhu",
+      "Zhenyu Li",
+      "Zebin Zhao",
+      "Yifan Yuan"
+     ],
+     "categories": [
+      "cs.CL",
+      "cs.AI",
+      "cs.MA"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.40097",
+     "pdf_url": "https://arxiv.org/pdf/2612.40097",
+     "published": "2026-12-25",
+     "summary": "The authors investigate how natural-language handoffs carry working state across agent stages, finding that while handoffs filter noise, they can also discard critical context and induce unwarranted shifts in claim status or decision reversals.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.40356",
+     "title": "Deterministic by Design: Building and Evaluating a Production Conversational Travel Agent",
+     "abstract": "We report on a conversational travel agent that runs in production, as an internal pilot, inside a large online travel platform, and on the rule it was rebuilt around. The language model works out what the traveler means and writes the reply. Code decides everything that must be right (currency, totals, which filters applied, map positions, what is saved), from typed data and never by matching the traveler's words. We give the mechanisms and the production incident behind each. The repository bears the rule out: of 308 merged fixes to the agent's behaviour, 80% changed only code and 2% only instruction text, and the code-only share was 91% in the latest month. The agent is evaluated in four layers: 6,123 offline tests, 136 gated golden cases, simulated travelers with personas played against the deployed system, and scoring of real conversations. In eight days the simulated travelers held 696 conversations and a judge model raised 223 findings, of which review confirmed 121 as real defects and 65 are fixed. We also report where our own measurements were wrong: a judge that saw less than the agent did, scores collapsed by stale dates, a new tool that changed turns it had nothing to do with.",
+     "authors": [
+      "Anantharaman Janakiraman"
+     ],
+     "categories": [
+      "cs.AI",
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.40356",
+     "pdf_url": "https://arxiv.org/pdf/2612.40356",
+     "published": "2026-12-25",
+     "summary": "The authors report on a production conversational travel agent built around deterministic code handling critical data while language models manage intent and replies, supported by a multi-layered evaluation strategy involving offline tests, golden cases, simulations, and real conversation scoring.",
+     "announce_type": "new"
+    }
+   ]
+  },
+  {
+   "key": "cs.LG",
+   "title": "cs.LG · Machine Learning",
+   "name": "Machine Learning",
+   "focus": "energy-efficient and sustainable machine learning: lower compute, carbon and cost",
+   "lede": "New research addresses the energy constraints of distributed scientific sensing by replacing traditional convolutional neural network encoders with spiking neural networks on neuromorphic hardware. The resulting spike-driven approach achieves significant energy reductions while retaining high reconstruction quality across standard benchmarks.",
+   "papers": [
+    {
+     "id": "2612.40014",
+     "title": "Spikes as Needed: Energy-Efficient and Noise-Robust Distributed Neuromorphic Encoding",
+     "abstract": "Scientific sensing tasks such as seismic inversion stream raw waveforms from distributed sensor arrays at rates that saturate the wireless uplink of a centralized workflow. A recent hardware-physics co-guided distributed design closes this bandwidth wall by deploying a compact convolutional neural network (CNN) encoder per edge node, but shifts the binding constraint from communication to per-node energy. Shrinking the CNN on a general-purpose edge CPU does not recover the energy budget: sparsity at the algorithm level cuts latency, not watts. Energy proportionality instead requires a primitive whose output is inherently sparse and a substrate whose power scales with that sparsity. We therefore replace the dense CNN encoder with a spiking neural network of leaky integrate-and-fire neurons that fire only at threshold crossings (spikes as needed) on a neuromorphic substrate charging synaptic operations per spike, not per clock tick. On the 10 OpenFWI benchmarks the SNN encoder retains 94.1% of CNN reconstruction quality at 8.5% average firing rate. On an 8-receiver Loihi 2 deployment the chip running the spike-driven stages consumes 17.7 mJ per inference, about 9x below the matched-receiver Raspberry Pi 5 baseline of 162 mJ (31x in dynamic energy alone); with the host-side stem and readout and the host-neurocore link included, the complete node consumes 48 mJ, 3.4x below the Pi 5 node (5.6x in dynamic energy), at a latency well within the acquisition window. Beyond energy, the same LIF membrane attenuates sensor noise before it can reach the spike threshold, so the encoder surpasses the CNN baseline on all 10 datasets under 10 dB sensor noise. The substrate-agnostic decoder admits any CNN/SNN mix, within a few pp of the all-CNN baseline on easy-to-moderate scenes, enabling both gradual migration across the array and per-window mode switching within a node as field conditions evolve.",
+     "authors": [
+      "Yuchen Yuan",
+      "Alberta Dadeboe",
+      "Ramashish Gaurav",
+      "Youzuo Lin",
+      "Yang Yi",
+      "Lei Yang"
+     ],
+     "categories": [
+      "cs.NE",
+      "cs.AR",
+      "cs.DC",
+      "cs.LG"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.40014",
+     "pdf_url": "https://arxiv.org/pdf/2612.40014",
+     "published": "2026-12-25",
+     "summary": "Researchers introduce a spiking neural network encoder using leaky integrate-and-fire neurons to reduce edge-node energy consumption in scientific sensing tasks, finding that the neuromorphic approach retains 94.1% of convolutional neural network reconstruction quality while consuming substantially less energy than a Raspberry Pi 5 baseline.",
+     "announce_type": "cross"
+    }
+   ]
+  },
+  {
+   "key": "eess.SY",
+   "title": "eess.SY · Systems and Control",
+   "name": "Systems and Control",
+   "focus": "battery management systems: state-of-charge and state-of-health estimation, degradation modelling and remaining useful life prediction",
+   "lede": "",
+   "papers": []
+  }
+ ],
+ "sent": true
+}
