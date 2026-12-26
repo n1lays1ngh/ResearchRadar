@@ -1,0 +1,317 @@
+{
+ "date": "2026-12-26",
+ "issued": "2026-12-26T12:30:11.122222+00:00",
+ "total": 4600,
+ "kind": "review",
+ "covered": [
+  "2026-12-21",
+  "2026-12-22",
+  "2026-12-23",
+  "2026-12-24",
+  "2026-12-25"
+ ],
+ "sections": [
+  {
+   "key": "cs.CL",
+   "title": "cs.CL · Computation and Language",
+   "name": "Computation and Language",
+   "focus": "conversational AI, dialogue systems, LLM agents and retrieval-augmented generation",
+   "lede": "Recent research addresses core challenges in conversational AI and dialogue systems by improving multi-turn clinical reasoning, automating literature reviews, and advancing memory architectures for LLM agents. These developments demonstrate enhanced performance and structural reliability while minimizing computational overhead.",
+   "papers": [
+    {
+     "id": "2612.30413",
+     "title": "Ask Less, Ask Right: Evaluating Multi-Turn History Taking in Single- and Multi-Specialty Clinical LLM Agents",
+     "abstract": "LLM doctors are increasingly popular due to their accessibility, speed and low cost. However, most benchmarks evaluating them are exam-style MCQs - where the full case history is available ab initio and 4 options are provided. Whereas, in the real clinics, patients arrive with an initial complaint, and clinicians ask questions to uncover key case information to make a diagnosis i.e. a multi-turn conversation. Several works examine the drop in performance from exam-style benchmarks to realistic multi-turn settings without 4 answer choices (i.e. free text evaluation). Recently, Multi-agent clinical LLM frameworks, which mimic a hospital -- with various agents specializing in different fields of medicine -- have emerged as the new standard for LLM medical diagnosis. However, Multi-agent frameworks have only been evaluated on exam-style benchmarks. Remedying this, we measure the deterioration of single and multi-agents when switching from these benchmarks to the realistic multi-turn free text setup across $1{,}389$ cases ($1{,}269$ MedQA and $120$ NEJM). Importantly, both frameworks are given the same limit on the number of questions they can ask. On MedQA, single-agent frameworks drop from $85.0\\%$ to $39.8\\%$, multi-agents drop from $84.6\\%$ to $46.4\\%$. This reduction in deterioration is backed by the higher fraction of patient facts uncovered through conversations. While the gap has reduced in multi-agent frameworks, it is still significant. To this end, we propose techniques including better architectures (the hub) and applying post-training techniques through GRPO-RLVR (left for future work) to improve the doctor's question asking abilities.",
+     "authors": [
+      "Aniruddha Mukherjee",
+      "Adithya Ubaradka",
+      "Hrishikesh Haritas"
+     ],
+     "categories": [
+      "cs.CL",
+      "cs.AI",
+      "cs.CE"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.30413",
+     "pdf_url": "https://arxiv.org/pdf/2612.30413",
+     "published": "2026-12-21",
+     "summary": "LLM doctors are increasingly popular due to their accessibility, speed and low cost.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.31549",
+     "title": "Automating a Systematic Review of Large Language Models in Ophthalmology Using LLM Agents",
+     "abstract": "Large language models (LLMs) present an approach to automate systematic reviews of literature by taking away the burden of manually screening papers and extracting data. Despite their potential, there are several key limitations regarding their accuracy in screening papers and extracting key pieces of data from the full texts of papers. We use two base models (Qwen3-8B and GPT-5) and two agentic systems (one utilizing multi-agent debate to screen papers for relevance, and one utilizing an auxiliary agent to evaluate pieces of evidence extracted from a paper) in order to automate the process of a systematic review, applying it to a systematic review of LLM research and applications in ophthalmology with existing human annotations. We find that this agentic system provides major improvements in performance: the F1 score in screening increases from zero-shot performance from 0.817 to 0.888 for a Qwen-based agent, and from 0.865 to 0.921 for a GPT-based agent. In addition, the accuracy of extraction increases from 0.733 to 0.814 alongside it. Through these evaluations, we demonstrate the capability of LLMs in these tasks and the improved reliability of agentic methods over base models on these tasks.",
+     "authors": [
+      "Ethan F. Wei",
+      "Hyunjae Kim",
+      "Qingyu Chen"
+     ],
+     "categories": [
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.31549",
+     "pdf_url": "https://arxiv.org/pdf/2612.31549",
+     "published": "2026-12-22",
+     "summary": "The authors automate systematic reviews in ophthalmology using agentic systems with multi-agent debate and auxiliary evaluation, finding that these methods significantly improve screening F1 scores and extraction accuracy compared to zero-shot base models.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.34169",
+     "title": "SOLM: Self-Organizing Lattice Memory for LLM Agents",
+     "abstract": "Long-term memory for LLM agents requires imposing structure on an ever-growing history, but several recent memory architectures pay for that structure with per-message LLM calls: A-Mem generates a structured note and re-evaluates neighboring memories on every insertion, MemTree re-aggregates content across multiple ancestor nodes per insertion, and Zep extracts entities and relations and deduplicates edges via multiple LLM calls per episode. This construction cost scales with memory volume, tying throughput directly to model inference capacity. SOLM's structure-building (bottom-up placement, quantization-error-driven splitting, cross-branch weak links) needs zero LLM calls, computed from embeddings alone. Its only LLM usage is one fixed call per query for generation and one cheap small-model call per message for importance scoring; this is the only cost that scales with volume, far lighter than A-Mem, MemTree, or Zep's per-insertion costs. Weak links address what we call aggregation dilution: a cluster's centroid can fail to resemble a query even when a member buried inside it would match well, causing that branch to be wrongly discarded. (A non-generative reranking step narrows and reorders an already-retrieved pool at query time and is not counted here.) On LongMemEval-S, a controlled ablation (mean over 3 runs) shows weak links yield a relative accuracy improvement of 7.7% (68.6% to 74.0%) at matched settings; at nearly identical retrieved-context size, SOLM outperforms a flat similarity-retrieval baseline by a relative 13.8% (76.0% vs. 66.7%); and accuracy scales predictably with retrieved-context budget: 76.0%, 83.0%, and 86.0% for the top-5, top-10, and top-15 retrieved memories as answer context. These results show that competitive long-term memory accuracy does not require scaling LLM usage in proportion to memory volume.",
+     "authors": [
+      "Asrith Dasari"
+     ],
+     "categories": [
+      "cs.CL",
+      "cs.AI"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.34169",
+     "pdf_url": "https://arxiv.org/pdf/2612.34169",
+     "published": "2026-12-22",
+     "summary": "The researchers present SOLM, a self-organizing lattice memory for large language model agents that eliminates per-insertion LLM calls for structure-building through embedding computations, yielding relative accuracy improvements via weak links on LongMemEval-S.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.34056",
+     "title": "Super-Mem: A Structure-Preserving Agent Memory Framework for Long-Term Large Language Model Agents",
+     "abstract": "Long-term LLM agents should recover and combine evidence distributed across extended interaction histories. Existing memory systems reduce storage and retrieval costs by grouping and compressing interaction histories. However, these operations can weaken cross topic associations and fail to preserve temporal or entity connections, leaving multi-step queries with incomplete evidence chains. We propose Super-Mem, a structure-preserving framework for memory parsing, organization, and retrieval. Super-Mem first fuses overlapping text regions into coherent memory units. Then, it applies uncertainty-aware overlapping assignment to retain ambiguous memories in a limited number of related clusters, followed by constrained cluster integration that preserves essential contextual and evidential information. To quantify structural changes introduced by compression, we develop the Structural Fidelity Score, which compares cluster transition patterns before and after integration. During retrieval, Super-Mem adaptively retrieves complementary memories when the initial context is insufficient. Experiments on LoCoMo and LongMemEval-S demonstrate consistent improvements across multiple models. On LoCoMo, Super-Mem achieves the best overall BLEU under all evaluated models, outperforming the strongest baseline by up to 6.95 points. On LongMemEval-S, it achieves the highest accuracy under evaluated models, outperforming the strongest baseline by up to 7.60 percentage points. Ablation and perturbation analyses further identify relational organization as the primary contributor to these gains and reveal a consistent decline in answer quality as structural drift increases. These results demonstrate the effectiveness of structure preservation in building compact and reliable long-term agent memory.",
+     "authors": [
+      "Jinying Xiao",
+      "Bin Ji",
+      "Xiaopeng Li",
+      "Jianling Li",
+      "Xiaodong Liu",
+      "Jun Ma",
+      "Chao Wang"
+     ],
+     "categories": [
+      "cs.CL",
+      "cs.IR"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.34056",
+     "pdf_url": "https://arxiv.org/pdf/2612.34056",
+     "published": "2026-12-22",
+     "summary": "The paper introduces Super-Mem, a structure-preserving memory framework that fuses, assigns, and integrates interaction histories while maintaining contextual fidelity, achieving improved performance on the LoCoMo and LongMemEval-S benchmarks.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.31743",
+     "title": "Reinforcement Learning for AI Agents with Frozen LLMs",
+     "abstract": "The growing use of large language model (LLM) based agents in practical applications has created a need for optimization methods that improve performance without expensive finetuning or access to model weights. Although reinforcement learning from human feedback (RLHF) has been effective for preference alignment, it typically requires substantial compute, high cost, and internal weight access, making it difficult to apply when models are accessed through closed-source APIs or under resource constraints. This work focuses on applying reinforcement learning to external agent components, including prompts, memory, retrieval, routing, tool policies, and orchestration logic, rather than updating base model weights. We review three related domains that improve frozen black-box LLM agents through reinforcement learning. First, black-box optimization and non-parametric techniques that refine prompts and contexts without updating model weights. Second, reward-driven adapters for Retrieval Augmented Generation (RAG) pipelines that optimize what to retrieve, when to retrieve, and how to refine queries or context selection to improve task success. Third, enhancing multi-agent frameworks with reinforcement learning for coordination and credit assignment. Recent market conditions further support these methods, as AI infrastructure demand is tightening global memory and storage supply with constraints expected to persist. These conditions make full model training increasingly expensive, strengthening the case for methods that raise success rates at low cost. Overall, this work provides a practical foundation for building AI agents that improve through experience as foundation models become simultaneously more capable and less accessible.",
+     "authors": [
+      "Pranshu Chaurasia",
+      "Bhupati Bhupen Singh Mohanta",
+      "Rohan Antony Viji",
+      "Praveen Kumar Gupta",
+      "Nilanjan Adhikari"
+     ],
+     "categories": [
+      "cs.AI",
+      "cs.CL",
+      "cs.LG",
+      "cs.MA"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.31743",
+     "pdf_url": "https://arxiv.org/pdf/2612.31743",
+     "published": "2026-12-22",
+     "summary": "The authors review reinforcement learning techniques for optimizing external components of frozen large language model agents—such as prompts, memory, and retrieval—without requiring internal weight updates or expensive model finetuning.",
+     "announce_type": "new"
+    }
+   ]
+  },
+  {
+   "key": "cs.LG",
+   "title": "cs.LG · Machine Learning",
+   "name": "Machine Learning",
+   "focus": "energy-efficient and sustainable machine learning: lower compute, carbon and cost",
+   "lede": "Recent research addresses the mounting environmental footprint of machine learning by exploring energy-efficient hardware, substrates, and agent controls. Across radio access networks, distributed sensing, image generation, and smart homes, studies demonstrate that software orchestration alone is insufficient to resolve energy inefficiencies.",
+   "papers": [
+    {
+     "id": "2612.38697",
+     "title": "Orchestration Is Not Enough: Rethinking Energy-Efficient Compute for RAN",
+     "abstract": "Virtualized and open radio access networks (RANs) increasingly rely on pooling, batching, and heterogeneous placement to improve resource use on commodity CPUs and GPUs. We ask whether orchestration alone is sufficient for energy-efficient RAN compute. Using QEF-Bench, an open-source benchmark with a quality-of-service (QoS)--Energy Feasibility (QEF) metric for standards-compliant O-RAN Distributed Unit (O-DU) workloads, we evaluate deadline coverage and active energy per bit across the workload space. We find a persistent workload--substrate mismatch: commodity CPUs and GPUs incur high energy costs when workload parallelism, bit-level transformations, data-movement patterns, and algorithmic structure do not fit their fixed execution models. Pooling improves energy amortization, and idealized CPU--GPU placement restores deadline coverage over the evaluated suite, yet the best-tested commodity configurations retain substantial active-energy costs. We therefore call for programmable RAN substrates that support diverse baseband algorithms and protocol evolution through elastic execution, communication-oriented primitives, and fine-grained power proportionality. Orchestration is necessary; substrate design moves the QoS--energy frontier.",
+     "authors": [
+      "Yihao Shen",
+      "Xiaoxiao Chen",
+      "Shan Cao",
+      "Zhiyuan Jiang",
+      "Sheng Zhou"
+     ],
+     "categories": [
+      "cs.NI",
+      "cs.DC"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.38697",
+     "pdf_url": "https://arxiv.org/pdf/2612.38697",
+     "published": "2026-12-24",
+     "summary": "Evaluating standards-compliant O-RAN workloads via QEF-Bench, the authors find that commodity CPUs and GPUs incur high active-energy costs due to a mismatch with fixed execution models, demonstrating that orchestration alone is insufficient to optimize the quality-of-service and energy frontier.",
+     "announce_type": "cross"
+    },
+    {
+     "id": "2612.40014",
+     "title": "Spikes as Needed: Energy-Efficient and Noise-Robust Distributed Neuromorphic Encoding",
+     "abstract": "Scientific sensing tasks such as seismic inversion stream raw waveforms from distributed sensor arrays at rates that saturate the wireless uplink of a centralized workflow. A recent hardware-physics co-guided distributed design closes this bandwidth wall by deploying a compact convolutional neural network (CNN) encoder per edge node, but shifts the binding constraint from communication to per-node energy. Shrinking the CNN on a general-purpose edge CPU does not recover the energy budget: sparsity at the algorithm level cuts latency, not watts. Energy proportionality instead requires a primitive whose output is inherently sparse and a substrate whose power scales with that sparsity. We therefore replace the dense CNN encoder with a spiking neural network of leaky integrate-and-fire neurons that fire only at threshold crossings (spikes as needed) on a neuromorphic substrate charging synaptic operations per spike, not per clock tick. On the 10 OpenFWI benchmarks the SNN encoder retains 94.1% of CNN reconstruction quality at 8.5% average firing rate. On an 8-receiver Loihi 2 deployment the chip running the spike-driven stages consumes 17.7 mJ per inference, about 9x below the matched-receiver Raspberry Pi 5 baseline of 162 mJ (31x in dynamic energy alone); with the host-side stem and readout and the host-neurocore link included, the complete node consumes 48 mJ, 3.4x below the Pi 5 node (5.6x in dynamic energy), at a latency well within the acquisition window. Beyond energy, the same LIF membrane attenuates sensor noise before it can reach the spike threshold, so the encoder surpasses the CNN baseline on all 10 datasets under 10 dB sensor noise. The substrate-agnostic decoder admits any CNN/SNN mix, within a few pp of the all-CNN baseline on easy-to-moderate scenes, enabling both gradual migration across the array and per-window mode switching within a node as field conditions evolve.",
+     "authors": [
+      "Yuchen Yuan",
+      "Alberta Dadeboe",
+      "Ramashish Gaurav",
+      "Youzuo Lin",
+      "Yang Yi",
+      "Lei Yang"
+     ],
+     "categories": [
+      "cs.NE",
+      "cs.AR",
+      "cs.DC",
+      "cs.LG"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.40014",
+     "pdf_url": "https://arxiv.org/pdf/2612.40014",
+     "published": "2026-12-25",
+     "summary": "Researchers introduce a spiking neural network encoder using leaky integrate-and-fire neurons to reduce edge-node energy consumption in scientific sensing tasks, finding that the neuromorphic approach retains 94.1% of convolutional neural network reconstruction quality while consuming substantially less energy than a Raspberry Pi 5 baseline.",
+     "announce_type": "cross"
+    },
+    {
+     "id": "2612.34433",
+     "title": "Multi-Partner Project: SustainML - A Framework for Sustainable Machine Learning",
+     "abstract": "Machine Learning (ML) drives innovation across science, industry, and everyday life, but its growing computational and energy demands create a rising environmental footprint. SustainML is a Horizon Europe project establishing an application-aware, life-cycle-oriented model-hardware co-design framework for sustainable and energy-efficient ML. The project introduces life-cycle assessment methods to identify avoidable inefficiencies and integrates energy awareness throughout the ML pipeline, from design and training to deployment and reuse. By combining cross-layer optimization, efficient hardware architectures, and human-centric design, SustainML unifies scattered research on efficiency into a transparent, usable framework that enables truly sustainable Artificial Intelligence (AI). SustainML started in October 2022 and is currently in its final project phase, ending in June 2026. The project is a multinational collaboration of research institutes, universities, and companies across Europe.",
+     "authors": [
+      "Daniel Gei{\\ss}ler",
+      "Raul Sanchez-Mateos Lizano",
+      "Bo Zhou",
+      "Mengxi Liu",
+      "Paul Lukowicz",
+      "Jaime Martin Losa",
+      "Vladimir Rybalkin",
+      "Mohamed Moursi",
+      "Christian Weis",
+      "Eya Ben Chaaben",
+      "Janin Koch",
+      "Bob Pepin",
+      "Raghavendra Selvan",
+      "Niccolo Avogaro",
+      "Mattia Rigotti"
+     ],
+     "categories": [
+      "cs.LG"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.34433",
+     "pdf_url": "https://arxiv.org/pdf/2612.34433",
+     "published": "2026-12-22",
+     "summary": "The authors introduce SustainML, a Horizon Europe framework integrating application-aware, life-cycle-oriented model-hardware co-design to unify research and enable energy-efficient machine learning.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.37185",
+     "title": "Guardrails against herding and oscillation of large language model home energy agents in IoT demand response",
+     "abstract": "Large language model (LLM)-based Internet of Things (IoT) agents can schedule home electricity consumption based on dynamic prices, operating constraints of energy consumption units, and user preferences. However, when many homes use similar LLMs, their IoT agents can exhibit suboptimal behaviors. Under time-of-use pricing, simultaneous consumption scheduled by the IoT agents can create a new demand peak. Under real-time pricing, the peak can fluctuate between hours on consecutive days. To mitigate these effects, this paper proposes guardrails for IoT agents on home energy gateways. First, we measure how each IoT agent selects among equally priced hours and responds to energy price changes. We use these measurements to analyze the stability of price feedback and the effect on aggregate demand. Second, we develop gateway controls that randomize EV charging among schedules of similar cost and regulate how often agents revise their plans. Third, we evaluate these controls in a software testbed with 100 simulated homes and schedules generated by two LLMs. Under time-of-use pricing, randomizing EV charging among schedules of similar cost reduces the mean daily peak demand by 13% to 31% without increasing the mean household energy cost. The randomization and replanning controls require no LLM retraining and take approximately 14 and 3 us per schedule, respectively, in our Python implementation.",
+     "authors": [
+      "Hanwen Zhang",
+      "Dusit Niyato",
+      "Yinqiu Liu",
+      "Wei Zhang"
+     ],
+     "categories": [
+      "cs.AI"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.37185",
+     "pdf_url": "https://arxiv.org/pdf/2612.37185",
+     "published": "2026-12-23",
+     "summary": "Researchers propose gateway guardrails for large language model IoT home energy agents to mitigate demand peaks caused by simultaneous scheduling, finding that randomizing electric vehicle charging reduces mean daily peak demand by 13% to 31% without increasing household costs.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.31924",
+     "title": "Does One Model Rule Them All? Energy vs. Quality in Image Generation Models",
+     "abstract": "Image generation models are usually chosen for their output quality, while their energy consumption is rarely reported and often approximated by proxies such as floating-point operations (FLOPs). Even measured values depend on how they are obtained. It therefore remains unclear whether such proxies reflect energy, how energy trades off against quality across models, and whether these comparisons hold under different measurement choices. In this paper, we conduct a controlled experiment on five image generation models from three families (AE, VAE, DCGAN, WGAN-GP, and DDPM), measuring training and inference energy with two tools under two training budgets (a fixed number of epochs and a quality target), and compare the models by quality per joule (QpJ). We find that energy differs most between networks, while the training paradigm adjusts it within a shared network. Parameter counts fail to rank the models by energy, and FLOPs rank them correctly but overstate the differences, whereas training time tracks energy on the same hardware. DCGAN achieves the highest QpJ in every setting, whereas DDPM, despite the best output quality, has up to 18$\\times$ lower QpJ. The order of the others depends on the training budget and on which phases are counted. We recommend reporting energy with its measurement tool, the phases it covers, and the training budget, and choosing the least energy-intensive model that meets the required quality.",
+     "authors": [
+      "Md. Masud Mazumder",
+      "Vahab Khoshdel",
+      "Shaiful Chowdhury"
+     ],
+     "categories": [
+      "cs.CV",
+      "cs.SE"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.31924",
+     "pdf_url": "https://arxiv.org/pdf/2612.31924",
+     "published": "2026-12-22",
+     "summary": "The authors evaluate five image generation models using quality per joule, finding that DCGAN achieves the highest efficiency while DDPM yields significantly lower ratios despite superior output quality.",
+     "announce_type": "new"
+    }
+   ]
+  },
+  {
+   "key": "eess.SY",
+   "title": "eess.SY · Systems and Control",
+   "name": "Systems and Control",
+   "focus": "battery management systems: state-of-charge and state-of-health estimation, degradation modelling and remaining useful life prediction",
+   "lede": "Recent research addresses critical challenges in battery management systems by introducing advanced detection methods for internal short circuits, proposing a security-by-design architecture, and critically reviewing physics-informed surrogate models for electric vehicle powertrains. These developments highlight ongoing efforts to enhance safety, cybersecurity, and simulation efficiency in automotive battery applications.",
+   "papers": [
+    {
+     "id": "2612.29564",
+     "title": "Advanced BMS with soft short-circuit detection using a sensorless multi-timescale thermal DFN model and a GRU detector",
+     "abstract": "Soft internal short circuits in lithium-ion cells drain charge slowly and produce little heat, and can stay undetected while the defect grows. In large packs of LiFePO4 4680 cells, a flat open-circuit voltage, nine cells in parallel and few temperature sensors make detection harder. This work uses only standard battery management signals: the 23 group voltages, the current and two temperature sensors of a 207-cell module. A three-dimensional multi-timescale thermal Doyle-Fuller-Newman model of the BYD FC4680 cell resolves the electrode sheet and its tabs and gives the voltage fingerprint and the hotspot of a short at any position; a module twin built on it generates training data for shorts of 0.3 Ohm to 3 kOhm. The detector combines a reference to the module median, a physics-based observer per group and a small two-rate gated recurrent unit. On 512 held-out two-hour scenarios it found all permanent shorts below 3 Ohm (median delay 1.6-4.8 min) and 61% at 3-10 Ohm, with 0.014 false alarms per module-hour; shorts above 10 Ohm were missed, although some produce hotspots of tens of kelvin. On an NXP S32K5 microcontroller with a neural processing unit it takes 0.48 ms per second and found 33 of 69 shorts of 1-10 Ohm on a simulated module, none in a wrong group. With external resistors on a real cell, the response at rest was two to four times larger than in training, and equivalent group shorts of 0.1-11 Ohm at rest and 0.3-1.1 Ohm under load were all found.",
+     "authors": [
+      "Remus Teodorescu",
+      "Nicolai A. Weinreich",
+      "Muhittin Berke Bilgin",
+      "Wenzel Prochazka",
+      "Gergely Simon"
+     ],
+     "categories": [
+      "physics.ins-det",
+      "cs.SY",
+      "eess.SY"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.29564",
+     "pdf_url": "https://arxiv.org/pdf/2612.29564",
+     "published": "2026-12-21",
+     "summary": "The authors report an advanced battery management system utilizing a thermal Doyle-Fuller-Newman model and a gated recurrent unit detector that successfully identifies permanent soft internal short circuits below 3 Ohm in lithium-ion cell modules.",
+     "announce_type": "cross"
+    },
+    {
+     "id": "2612.31744",
+     "title": "AI-Enabled BMS Architecture with Security-by-Design and Systematic TARA per ISO/SAE 21434",
+     "abstract": "This paper presents a security-by-design Battery Management System (BMS) architecture derived from a systematic Threat Analysis and Risk Assessment (TARA) performed according to ISO/SAE 21434. The proposed platform is analyzed across 14 assets, including communication links, sensing components, control units, actuators, and backend interfaces. The assessment retains 47 high-severity threat scenarios, consisting of 28 Critical and 19 High risks. From these results, 11 cybersecurity goals are derived and mapped to an eight-layer software architecture covering Controller Area Network Flexible Data-rate (CAN-FD) authentication, replay protection, Hardware Security Module (HSM)-backed secure boot, authenticated diagnostics, Artificial Intelligence (AI)-supported anomaly detection, secure Over-the-Air (OTA) updates, and protected cloud telemetry. The proposed design provides design-time coverage for the retained threats through explicit mappings between threat scenarios, cybersecurity goals, and architectural countermeasures. The AI layer remains advisory and does not override the ISO 26262-oriented Safety Layer. The paper contributes a traceable BMS reference architecture and identifies the validation steps required before deployment.",
+     "authors": [
+      "Constantin-Laurentiu Paraschiv",
+      "Marius-Constantin Vochin"
+     ],
+     "categories": [
+      "cs.CR",
+      "cs.SY",
+      "eess.SY"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.31744",
+     "pdf_url": "https://arxiv.org/pdf/2612.31744",
+     "published": "2026-12-22",
+     "summary": "The authors present a security-by-design battery management system architecture derived from a systematic Threat Analysis and Risk Assessment under ISO/SAE 21434, identifying 47 high-severity threats and establishing an eight-layer software framework with an advisory artificial intelligence layer for anomaly detection.",
+     "announce_type": "cross"
+    },
+    {
+     "id": "2612.30365",
+     "title": "Capabilities, Limitations and Validation of Physics-Informed Surrogate Models for Electric Vehicle Powertrains From Component to System Level",
+     "abstract": "Simulation models of electric vehicle powertrains must be accurate enough for design and validation. They must also be fast enough for drive-cycle simulation, hardware-in-the-loop testing and digital twins. Surrogate models can meet both needs. Physical knowledge can enter a surrogate in three ways. It can enter as physical features or model structure. It can enter as residuals of the governing equations in the training loss. It can also enter as a gray-box model in which a learned term corrects a physical model. This paper is a critical review of 485 studies published from 2017 to 2026. The studies cover surrogates of traction motors, inverters and lithium-ion batteries, and their coupling at system level. The surrogates are sorted into four physics-integration levels. For each component, the review shows what each level can and cannot do. It also checks the evidence behind the results: reference data, validation against measurements, extrapolation tests, real-time use and coupling. Data-driven surrogates are the main tool for the design optimization of traction motors. However, they are mostly trained and tested on finite-element data, and these data are rarely compared with measurements. Physics-informed and hybrid models are common in thermal, loss and battery modeling. They are validated on measurements much more often. Of all studies, 52.6% are validated on simulation data only, 7.0% test extrapolation and 3.9% run on embedded or hardware-in-the-loop targets. Few studies compare sampling plans or ways to split the data. The inverter is the least studied component. No study measures how the errors of component surrogates spread through a coupled powertrain model. The review gives recommendations for reporting and lists open research challenges. It also outlines a procedure to select validated component surrogates for system-level digital twins with several objectives.",
+     "authors": [
+      "Eymen Ipek",
+      "Murat Yilmaz",
+      "Mario Hirz"
+     ],
+     "categories": [
+      "eess.SY",
+      "cs.SY"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.30365",
+     "pdf_url": "https://arxiv.org/pdf/2612.30365",
+     "published": "2026-12-21",
+     "summary": "The authors review 485 studies on physics-informed surrogate models for electric vehicle powertrains from 2017 to 2026, finding that while data-driven surrogates dominate traction motor design, hybrid and physics-informed models are validated against measurements more frequently.",
+     "announce_type": "new"
+    }
+   ]
+  }
+ ],
+ "sent": true
+}
