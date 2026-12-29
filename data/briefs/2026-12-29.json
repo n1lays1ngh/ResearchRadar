@@ -1,0 +1,208 @@
+{
+ "date": "2026-12-29",
+ "issued": "2026-12-29T14:37:22.141462+00:00",
+ "total": 1477,
+ "sections": [
+  {
+   "key": "cs.CL",
+   "title": "cs.CL · Computation and Language",
+   "name": "Computation and Language",
+   "focus": "conversational AI, dialogue systems, LLM agents and retrieval-augmented generation",
+   "lede": "Recent research addresses critical limitations in conversational artificial intelligence by advancing long-term memory access, caching efficiency, self-evolving training, and multi-axis memory utilization. These studies introduce novel frameworks to optimize how large language model agents store, retrieve, and apply contextual information.",
+   "papers": [
+    {
+     "id": "2612.43628",
+     "title": "Which Memories Should a Dialogue Agent Use? Utility-Based Access to Long-Term Memory",
+     "abstract": "Stateful dialogue agents can store the information needed for a request yet answer from stale or distracting memories. Memory access must therefore determine which stored information reaches the generator. Existing systems largely rely on embedding similarity, which captures topical relatedness but not whether a memory remains valid, matters to the user, or may harm the answer. We formulate access as a utility decision and introduce GATE, a training-free inference-time policy that scores candidate memories along three dimensions. Persistence estimates temporal validity, Benefit captures long-term user value, Cost penalizes situational mismatch as a proxy for potential inclusion harm. GATE ranks candidates by this utility and operates on candidate pools from existing memory stores. Across LoCoMo and LongMemEval, GATE improves a human-validated large language model judge score by 10.95 and 2.6 points over a same-store similarity baseline, particularly on questions that require temporal resolution or combining several memories. Applied to A-Mem's candidate pool, it improves the judge score by 16.4 points without retraining. Ablations show that the three terms address distinct failure modes and that Cost is necessary across the evaluated question types. These results establish memory access as a separate dimension of long-term memory quality, while its reliability remains dependent on the language model-based utility estimates.",
+     "authors": [
+      "Anne Dedert",
+      "Frederic Kirstein",
+      "Terry Ruas",
+      "Bela Gipp"
+     ],
+     "categories": [
+      "cs.CL",
+      "cs.AI"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.43628",
+     "pdf_url": "https://arxiv.org/pdf/2612.43628",
+     "published": "2026-12-29",
+     "summary": "The authors introduce GATE, a training-free inference policy that frames long-term memory access as a utility decision based on persistence, benefit, and cost, improving large language model judge scores on standard benchmarks.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.44916",
+     "title": "Same Text, Different Cache: Characterizing KV Cache Interventions in LLM Agents",
+     "abstract": "The context of a large language model (LLM) agent grows with every tool response. A serving system can free memory by removing the responses the agent has acted on from the key-value (KV) cache. The cache entries of the agent's own messages stay, and they still depend on what was removed. We introduce a method that replays single LLM calls with different cache contents and measures how the agent's next action changes, and apply it to three open-weight LLMs on a coding and a search benchmark. Removing up to 81.4% of the context from the cache changes the agent's next action at least 83.7% less than removing all earlier messages and responses. When the cache is later evicted, recomputing it from only the remaining context gives the first token up to 12.7 times sooner than recomputing it from the full context. Compared with the full recomputation, the cheaper one changes the agent's next action at least 84.9% less than removing all earlier messages and responses. These results suggest that a serving system can remove these tool responses from the cache, keep the agent's messages, and recompute an evicted cache from the remaining context. We propose the method as a protocol that future work on cache management for LLM agents can use to free GPU memory safely.",
+     "authors": [
+      "Arya Raeesi",
+      "Isak Olav Sj{\\o}berg",
+      "Einar N{\\ae}vdal"
+     ],
+     "categories": [
+      "cs.OS",
+      "cs.CL",
+      "cs.DC",
+      "cs.LG"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.44916",
+     "pdf_url": "https://arxiv.org/pdf/2612.44916",
+     "published": "2026-12-29",
+     "summary": "The authors characterize key-value cache interventions in large language model agents by replaying single calls with altered cache contents, demonstrating that serving systems can safely remove certain tool responses to save GPU memory without significantly altering agent actions.",
+     "announce_type": "cross"
+    },
+    {
+     "id": "2612.43997",
+     "title": "Memory Self-Play: Self-Evolving Memory Agents That Learn from Raw Conversations Alone",
+     "abstract": "Memory is becoming a core capability of LLM agents: it enables LLM agents to record and recall past events and conversation details across many sessions that may span days, months, or years. Training models to manage such memory well remains a central challenge. Existing methods train with downstream question-answer (QA) pairs, which are typically annotated by humans or generated by a stronger teacher model, making them costly to scale. We introduce Memory Self-Play (MemSP), which instead trains a self-evolving memory agent from raw multi-session conversations alone. To learn from raw conversations, one language model plays three roles: the writer manages a token-budgeted memory, the proposer reads the conversation and poses questions about it, and the solver answers these questions using only the memory curated by the writer. The three roles are trained jointly with reinforcement learning and rewarded by their effect on one another, so they co-evolve and push the agent's own frontier without external supervision. Experiments show that MemSP substantially improves memory agents across model sizes and families and transfers to benchmarks unseen during training.",
+     "authors": [
+      "Ahmed Bahloul",
+      "Sikuan Yan",
+      "Yilun Liu",
+      "Zhengxi Lu",
+      "Yuqicheng Zhu",
+      "Boliang Liu",
+      "Yujun Wang",
+      "Zefeng Wang",
+      "Yanchen Liu",
+      "Volker Tresp",
+      "Yunpu Ma"
+     ],
+     "categories": [
+      "cs.CL",
+      "cs.AI",
+      "cs.LG"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.43997",
+     "pdf_url": "https://arxiv.org/pdf/2612.43997",
+     "published": "2026-12-29",
+     "summary": "The authors present Memory Self-Play, a framework that trains a self-evolving memory agent from raw multi-session conversations alone using three jointly trained roles rewarded via reinforcement learning, improving memory agent performance across model families.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.44300",
+     "title": "NormGenesis-Evo: Does Multi-Agent Social Simulation Teach Scope-Sensitive Dialogue Adaptation?",
+     "abstract": "A socially competent dialogue system must remember negotiated expectations without overgeneralizing them across people or settings. We test a falsifiable proposition: numeric state convergence during multi-agent simulation is neither a sufficient proxy for interpersonal adaptation nor a guarantee that exported public transcripts improve a downstream learner over episodic memory alone. We introduce NormGenesis-Evo, an auditable longitudinal generation framework pairing an evidence-linked API engine with a 126-world multilingual GPU experiment (English, Chinese, Korean; Qwen3.5-4B and OLMo 3 7B) across five paired controls (full, memory-only, static, shuffled other-agent history, and no interaction). Auditing state trajectories, behavioral probes, 16 LoRA adapters, 28 order-swapped LLM-judge contrasts (1,152 predictions), and blinded 2x2 evaluation establishes four findings. First, internal acceptance rises from 0.375 to 0.698 (Qwen) and 0.901 (OLMo) in full worlds, yet rises comparably under shuffled histories (0.702, 0.840), with only 35.7% inter-judge stance agreement. Second, full and memory-only adapters produce verbatim identical responses in 51.4% (74/144) of pairs, all eight judge intervals include 0.5, and order flips remove 35.9% and 58.2% of judgments. Third, isolating the relevant history segment at inference repairs cross-domain overtransfer. Fourth, blinded evaluation centers full-versus-memory preference near parity (0.556, 0.444), while history-use and overgeneralization ratings separate scope adherence from boundary violations. Our code and datasets will be released publicly.",
+     "authors": [
+      "Minki Hong"
+     ],
+     "categories": [
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.44300",
+     "pdf_url": "https://arxiv.org/pdf/2612.44300",
+     "published": "2026-12-29",
+     "summary": "The authors introduce NormGenesis-Evo to evaluate multi-agent social simulation, finding through an auditable multilingual GPU experiment that numeric state convergence and multi-agent interactions do not reliably improve downstream adaptation over episodic memory alone.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.45291",
+     "title": "Memory Is Not Enough: Multi-Axis Utilization of Long-Term Memory in LLMs",
+     "abstract": "Conversational assistants built on large language models (LLMs) store memories from past interactions to personalize their responses. Managing this memory involves four stages: addition, update, retrieval, and utilization. Most prior work focuses on the first three stages. The fourth stage, utilization, where the model uses the retrieved memories to respond, has received far less attention. We show that having the right memory in context does not mean the model uses it appropriately. In this paper, we propose an umbrella for appropriate memory utilization defined along four axes: under-personalization, over-personalization, safety, and core quality. Under this umbrella, we introduce MemOrch, a training-free framework that steers memory use across all four axes. First, MemOrch plans which memories to use or suppress before generating a response. Second, it critiques and revises the draft response to resolve the remaining conflicts. Across three benchmarks, we observe consistent gains across both proprietary and open-weight models. Overall, MemOrch reduces over-personalization and safety failures by $\\sim$ 18\\% points on average, while also reducing under-personalization failures and maintaining core response quality.",
+     "authors": [
+      "Ivaxi Sheth",
+      "Padmanabh Pande",
+      "Diana Maria Avram",
+      "Hugo D Lopes",
+      "Mugurel-Ionut Andreica"
+     ],
+     "categories": [
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.45291",
+     "pdf_url": "https://arxiv.org/pdf/2612.45291",
+     "published": "2026-12-29",
+     "summary": "The authors propose MemOrch, a training-free framework that steers memory use across four axes—under-personalization, over-personalization, safety, and core quality—demonstrating consistent reductions in personalization and safety failures across three benchmarks.",
+     "announce_type": "new"
+    }
+   ]
+  },
+  {
+   "key": "cs.LG",
+   "title": "cs.LG · Machine Learning",
+   "name": "Machine Learning",
+   "focus": "energy-efficient and sustainable machine learning: lower compute, carbon and cost",
+   "lede": "New research addresses energy-efficient machine learning by targeting hardware and system bottlenecks in wireless edge computing and embodied AI systems. The studies demonstrate that optimizing underlying data representations and rethinking hardware architectures can significantly curb computational and energy costs.",
+   "papers": [
+    {
+     "id": "2612.42657",
+     "title": "LeanRAN: Toward Energy-Efficient Convergence of Wireless and AI Services on Shared 6G Infrastructure",
+     "abstract": "AI radio access networks (AI-RAN) envision transforming wireless base stations into shared computing platforms for wireless and AI services at the edge. However, the growing computational and memory demands of 6G radio processing threaten the energy-efficiency benefits of this convergence. We identify a fundamental source of this inefficiency in the mismatch between wireless physics and radio software. While wireless signals propagate along a limited number of physical paths, existing base stations store and process dense channel state information (CSI) across every antenna and frequency. We introduce LeanRAN, a GPU-based system that performs conventional radio processing tasks directly on physical path representations without reconstructing dense CSI. LeanRAN reduces the computational and memory scaling costs of radio processing while preserving the outputs of dense CSI processing under the same channel model. Across three GPUs with 256 antennas, LeanRAN roughly halves processing time, reduces GPU energy consumption by 41-53%, and supports at least twice as many cells within the same deadline. On shared GPU infrastructure, these savings improve concurrent language model throughput by up to 45% at the same radio update rate.",
+     "authors": [
+      "Rafid Umayer Murshed",
+      "Elahe Soltanaghai"
+     ],
+     "categories": [
+      "cs.NI",
+      "cs.DC",
+      "eess.SP"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.42657",
+     "pdf_url": "https://arxiv.org/pdf/2612.42657",
+     "published": "2026-12-29",
+     "summary": "The authors introduce LeanRAN, a GPU-based system that processes wireless signals using physical path representations instead of dense channel state information, thereby halving processing time and reducing GPU energy consumption by 41 to 53 percent.",
+     "announce_type": "cross"
+    },
+    {
+     "id": "2612.43411",
+     "title": "From VLA to WAM: Rethinking Hardware Architecture Design for Embodied AI",
+     "abstract": "Embodied AI is emerging as a key enabler of intelligent systems that interact with the physical world. As embodied AI evolves from vision-language-action (VLA) models to world-action models (WAMs), an important architectural question arises: which hardware architecture could remain effective as these workloads evolve? In this paper, we characterize six VLAs and nine WAMs on two generations of mobile SoCs, Nvidia Jetson AGX Orin and Thor. Despite their diverse inference workflows, both model families exhibit predominantly memory-bound execution due to limited weight reuse in their dominant matrix multiplications. We further reveal that the asymmetric scaling of embodied AI models and hardware architectures is likely to exacerbate this memory bottleneck. Moreover, emerging optimizations that exploit temporal correlations can reduce computation yet increase memory traffic, potentially degrading inference performance. Based on these findings, we revisit four architectural alternatives. We argue that hybrid-bonded 3D integration offers a promising architectural direction for future embodied AI systems by combining high compute throughput with scalable, energy-efficient memory bandwidth.",
+     "authors": [
+      "Zeyu Guo",
+      "He Zhu",
+      "Yihang Fu",
+      "Yilai Chen",
+      "Hao Lou",
+      "Zihan Liu",
+      "Anbang Wu",
+      "Han Zhao",
+      "Tianrui Ma",
+      "Yuhui Hao",
+      "Yiming Gan",
+      "Yinhe Han",
+      "Quan Chen",
+      "Jingwen Leng",
+      "Yu Feng",
+      "Minyi Guo"
+     ],
+     "categories": [
+      "cs.AR",
+      "cs.LG"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.43411",
+     "pdf_url": "https://arxiv.org/pdf/2612.43411",
+     "published": "2026-12-29",
+     "summary": "The authors characterize vision-language-action models and world-action models on mobile systems-on-chip, finding that execution is predominantly memory-bound and proposing hybrid-bonded 3D integration as a promising architectural direction for future embodied AI systems.",
+     "announce_type": "cross"
+    }
+   ]
+  },
+  {
+   "key": "eess.SY",
+   "title": "eess.SY · Systems and Control",
+   "name": "Systems and Control",
+   "focus": "battery management systems: state-of-charge and state-of-health estimation, degradation modelling and remaining useful life prediction",
+   "lede": "New research investigates how operational grammars and search methodologies shape the discovery of lithium-ion battery charging process trajectories. The findings demonstrate that the choice of analytic grammar exerts a significantly greater influence on final search outcomes than the specific optimization algorithm employed.",
+   "papers": [
+    {
+     "id": "2612.44974",
+     "title": "How operational grammars shape the discovery of process trajectories in lithium-ion battery charging",
+     "abstract": "Discovering a process requires identifying a sequence of processing steps that drives a physical system toward a desired state. The same sequence can often be expressed in several ways. Here we explore how the choice of representation affects what a search can discover within a limited number of trials. As a model system, we use a physics-based model of lithium-ion battery charging. An operational grammar defines how to assemble a protocol from current- and voltage-controlled steps of variable duration and shape. Each protocol is specified before the trial. We compare charging time and gross lithium deposition as the cell charges from 20% to 80% state of charge. For each of four analytic grammars, we test random sampling, genetic algorithms and generative flow networks, each with and without selection by deep kernel learning. We also evolve sampled waveforms directly. Across the analytic searches, the grammar accounted for 51.5% of the variation in final Pareto hypervolume for charging time and gross deposition, compared with 12.9% for the search method. A ramp that tapered the charging current gave the lowest simulated gross deposition (12.15 mAh in 118.47 min). Of the 117 protocols on the pooled analytic Pareto front, 103 reached the target during the first step. Even when several representations can express the same protocol, the choice of grammar can strongly influence how readily a search finds it.",
+     "authors": [
+      "Sergei V. Kalinin"
+     ],
+     "categories": [
+      "cs.AI",
+      "cond-mat.mtrl-sci"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.44974",
+     "pdf_url": "https://arxiv.org/pdf/2612.44974",
+     "published": "2026-12-29",
+     "summary": "Investigating how operational grammars affect the discovery of lithium-ion battery charging trajectories using physics-based models, the authors report that the choice of grammar accounted for 51.5% of the variation in the final Pareto hypervolume compared to 12.9% for the search method.",
+     "announce_type": "new"
+    }
+   ]
+  }
+ ],
+ "sent": true
+}
