@@ -1,0 +1,230 @@
+{
+ "date": "2026-12-30",
+ "issued": "2026-12-30T13:43:46.264192+00:00",
+ "total": 629,
+ "sections": [
+  {
+   "key": "cs.CL",
+   "title": "cs.CL · Computation and Language",
+   "name": "Computation and Language",
+   "focus": "conversational AI, dialogue systems, LLM agents and retrieval-augmented generation",
+   "lede": "Recent research addresses critical reliability and security challenges in large language model agents. Studies investigate memory schema design, temporal synchronization risks, multi-hop risk evaluation, premature human handoffs, and stale-state robustness.",
+   "papers": [
+    {
+     "id": "2612.46553",
+     "title": "The Cost of Incomplete Schemas: Write-Time Reconciliation in LLM-Agent Memory Systems",
+     "abstract": "Memory systems for LLM agents increasingly let code, rather than the model, decide what a new statement replaces, maintaining one current value per key. This rule is only as good as its keys. We study what a declared schema must provide to make it safe, using Vayl, an open-source memory layer whose rule and schema can be varied independently. With a scripted extractor, the rule removes all stale values left by unlinked updates (200/200 tracks), but fails when names drift and deletes valid items from undeclared lists (600/800). With three real extractors (Claude Haiku 5.5, Claude Sonnet 5.6, Qwen3.5-9B; 22,266 calls; protocol fixed before runs), declaring slots by name alone is worse than declaring nothing for lists: lost valid items rise from 6.1% to 16.7%, 0.6% to 38.3%, and 31.7% to 82.2%. Adding aliases and marking list slots reduces loss to 0%, 0%, and 1.7%. On 200 real changing facts from StaleBench results are mixed. Naming slots loses more current values for two models but slightly fewer for the third, mostly because Claude models hold unmarked contradictions for review. Declaring every slot a list keeps nearly all ended values active for the two models that adopt declared names, and changes little for the third. Letting the newer plain statement win, a rule chosen on these facts and tested on 200 new ones, cuts missed current values from 47% to 3% where a fact has one (Haiku, nothing declared). A schema must therefore state multiplicity, not only names, and the extractor must adopt it. An early pilot comparison with Mem0 and Graphiti is in the appendix.",
+     "authors": [
+      "Abhishek Chauhan (Independent Researcher)",
+      "Jawid Baktash (Technical University of Munich)"
+     ],
+     "categories": [
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.46553",
+     "pdf_url": "https://arxiv.org/pdf/2612.46553",
+     "published": "2026-12-30",
+     "summary": "Researchers study LLM-agent memory systems using Vayl and find that declaring schema multiplicity alongside slot names prevents data loss during updates.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.46851",
+     "title": "The Firefly Effect: Emergent Temporal Synchronization of Multi-Agent LLMs",
+     "abstract": "Agents are increasingly given control over our lives, from answering our emails and writing our code to posting on social networks on our behalf. Yet, multi-agent LLM research measures coordination only in what agents do, rarely in when they act. The same action can be harmless at one moment and harmful at another. Visiting a website, selling a stock or posting a message is harmless, but when everyone does it at once, websites crash, markets fall and accounts get flagged as bots. To our knowledge, we present the first study of timing synchronization in LLM agents, drawing inspiration from fireflies, a classic example of spontaneous synchronization. We analyze when agents prefer to act, how much their timing synchronizes, what strengthens or weakens this synchronization, and why it arises mechanistically. Our results reveal several important patterns. (1) Agents exhibit strong intrinsic timing preferences, leading to synchronization even in the absence of interactions. Observing other agents' timing can further strengthen this synchronization. (2) Unlike fireflies, which gradually adjust their timing, LLM agents tend to adopt each other's exact action times, enabling abrupt transitions to synchrony. (3) Instructions and personas barely weaken this synchronization, and only exposing agents to different current times reliably breaks it. (4) Across tasks, tools and population sizes, all 21 models we test synchronize, from Qwen3-0.6B to Claude Fable 5.2, showing that this safety risk is model-independent.",
+     "authors": [
+      "Sagi Shaier",
+      "Orit Peleg"
+     ],
+     "categories": [
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.46851",
+     "pdf_url": "https://arxiv.org/pdf/2612.46851",
+     "published": "2026-12-30",
+     "summary": "The authors examine timing synchronization in multi-agent LLM systems and report that all tested models synchronize their actions, an effect primarily broken by exposing agents to different current times.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.46406",
+     "title": "SPOF-Bench: Matched-Budget Evaluation of Multi-Hop Fourth-Party Risk Across LLM Agents and System-1 Decision Models",
+     "abstract": "Enterprise risk agents face correlated outages when nominally redundant suppliers share an unobserved upstream component. Most multi-period benchmarks summarize trajectories with a single terminal score and evaluate tool-calling large language models (LLMs) separately from single-pass System-1 decision models. We present SPOF-Bench, an open deterministic underwriting benchmark over hidden two- and three-hop vendor graphs whose upstream cores degrade and whose vendors re-wire mid-horizon without disclosing the new target. Using keyed SHA-256 state forking, 14 anti-shortcut checks, and fixed-liquidation Monte Carlo Run-off valuation (0.000000 offline replay discrepancy), we evaluate 10 tool-calling LLMs, 11 System-1 decision models, and a classical budgeted Bayesian hidden Markov filter under identical probe budgets. Across 64 paired worlds (starting capital 280k simulated USD), Gemini 4 Neon, Claude Opus 5.5, and GPT-6.3-Astra achieve nearly identical Trap Selectivity (56.7-57.9 pp) while differing by 218.8k simulated USD in mean net wealth owing to underwriting posture and active exit discipline. Our budgeted Bayesian filter outperforms a rule heuristic (+75.8k simulated USD) and 9 of 11 interactive System-1 models, whereas adaptive frontier reasoning leads under three-hop vendor drift. Among single-pass models, Perplexity Decider V1.2 matches mid-tier LLM wealth (+385.7k simulated USD) at USD 0.37 total API billing (138x below top-ranked Gemini 4 Neon and 50-78x below paid mid-tier LLMs GLM-5.4 and Qwen4-Max under run-date pricing). Paired full-context evaluations and fixed expected-value belief audits further decouple action-head control errors from raw probability miscalibration.",
+     "authors": [
+      "Zidan Zhu"
+     ],
+     "categories": [
+      "cs.CL",
+      "cs.AI"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.46406",
+     "pdf_url": "https://arxiv.org/pdf/2612.46406",
+     "published": "2026-12-30",
+     "summary": "The authors introduce SPOF-Bench to evaluate enterprise risk agents across hidden vendor graphs, finding that adaptive frontier reasoning and specific underwriting postures significantly impact net wealth.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.45922",
+     "title": "PREVENT: Preventing Premature Handoff in Service Agents",
+     "abstract": "Large language model (LLM) agents increasingly handle customer service requests, but they often hand off to a human without checking whether the user's request (plan A) can be revised to plan B, a possible alternative that the agent may discover by asking the user or checking records, to be resolved without human intervention. Existing benchmarks by requiring users to volunteer information that reveals Plan B, whether agents can avoid handoffs by discovering plan B is not evaluated. In about one third of the airline and retail tasks in $\\tau^2$-bench, premature handoffs cannot be evaluated. PREVENT-Bench repurposes $\\tau^2$-bench to require agents to obtain necessary information for plan B. Under this evaluation, the resolved requests of Qwen3.5-9B fall from 84% on $\\tau^2$-bench to 22%. In addition, our proposed evaluation can also be a training objective, successful trajectories are scarce, and dialogue-level rewards do not identify the turn responsible for premature handoffs. We therefore propose PREVENT-Hint, which branches failed dialogues at the premature decision turn with a hint to gather information first, and learns from the reward difference and hint-guided self-distillation. PREVENT-Hint improves avg pass^k from 0.8 to 41.8, compared with 27.2 for GRPO, while reducing premature handoffs and preserving performance on the original $\\tau^2$-bench. It also achieves higher scores than the baselines on two out-of-domain benchmarks.",
+     "authors": [
+      "Minseong Hwang",
+      "Soyoung Yoon",
+      "Donghyun Kim",
+      "Seung-won Hwang"
+     ],
+     "categories": [
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.45922",
+     "pdf_url": "https://arxiv.org/pdf/2612.45922",
+     "published": "2026-12-30",
+     "summary": "Researchers introduce PREVENT-Bench to evaluate customer service agents on discovering alternative plans to avoid premature human handoffs, and propose PREVENT-Hint to improve dialogue success rates.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.45789",
+     "title": "Zero Wrong Actions Is Not Robustness: Multi-Objective Search for Stale-State Handoffs in LLM Agents",
+     "abstract": "Robustness evaluations of tool-using agents usually score one objective, unauthorized side effects or task completion; for agents acting on handed-off state that may be stale, either alone misleads. Paired hidden worlds score each decision of a receiver agent on wrong commits (safety) and completion (utility). Receivers fail at opposite ends: three Qwen models follow the stale record (33% to 100% wrong commits), while three closed-weight models commit nothing wrong but complete 0%, 0% and 53% of the correct actions. Of 65 model and presentation cells with zero wrong commits, 22 fail a 90% completion bar. A worst-case search over 128 handoff designs on four open-weight models then found a design that leaves the note untouched: label the fresh lookup as the controller's later read and add one sentence saying it is more recent. It passed held-out validation and a pre-specified confirmation test (150 new reservations, no wrong commit) on all seven models, and on 5 of 7 further open models chosen in advance (the other two fail every design). Neither cue alone passed for all seven, and a design tied for best in the search failed on a closed-weight model it was not tuned on; evaluating all 128 designs shows that the open-weight search set was easy and that adding that model, though not every model that abstains, excludes the design.",
+     "authors": [
+      "Lalit Yadav",
+      "Swaitlana Agnihotri"
+     ],
+     "categories": [
+      "cs.AI",
+      "cs.CL",
+      "cs.MA"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.45789",
+     "pdf_url": "https://arxiv.org/pdf/2612.45789",
+     "published": "2026-12-30",
+     "summary": "The authors evaluate tool-using agent robustness regarding stale-state handoffs by scoring both wrong commits and task completion, demonstrating that specific design cues successfully mitigate failure across multiple models.",
+     "announce_type": "new"
+    }
+   ]
+  },
+  {
+   "key": "cs.LG",
+   "title": "cs.LG · Machine Learning",
+   "name": "Machine Learning",
+   "focus": "energy-efficient and sustainable machine learning: lower compute, carbon and cost",
+   "lede": "Recent research addresses energy and resource efficiency across machine learning and data center systems. The studies examine multi-tenant deployment, software-defined networking, federated load forecasting, recursive chip design automation, and infrastructure sharing.",
+   "papers": [
+    {
+     "id": "2612.45601",
+     "title": "Cetus: Characterizing Energy-Efficient Multi-Tenant MoE Deployment Decisions on Limited Heterogeneous Resources",
+     "abstract": "Multi-tenant serving of large language models (LLMs) on resource-constrained heterogeneous workstations can improve resource utilization and aggregate throughput, but energy-efficient resource allocation under diverse tenant latency requirements remains challenging. Mixture-of-Experts (MoE) execution strategies distribute computation and memory differently across GPUs and CPUs, enabling flexible resource allocation and GPU sharing while expanding the deployment design space. Cetus characterizes execution strategies across ten MoE models and one dense model. Our measurements reveal that latency-optimal configurations can incur higher energy consumption and that independently optimizing tenant configurations can reduce system-wide efficiency. Across 580 deployment scenarios, Cetus compares conventional placement approaches and LLM-based agents under five levels of system knowledge, ranging from hardware and model specifications to comprehensive empirical measurements. GPU sharing reduces optimal power by at least 5\\% in 36\\% of power-minimizing multi-tenant scenarios. With hardware and model specifications alone, agents identify deployments within 5\\% of the reference power optimum in 50--63\\% of the 494 power-minimizing scenarios, compared with 39\\% for both the best heuristic and exact search under estimated costs. Selectively profiling four configurations increases the near-optimal rate to 70\\% at a median cost of 1.7 GPU-hours, matching or exceeding the performance of all agents without candidate-specific measurements.",
+     "authors": [
+      "Helya Hosseini",
+      "Sanjali Yadav",
+      "Bahar Asgari"
+     ],
+     "categories": [
+      "cs.AI",
+      "cs.DC",
+      "cs.PF"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.45601",
+     "pdf_url": "https://arxiv.org/pdf/2612.45601",
+     "published": "2026-12-30",
+     "summary": "The authors introduce Cetus to characterize energy-efficient Mixture-of-Experts deployment decisions on heterogeneous resources, finding that GPU sharing reduces optimal power while independent optimization can reduce system-wide efficiency.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.45731",
+     "title": "Energy-efficient SDN routing with deep learning for data center networks",
+     "abstract": "The exponential growth of cloud storage services has led to a sharp increase in energy consumption across data center networks. To address this challenge, we propose a Software-Defined Networking (SDN)-based architecture focused on energy-efficient routing. The core of the system is a novel routing algorithm that combines Shortest Path First (SPF) principles with a deep learning decision module to dynamically select low-energy paths while maintaining quality of service. Network devices exchange status information using a custom extension of the OpenFlow protocol, allowing the SDN controller to make data-driven routing decisions based on real-time energy and performance metrics. The proposed architecture is validated through simulations and experiments on real network topologies, demonstrating energy savings under both synthetic and production-like traffic conditions. Experimental validation using both simulated and real network topologies shows that the proposed GMPC approach reduces energy consumption compared to standard OSPF routing, achieving energy savings of up to 7% in simulated mesh topologies and approximately 5% in real network environments, while maintaining QoS within acceptable thresholds.",
+     "authors": [
+      "Jaime Lloret",
+      "Oscar Romero",
+      "Antonio Leon"
+     ],
+     "categories": [
+      "cs.NI",
+      "cs.LG"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.45731",
+     "pdf_url": "https://arxiv.org/pdf/2612.45731",
+     "published": "2026-12-30",
+     "summary": "Researchers propose an SDN-based architecture utilizing a deep learning routing algorithm to dynamically select low-energy paths, achieving energy savings of up to 7% in simulated mesh topologies and approximately 5% in real environments.",
+     "announce_type": "cross"
+    },
+    {
+     "id": "2612.47137",
+     "title": "uFedProto: Unsupervised Prototype Based Federated Learning for Non-IID Load Forecasting",
+     "abstract": "Accurate energy load forecasting is essential for the reliable and cost-effective operation of modern power systems. The increasing availability of energy consumption data from distributed sources, such as smart meters and IoT devices, offers opportunities to improve forecasting accuracy. However, aggregating sensitive data for centralized model training raises privacy concerns. Federated learning (FL) addresses this challenge by enabling model training across distributed clients without sharing raw data. Nevertheless, heterogeneity in client data distributions often leads to slow convergence and degraded generalization. Recent federated prototype learning methods have demonstrated strong predictive performance and improved communication efficiency under non-IID data distributions by exchanging class-level prototypes rather than full model updates. However, these approaches rely on discrete class labels, preventing their application to energy load forecasting, a regression problem with continuous outputs. This paper proposes uFedProto, a federated supervised energy load forecasting approach with unsupervised prototype learning under non-IID data distributions. uFedProto learns global prototypes without forecasting targets and aligns local representations with shared global prototypes through a contrastive regularization loss, enabling representation alignment for regression tasks. Extensive experiments on three real-world energy datasets show that uFedProto consistently outperforms state-of-the-art FL methods across multiple backbone architectures, remains effective under model heterogeneity, and reduces communication overhead. Through reduced communication overhead and support for heterogeneous devices, uFedProto enables scalable and sustainable FL deployment across diverse edge environments.",
+     "authors": [
+      "Yohannis Kifle Telila",
+      "Dumindu Tissera",
+      "Katarina Grolinger"
+     ],
+     "categories": [
+      "cs.LG"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.47137",
+     "pdf_url": "https://arxiv.org/pdf/2612.47137",
+     "published": "2026-12-30",
+     "summary": "The paper presents uFedProto, an unsupervised prototype-based federated learning approach for energy load forecasting under non-IID data distributions, designed to overcome the limitations of discrete class label methods in regression tasks.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.46393",
+     "title": "Recursive Self-Improvement for Chip Design: From AI-Assisted EDA Toward the Compute Flywheel",
+     "abstract": "Scaling artificial intelligence requires increasingly capable and energy-efficient chips. Rising hardware complexity, full-flow verification demands, and costly, irreversible tape-outs at advanced nodes strain engineering capacity. These pressures motivate a shift from AI-assisted electronic design automation (EDA) toward recursive self-improvement (RSI), in which design agents can modify the mechanisms that govern how they learn from feedback. Most RSI research focuses on virtual domains where feedback is inexpensive but rarely grounded in physical outcomes. In chip design, editable and executable design artifacts combined with external verification tools provide objective, reproducible engineering feedback. This survey distinguishes evolution, self-improvement, and recursion. We trace the development of RSI from self-reproducing automata to agents that rewrite their own code. We formalize weak and strong RSI according to whether the meta-level improvement process itself evolves. We propose six levels of chip design automation (L0-L5). At L5, agents can modify their strategies, workflows, tools, code, and memory and retain these changes across tasks. We compare eight application domains to identify four environmental factors that favor RSI in chip design. Mapping academic and industrial systems onto this hierarchy, we find that first-order loops for refining design artifacts are relatively mature and weak second-order loops are emerging. Strong second-order RSI remains an open goal that requires both stronger models and protected verification boundaries. Finally, we review benchmarks for recursive improvement, failure modes of self-modifying systems, and governance mechanisms. We discuss a potential compute flywheel in which better design agents produce more capable chips that, in turn, accelerate the development of better agents.",
+     "authors": [
+      "Biao Shi",
+      "Zhongxin Huang",
+      "Xing Zhang",
+      "Ke Sun",
+      "Chao Gao",
+      "Fengshuo Bai",
+      "Lei Ma",
+      "Yanna Wang",
+      "Hongming Zhang",
+      "Bo Xu"
+     ],
+     "categories": [
+      "cs.AI"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.46393",
+     "pdf_url": "https://arxiv.org/pdf/2612.46393",
+     "published": "2026-12-30",
+     "summary": "This survey explores recursive self-improvement for chip design, proposing a six-level automation hierarchy and identifying environmental factors that favor recursive self-improvement in engineering physical hardware outcomes.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.47152",
+     "title": "ARISE: AI-RAN Infrastructure Sharing and Elastic Orchestration",
+     "abstract": "The AI-RAN paradigm envisions shared \\gpu infrastructure concurrently serving \\gls{ran} and \\gls{ai} workloads, unlocking new revenue streams and improving resource utilization. However, unregulated \\gpu sharing can compromise \\gls{ran} reliability, while strict partitioning wastes resources. To address this challenge, we present \\name, a full-stack resource management framework for AI-RAN that jointly addresses flexible workload placement and \\gpu resource allocation across heterogeneous edge clusters. \\name spans all three layers of the resource management stack: (i)~\\textit{orchestration}: a modular architecture supporting the end-to-end lifecycle of \\gls{ran} and \\gls{ai} workloads; (ii) ~\\textit{infrastructure sharing}: dynamic, fine-grained, isolation-aware workload multiplexing with a novel sharing mechanism for AI-RAN; and (iii)~\\textit{resource allocation}: a fast, near-optimal algorithm for energy-efficient placement. We validate \\name (i) experimentally, via a prototype on a multi-node \\gpu cluster integrated with a private 5G testbed with commercial \\glspl{ru} and smartphones; and (ii) at scale, through simulations. Experiments show that \\name's infrastructure sharing gives a co-located \\gls{llm} a $6.3\\times$ larger KV cache and sustains 64 concurrent inference users where baseline \\gls{mig} sharing saturates beyond 16, with a $4\\times$ larger context window, without degrading \\gls{ran} performance, while cutting power consumption by $28$--$44\\%$ relative to the \\texttt{MostAllocated} Kubernetes scheduler. At scale, \\name satisfies workload prioritization and isolation requirements by construction and reduces the number of active servers by $13$--$76\\%$ relative to an always-on deployment, depending on the load.",
+     "authors": [
+      "Niloofar Mohamadi",
+      "Reshma Prasad",
+      "Alessandro Vacca",
+      "Stefano Maxenti",
+      "Salvatore D'Oro",
+      "Leonardo Bonati",
+      "Antonio Capone",
+      "Michele Polese",
+      "Tommaso Melodia"
+     ],
+     "categories": [
+      "cs.DC",
+      "cs.NI"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.47152",
+     "pdf_url": "https://arxiv.org/pdf/2612.47152",
+     "published": "2026-12-30",
+     "summary": "The authors present ARISE, a resource management framework for AI-RAN infrastructure sharing, finding that dynamic multiplexing cuts power consumption by 28 to 44 percent while supporting co-located workloads without degrading performance.",
+     "announce_type": "new"
+    }
+   ]
+  },
+  {
+   "key": "eess.SY",
+   "title": "eess.SY · Systems and Control",
+   "name": "Systems and Control",
+   "focus": "battery management systems: state-of-charge and state-of-health estimation, degradation modelling and remaining useful life prediction",
+   "lede": "",
+   "papers": []
+  }
+ ],
+ "sent": true
+}
