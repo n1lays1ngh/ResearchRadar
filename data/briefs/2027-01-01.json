@@ -1,0 +1,134 @@
+{
+ "date": "2027-01-01",
+ "issued": "2027-01-01T14:34:26.544634+00:00",
+ "total": 634,
+ "sections": [
+  {
+   "key": "cs.CL",
+   "title": "cs.CL · Computation and Language",
+   "name": "Computation and Language",
+   "focus": "conversational AI, dialogue systems, LLM agents and retrieval-augmented generation",
+   "lede": "Recent research addresses core challenges in conversational AI, dialogue systems, and LLM agents by introducing novel memory architectures, evaluation frameworks, and multiobjective learning methods. These studies demonstrate significant performance and reliability gains across diverse computational tasks.",
+   "papers": [
+    {
+     "id": "2612.50633",
+     "title": "EasyMem: Making Long-Term Conversational Memory Easier for Smaller Language Models",
+     "abstract": "Existing conversational memory architectures rely heavily on strong LLMs for history rewriting, retrieval planning, and exact reasoning. This dependence creates a sharp mismatch when one smaller local model must handle both memory construction and question answering. Across ten settings spanning three open-weight families, five published memory systems underperform raw-turn retrieval in 39 of 50 comparisons, including 13 of 15 at compact 1.7B-4B scales. We introduce EasyMem, which keeps bounded semantic interpretation in the local model while shifting verbatim storage, retrieval control, and formal verification to deterministic modules. EasyMem stores all turns verbatim alongside selective human-turn anchors, fuses both views without LLM planning, and combines a one-token semantic router with deterministic temporal alignment, participant scoping, and conditional symbolic verification. Across all ten settings, EasyMem improves over raw-turn retrieval by 2.2-13.2 percentage points and leads each setting's strongest external temporal baseline by 5.3-24.8 points, reaching up to 84.6% on LoCoMo and 81.8% on LongMemEval-S. Even at compact scale, end-to-end Qwen3-4B reaches 81.3% and 74.6%, beating every evaluated 8B external baseline. Code is available at https://github.com/Beichen-Hg/EasyMem.",
+     "authors": [
+      "Beichen Huang",
+      "Zongxi Li",
+      "Haoran Xie"
+     ],
+     "categories": [
+      "cs.CL",
+      "cs.AI",
+      "cs.IR"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.50633",
+     "pdf_url": "https://arxiv.org/pdf/2612.50633",
+     "published": "2027-01-01",
+     "summary": "The authors introduce EasyMem, a conversational memory architecture that delegates retrieval control and verification to deterministic modules while keeping bounded semantic interpretation in the local model, thereby outperforming raw-turn retrieval and external baselines across ten settings.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.50226",
+     "title": "When Memory Misleads: Learning Task-Conditioned Applicability for Reliable Conversational Memory",
+     "abstract": "Long-term dialogue assistants retrieve past turns across sessions, but semantic relevance does not determine whether or how a memory applies when ownership, participation, or revisions shift. Overlap-based pruners pass inapplicable turns, whereas LLM filters over-prune history or add high latency. Probing ten models across four architectures uncovers Late-Layer Applicability Collapse: although late reranker layers specialize for relevance ranking, final layers lose role separability relative to intermediate layers. We propose Task-Conditioned Applicability Learning (TCAL), which trains an intermediate-layer branch on decontaminated synthetic counterfactuals to classify seven pragmatic roles while preserving the frozen ranking. TCAL filters and selectively tags surviving memories and invokes a shared-trunk verifier for preference retractions. Across 9,076 official tasks on four public benchmarks and two LLMs, TCAL cuts Qwen3.5-27B BenchPreS misuse from 76.5% to 2.8% while lifting appropriate application to 83.6%. It improves the four-benchmark average over the strongest competing filter by 7.39 points on Qwen and 3.80 on Mistral-Nemo-12B at +11.6 ms overhead, keeping overall accuracy on LoCoMo and PersonaMem-v2 within 1.5 pp of unfiltered retrieval.",
+     "authors": [
+      "Beichen Huang",
+      "Zongxi Li",
+      "Haoran Xie"
+     ],
+     "categories": [
+      "cs.CL",
+      "cs.AI"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.50226",
+     "pdf_url": "https://arxiv.org/pdf/2612.50226",
+     "published": "2027-01-01",
+     "summary": "The authors propose Task-Conditioned Applicability Learning (TCAL) to filter conversational memories using intermediate-layer classification of pragmatic roles, successfully reducing misuse in large language models while preserving overall retrieval accuracy.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.50677",
+     "title": "Pareto Optimization with Agents: A Comparison of Reward Representations in Two Materials Design Tasks",
+     "abstract": "Large language model (LLM)-based agentic workflows for autonomous scientific discovery hold enormous potential for accelerating science, but produce solutions that are difficult for scientists to verify or reason over. Multiobjective Pareto learning offers a potential solution: an agent that iteratively explores the Pareto frontier of a problem can reveal trends, trade-offs, and knowledge gaps in the solution space. However, it is unclear what kind of feedback an LLM agent needs to explore the Pareto frontier effectively. In this paper we explore the effect of different forms of feedback on the performance of a generator-evaluator workflow: a scalarized score, multiobjective score vectors, LLM-written textual feedback, or vectors combined with text. We test these on two structurally different problems under a budget of 1,000 oracle calls: BCC/B2 superalloy design with 8 objectives, and multi-objective molecular design built on the PMO benchmark with 4-6 objectives. In every setting, multiobjective feedback outperforms scalarized feedback; multivariate score vectors are the most consistent choice, but which type is best depends on the LLM backbone and the task. LLM agents also achieve higher hypervolume than the evolutionary baselines NSGA-II, NSGA-III, and KGB-DMOEA in every alloy experiment and in 23 of 24 molecular design experiments.",
+     "authors": [
+      "Satanu Ghosh",
+      "Collin Holgate",
+      "Neal R. Brodnik",
+      "Doug Downey",
+      "Samantha Daly",
+      "Tresa M. Pollock",
+      "Samuel Carton"
+     ],
+     "categories": [
+      "cs.LG",
+      "cond-mat.mtrl-sci",
+      "cs.AI",
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.50677",
+     "pdf_url": "https://arxiv.org/pdf/2612.50677",
+     "published": "2027-01-01",
+     "summary": "The authors examine the impact of various feedback representations on LLM agents performing multiobjective Pareto optimization in materials design, finding that multiobjective feedback consistently outperforms scalarized alternatives and evolutionary baselines.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.50755",
+     "title": "FIRMAS: An Evidence-Grounded Multi-Agent Review System for Quantamental Equity Allocation",
+     "abstract": "Large Language Model (LLM) agents can write investment reviews at scale, but claims in their reports lack reliable links to evidence. We introduce FIRMAS, a Financial Investment Review Multi-Agent System. Its 14 LLM agents, from investment analysts to an investment committee, write quantamental stock reviews that combine quantitative models with fundamental analysis. Each claim is linked to retrieved evidence. Two evidence guardrails check analyst notes and the reports synthesized from them. They flag documents with unsupported or contradicted claims. The unsupported share rises from 2.1\\% of notes to 10.6\\% of reports, suggesting amplification during synthesis. A deterministic rule turns each committee brief into portfolio weights, so every weight remains traceable to claims and evidence. In a 52-week 2025 backtest of 15 European large-cap stocks, FIRMAS improves momentum selection, and the portfolio outperforms momentum (MOM) after transaction costs. Cumulative returns are 58.03% net and 74.19% gross, versus 34.18% and 37.25% for MOM. Risk-adjusted returns also exceed those of all other benchmarks. Estimated LLM inference costs total EUR 21.91 across all layers, about EUR 0.03 per brief. FIRMAS is publicly available.",
+     "authors": [
+      "Loris Bergeron",
+      "J\\'er\\^ome Fran\\c{c}ois",
+      "Radu State",
+      "Jean Hilger"
+     ],
+     "categories": [
+      "cs.CL"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.50755",
+     "pdf_url": "https://arxiv.org/pdf/2612.50755",
+     "published": "2027-01-01",
+     "summary": "The authors present FIRMAS, a multi-agent financial review system that links investment claims to retrieved evidence and outperforms momentum benchmarks in a 52-week backtest while maintaining full traceability of portfolio weights.",
+     "announce_type": "new"
+    },
+    {
+     "id": "2612.50420",
+     "title": "Arena-OM: Agent Harness for Ontology Matching Evaluation",
+     "abstract": "Ontology matching (OM) is a key technique for achieving ontology interoperability. While many OM systems have been developed over the years, OM evaluation has become critical. The variety of OM systems, with different programming languages and customised settings, makes it difficult to conduct fair comparisons. In this paper, we propose Arena-OM, an agentic platform for OM evaluation. Arena-OM adopts harness engineering for large language models (LLMs) and builds an autonomous LLM agent for OM evaluation. The agent uses function calling to access internal datasets and criteria, uses the model context protocol (MCP) to access different types of OM systems, and uses skills to guide the evaluation workflow. Reproducing the results of the Ontology Alignment Evaluation Initiative (OAEI) 2025 campaign demonstrates its effectiveness in automating unified OM evaluation for real-world applications.",
+     "authors": [
+      "Zhangcheng Qiang"
+     ],
+     "categories": [
+      "cs.AI",
+      "cs.CL",
+      "cs.IR"
+     ],
+     "abs_url": "https://arxiv.org/abs/2612.50420",
+     "pdf_url": "https://arxiv.org/pdf/2612.50420",
+     "published": "2027-01-01",
+     "summary": "The authors propose Arena-OM, an agentic platform that uses harness engineering, function calling, and the model context protocol to automate and standardize the evaluation of ontology matching systems.",
+     "announce_type": "new"
+    }
+   ]
+  },
+  {
+   "key": "cs.LG",
+   "title": "cs.LG · Machine Learning",
+   "name": "Machine Learning",
+   "focus": "energy-efficient and sustainable machine learning: lower compute, carbon and cost",
+   "lede": "",
+   "papers": []
+  },
+  {
+   "key": "eess.SY",
+   "title": "eess.SY · Systems and Control",
+   "name": "Systems and Control",
+   "focus": "battery management systems: state-of-charge and state-of-health estimation, degradation modelling and remaining useful life prediction",
+   "lede": "",
+   "papers": []
+  }
+ ],
+ "sent": true
+}
